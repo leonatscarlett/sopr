@@ -65,6 +65,4 @@ $dompdf->stream("$patientname.pdf", ["Attachment" => 0]);
 /**
  * Save the PDF file locally
  */
-$output = $dompdf->output();
-file_put_contents("file.pdf", $output);
 ?>
