@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta content="width=device-width, initial-scale=1.0">
+<title>Форма сбора данных</title>
+<link href="bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<h2>БЛОК 1. ЗАПИСЬ ПАЦИЕНТА В БАЗУ ДАННЫХ.</h2>
+    <form action="send.php" method="post">
+        <fieldset>
+        <label for="patientname">ФИО пациента</label><br/>
+        <input type="text" name="patientname" size="30"><br/>
+        <label for="dob">Дата рождения</label><br/>
+        <input name="dob" type="date" value="" size="30"><br/>
+        <label for="primaryappointment">Дата первичного обращения:</label><br/>
+        <input type="date" name="primaryappointment" value="" size="30"><br/>
+        <label for="diagnosis">Диагноз</label><br/>
+        <input name="diagnosis" type="text" value="" size="30"><br/>
+        <label for="doa">Дата следующей явки</label><br/>
+        <input name="doa" type="text" value="" size="30"><br/>
+        <label for="moa">Месяц следующей явки</label><br/>
+        <select name="moa">
+            <option>Выберите из списка</option>
+            <option>Январь</option>
+            <option>Февраль</option>
+            <option>Март</option>
+            <option>Апрель</option>
+            <option>Май</option>
+            <option>Июнь</option>
+            <option>Июль</option>
+            <option>Август</option>
+            <option>Сентябрь</option>
+            <option>Октябрь</option>
+            <option>Ноябрь</option>
+            <option>Декабрь</option>
+            </select></br>
+        <label for="yoa">Год следующей явки</label><br/>
+        <input name="yoa" type="text" value="" size="30"><br/>
+        <label for="doctor">Врач:</label><br/>
+        <input type="text" name="doctor" size="30"><br/>
+        </fieldset>
+        <br/>
+        <fieldset>
+        <input id="submit" type="submit" value="Отправить данные"><br/>
+        </fieldset>
+        </form>
+        <br/>
+        <a class="btn btn-outline-dark" href=show.html role="button">Перейти к показу данных</button>
+        <script src="bootstrap.bundle.min.js"></script>
+ </body>
+</html> 

@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta content="width=device-width, initial-scale=1.0">
+<title>Форма показа данных</title>
+<link href="bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<h2>БЛОК 2. ВЫВОД ДАННЫХ НА ОСНОВЕ ЗАПРОСА ПО МЕСЯЦУ И ГОДУ ЯВКИ</h2></br>
+<form action="receive.php" method="request">
+<fieldset>
+    <div class="mb-3">
+<label for="moar">Месяц следующей явки</label><br/>
+<select name="moar">
+    <option>Выберите из списка</option>
+    <option>Январь</option>
+        <option>Февраль</option>
+        <option>Март</option>
+        <option>Апрель</option>
+        <option>Май</option>
+        <option>Июнь</option>
+        <option>Июль</option>
+        <option>Август</option>
+        <option>Сентябрь</option>
+        <option>Октябрь</option>
+        <option>Ноябрь</option>
+        <option>Декабрь</option>
+        </select></br></div>
+        <div class="mb-3">
+ <label for="yoar">Год следующей явки</label><br/>
+    <input name="yoar" type="text" value="" size="30">
+    </div>
+    <div class="mb-3">
+        <label for="doctorr">Врач</label><br/>
+        <select name="doctorr">
+            <option>Выберите из списка</option>
+            <option>Межевикина Г.С.</option>
+                <option>не Межевикина Г.С.</option>
+                <option>Март</option>
+                <option>Апрель</option>
+                <option>Май</option>
+                <option>Июнь</option>
+                <option>Июль</option>
+                <option>Август</option>
+                <option>Сентябрь</option>
+                <option>Октябрь</option>
+                <option>Ноябрь</option>
+                <option>Декабрь</option>
+                </select></br></div>
+    </fieldset>
+    <br/>
+    <fieldset>
+    <input id="submit" type="submit" value="Запросить данные"><br/>
+    </fieldset>
+    </form>
+    <br/>
+    <br/>
+    <a class="btn btn-outline-dark" href=index.html role="button">Перейти к вводу данных</button>
+<script src="bootstrap.bundle.min.js"></script>
+</body>
+</html> 
