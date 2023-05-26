@@ -10,16 +10,21 @@
 <h2>БЛОК 1. ЗАПИСЬ ПАЦИЕНТА В БАЗУ ДАННЫХ.</h2>
     <form action="send.php" method="post">
         <fieldset>
-        <label for="patientname">ФИО пациента</label><br/>
-        <input type="text" name="patientname" size="30"><br/>
-        <label for="dob">Дата рождения</label><br/>
-        <input name="dob" type="date" value="" size="30"><br/>
-        <label for="primaryappointment">Дата первичного обращения:</label><br/>
-        <input type="date" name="primaryappointment" value="" size="30"><br/>
-        <label for="diagnosis">Диагноз</label><br/>
+        <label for="clinicname">Наименование медицинской организации</label><br/>
+        <input type="text" name="clinicname" size="30"><br/>
+        <label for="diagnosis">Диагноз заболевания, по поводу которого пациент подлежит амбулаторному наблюдению</label><br/>
         <input name="diagnosis" type="text" value="" size="30"><br/>
-        <label for="doa">Дата следующей явки</label><br/>
-        <input name="doa" type="text" value="" size="30"><br/>
+        <label for="icd10">Код по МКБ-10</label><br/>
+        <input type="text" name="icd10" size="30"><br/>
+        </fieldset>
+        <br/>
+        <fieldset>
+        <label for="dateoffilling">Дата заполнения карты:</label><br/>
+        <input type="date" name="dateoffilling" value="" size="30"><br/>
+        <label for="specialtyofdoctor">Специальность врача</label><br/>
+        <input name="specialtyofdoctor" type="text" value="" size="30"><br/>
+        <label for="doctorname">ФИО врача</label><br/>
+        <input name="doctorname" type="text" value="" size="30"><br/>
         <label for="moa">Месяц следующей явки</label><br/>
         <select name="moa">
             <option>Выберите из списка</option>
