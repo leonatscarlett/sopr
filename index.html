@@ -25,29 +25,37 @@
         <input name="specialtyofdoctor" type="text" value="" size="30"><br/>
         <label for="doctorname">ФИО врача</label><br/>
         <input name="doctorname" type="text" value="" size="30"><br/>
-        <label for="moa">Месяц следующей явки</label><br/>
-        <select name="moa">
-            <option>Выберите из списка</option>
-            <option>Январь</option>
-            <option>Февраль</option>
-            <option>Март</option>
-            <option>Апрель</option>
-            <option>Май</option>
-            <option>Июнь</option>
-            <option>Июль</option>
-            <option>Август</option>
-            <option>Сентябрь</option>
-            <option>Октябрь</option>
-            <option>Ноябрь</option>
-            <option>Декабрь</option>
+        <label for="dateofdiagnosis">Дата установления диагноза:</label><br/>
+        <input type="date" name="dateofdiagnosis" value="" size="30"><br/>
+        <label for="primarydiagnosis">Диагноз установлен</label><br/>
+        <select name="primarydiagnosis">
+            <option>Впервые - 1</option>
+            <option>Повторно - 2</option>
             </select></br>
-        <label for="yoa">Год следующей явки</label><br/>
-        <input name="yoa" type="text" value="" size="30"><br/>
-        <label for="doctor">Врач:</label><br/>
-        <input type="text" name="doctor" size="30"><br/>
-        </fieldset>
-        <br/>
-        <fieldset>
+            <label for="doctorname">ФИО врача</label><br/>
+            <input name="doctorname" type="text" value="" size="30"><br/>
+        <label for="startdispanser">Дата начала диспансерного наблюдения:</label><br/>
+        <input type="date" name="startdispanser" value="" size="30"><br/>
+        <label for="stopdispanser">Дата прекращения диспансерного наблюдения:</label><br/>
+        <input type="date" name="stopdispanser" value="" size="30"><br/>
+        <label for="stopreason">Причины прекращения диспансерного наблюдения</label><br/>
+        <select name="stopreason">
+                <option>Выздоровление - 1</option>
+                <option>Выбытие из района обслуживания - 2</option>
+                <option>Смерть - 3</option>
+                </select></br>
+        <label for="patientname">ФИО пациента</label><br/>
+        <input name="patientname" type="text" value="" size="30"><br/>
+        <label for="snils">СНИЛС пациента</label><br/>
+        <input name="snils" type="text" value="" size="30"><br/>
+        <label for="sex">Пол</label><br/>
+        <select name="sex">
+            <option>Муж. - 1</option>
+            <option>Жен. - 2</option>
+            </select></br>
+        <label for="dob">Дата рождения:</label><br/>
+        <input type="date" name="dob" value="" size="30"><br/>
+        
         <input id="submit" type="submit" value="Отправить данные"><br/>
         </fieldset>
         </form>
