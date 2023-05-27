@@ -16,9 +16,13 @@
         <input name="diagnosis" type="text" value="" size="30"><br/>
         <label for="icd10">Код по МКБ-10</label><br/>
         <input type="text" name="icd10" size="30"><br/>
-        </fieldset>
-        <br/>
-        <fieldset>
+        <datalist id="icd10">
+            <option>18-44</option>
+            <option>45-59</option>
+            <option>60-74</option>
+            <option>75-89</option>
+            <option>90+</option>
+        </datalist>
         <label for="dateoffilling">Дата заполнения карты:</label><br/>
         <input type="date" name="dateoffilling" value="" size="30"><br/>
         <label for="specialtyofdoctor">Специальность врача</label><br/>
@@ -55,7 +59,37 @@
             </select></br>
         <label for="dob">Дата рождения:</label><br/>
         <input type="date" name="dob" value="" size="30"><br/>
-        
+        <label for="registration">Место регистрации:</label><br/>
+        <label for="regsubj">субъект Российской Федерации:</label><br/>
+        <input type="text" name="regsubj" size="30"><br/>
+        <datalist id="regsubj">
+            <option>18-44</option>
+            <option>45-59</option>
+            <option>60-74</option>
+            <option>75-89</option>
+            <option>90+</option>
+        </datalist>
+        <label for="regstate">район:</label><br/>
+        <input type="text" name="regstate" size="30"><br/>
+        <label for="city">город:</label><br/>
+        <input type="text" name="city" size="30"><br/>
+        <label for="county">населенный пункт:</label><br/>
+        <input type="text" name="county" size="30"><br/>
+        <label for="street">улица:</label><br/>
+        <input type="text" name="street" size="30"><br/>
+        <label for="house">дом:</label><br/>
+        <input type="text" name="house" size="30"><br/>
+        <label for="flat">квартира:</label><br/>
+        <input type="text" name="flat" size="30"><br/>
+        <label for="phone">телефон:</label><br/>
+        <input type="text" name="phone" size="30"><br/>
+        <label for="lgota">Код категории льготы:</label><br/>
+        <input type="text" name="lgota" size="30"><br/>
+        <label for="controlappointments">Контроль посещений</label><br/>
+        <label for="appoint1">Назначено явиться:</label><br/>
+        <input type="date" name="appoint1" size="30"><br/>
+        <label for="came1">Явился(лась):</label><br/>
+        <input type="date" name="came1" size="30"><br/>
         <input id="submit" type="submit" value="Отправить данные"><br/>
         </fieldset>
         </form>
