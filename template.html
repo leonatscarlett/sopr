@@ -19,7 +19,7 @@
   <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
     <span style="float: left">Наименование медицинской организации</span>Код формы по ОКУД _______________</div>
   <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
-    <span style="float: left">                                                                        </span>Код организации по ОКПО ____________</div>
+    <span style="float: left">{{ clinicname }}</span>Код организации по ОКПО ____________</div>
   <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
     <span style="float: left">____________________________________</span>Медицинская документация</div>
   <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
@@ -33,20 +33,19 @@
   <div style="width: 100%; height: 30px; text-align: center; font-family: Times New Roman" >ДИСПАНСЕРНОГО НАБЛЮДЕНИЯ N _______</div>
   <p> </p>
   <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >1. Диагноз заболевания, по поводу которого пациент подлежит диспансерному наблюдению:</div>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >__________________________________________________ Код по МКБ-10 ____________________</div>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >2. Дата заполнения карты: число ___ месяц ___________ год ____</div>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >3. Специальность врача ____________________ 4. ФИО врача _______________________________</div>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >5. Дата установления диагноза ____________ 6. Диагноз установлен: впервые - 1, повторно - 2.</div>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >7. Заболевание выявлено при: обращении за лечением -1, профилактическом осмотре - 2.</div>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >8. Дата начала диспансерного наблюдения _________ 9. Дата прекращения диспансерного наблюдения ______________</div></br>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >10. Причины прекращения диспансерного наблюдения: выздоровление - 1,  выбытие  из  района   обслуживания - 2,</div></br>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >смерть - 3.</div>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >11. Фамилия, имя, отчество пациента {{ patientname }}</div>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >12. Пол: муж. -1, жен. - 2 13. Дата рождения: {{ dob }}</div>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >14. Место регистрации: субъект Российской Федерации _________________________________</div>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >район _________________ город _____________ населенный пункт ________________</div>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >улица ______________________ дом ___ квартира _______ тел. ________________________</div>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >15. Код категории льготы _______________</div>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >{{ diagnosis }} Код по МКБ-10: {{ icd10 }}</div>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >2. Дата заполнения карты: {{ dateoffilling }}</div>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >3. Специальность врача: {{ specialtyofdoctor }} 4. ФИО врача: {{ doctorname }}</div>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >5. Дата установления диагноза: {{ dateofdiagnosis }} 6. Диагноз установлен: {{ primarydiagnosis }}</div>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >7. Заболевание выявлено при: {{ typeoffinding }}</div>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >8. Дата начала диспансерного наблюдения: {{ startdispanser }} 9. Дата прекращения диспансерного наблюдения: {{ stopdispanser }}</div></br>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >10. Причины прекращения диспансерного наблюдения: {{ stopreason }}</div></br>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >11. Фамилия, имя, отчество пациента: {{ patientname }}</div>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >12. Пол: {{ sex }} 13. Дата рождения: {{ dob }}</div>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >14. Место регистрации: субъект Российской Федерации: {{ regsubj }}</div>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >район: {{ regstate }} город: {{ city }} населенный пункт: {{ county }} </div>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >улица: {{ street }} дом: {{ house }} квартира: {{ flat }} тел. {{ phone }}</div>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >15. Код категории льготы: {{ lgota }} </div>
   <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >16. Контроль посещений:</div>
   <p> </p>
   <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
@@ -55,25 +54,25 @@
     </tr>
     <tr style="border:1px solid black;">
        <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Назначено явиться</td>
-       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint1 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint2 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint3 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint4 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint5 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint6 }}</td>
+       <td style="border-bottom:1px solid black;width:12.5%;">{{ appoint7 }}</td>
     </tr>
     <tr style="border:1px solid black;">
        <td style="border-right:1px solid black;width:25%;">Явился(лась)</td>
-       <td style="border-right:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="width:12.5%;">&nbsp;</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came1 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came2 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came3 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came4 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came5 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came6 }}</td>
+       <td style="width:12.5%;">{{ came7 }}</td>
     </tr>
- </table>
+ </table></br>
  <p> </p>
   <div style="width: 100%; height: 60px; text-align: left; font-family: Times New Roman" >                                                                                 оборотная сторона ф. N 030/у</div>
   <p> </p>
@@ -83,23 +82,23 @@
     </tr>
     <tr style="border:1px solid black;">
        <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Назначено явиться</td>
-       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-bottom:1px solid black;width:12.5%;">&nbsp;</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint8 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint9 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint10 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint11 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint12 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint13 }}</td>
+       <td style="border-bottom:1px solid black;width:12.5%;">{{ appoint14 }}</td>
     </tr>
     <tr style="border:1px solid black;">
        <td style="border-right:1px solid black;width:25%;">Явился(лась)</td>
-       <td style="border-right:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="border-right:1px solid black;width:12.5%;">&nbsp;</td>
-       <td style="width:12.5%;">&nbsp;</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came8 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came9 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came10 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">&nbsp;{{ came11 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">&nbsp;{{ came12 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came13 }}</td>
+       <td style="width:12.5%;">{{ came14 }}</td>
     </tr>
  </table>
  <p> </p>
@@ -113,28 +112,28 @@
       <td style="border-bottom:1px solid black;width:20%;">ФИО врача</td>
    </tr>
    <tr style="border:1px solid black;">
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-bottom:1px solid black;">&nbsp;</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;{{ diagchdate1 }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;{{ diagchform1 }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;{{ diagchicd1 }}</td>
+      <td style="border-bottom:1px solid black;">&nbsp;{{ diagchdoctor1 }}</td>
    </tr>
    <tr style="border:1px solid black;">
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-bottom:1px solid black;">&nbsp;</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;{{ diagchdate2 }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;{{ diagchform2 }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;{{ diagchicd2 }}</td>
+      <td style="border-bottom:1px solid black;">&nbsp;{{ diagchdoctor2 }}</td>
    </tr>
    <tr style="border:1px solid black;">
-      <td style="border-right:1px solid black;">&nbsp;</td>
-      <td style="border-right:1px solid black;">&nbsp;</td>
-      <td style="border-right:1px solid black;">&nbsp;</td>
-      <td>&nbsp;</td>
+      <td style="border-right:1px solid black;">&nbsp;{{ diagchdate3 }}</td>
+      <td style="border-right:1px solid black;">&nbsp;{{ diagchform3 }}</td>
+      <td style="border-right:1px solid black;">&nbsp;{{ diagchicd3 }}</td>
+      <td>&nbsp;{{ diagchdoctor3 }}</td>
    </tr>
 </table>
 
 
  <p> </p>
-  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания _______________________________________________________________________________</div></br>
+  <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: {{ complimentarydis }}</div></br>
   <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >19. Лечебно-профилактические мероприятия</div>
   <p> </p>
  
@@ -149,28 +148,28 @@ html
       <td style="border-bottom:1px solid black;width:15%;">ФИО врача</td>
    </tr>
    <tr style="border:1px solid black;">
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-<td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-<td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-bottom:1px solid black;">&nbsp;</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">1</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event1 }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event1start }}</td>
+<td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event1stop }}</td>
+<td style="border-right:1px solid black;border-bottom:1px solid black;">{{ finmark1 }}</td>
+      <td style="border-bottom:1px solid black;">{{ eventdoc1 }}</td>
    </tr>
    <tr style="border:1px solid black;">
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-<td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-<td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-bottom:1px solid black;">&nbsp;</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">2</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event2 }}</td>
+<td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event2start }}</td>
+<td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event2stop }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ finmark2 }}</td>
+      <td style="border-bottom:1px solid black;">{{ eventdoc2 }}</td>
    </tr>
    <tr style="border:1px solid black;">
-      <td style="border-right:1px solid black;">&nbsp;</td>
-      <td style="border-right:1px solid black;">&nbsp;</td>
-<td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-<td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
-      <td style="border-right:1px solid black;">&nbsp;</td>
-      <td>&nbsp;</td>
+      <td style="border-right:1px solid black;">3</td>
+      <td style="border-right:1px solid black;">{{ event3 }}</td>
+<td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event3start }}</td>
+<td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event3stop }}</td>
+      <td style="border-right:1px solid black;">{{ finmark3 }}</td>
+      <td>{{ eventdoc3 }}</td>
    </tr>
 </table>
 
