@@ -1,21 +1,16 @@
 <?php
-// данные для подключения к базе данных
-$dbserver = 'localhost';
-$dbuser = 'collector';
-$dbpassword = 'connector';
-$dbname = 'soprdb';
+// Connect to your SQL database
+$servername = "localhost";
+$username = "collector";
+$password = "connector";
+$dbname = "soprdb";
 
-// подключаемся к базе данных
-$conn = new mysqli($dbserver, $dbuser, $dbpassword, $dbname);
+$conn = new mysqli($servername, $username, $password, $dbname);
 
-// проверяем соединение на ошибки
+// Check connection
 if ($conn->connect_error) {
-    die("Ошибка подключения к базе данных: " . $conn->connect_error);
+  die("Connection failed: ". $conn->connect_error);
 }
-if (!empty('appoint1')){
-// задаем запрос на выборку данных
-$sql = "SELECT * FROM patientdb WHERE MONTH(appoint1) = ? and YEAR(appoint1) = ?";
-$stmt = $conn->prepare($sql);
 
 // получаем значение месяца из формы
 $month = $_POST['month'];
@@ -25,310 +20,62 @@ $year = $_POST['month'];
 $month_month = date("m", strtotime($month));
 $year_year = date("Y", strtotime($year));
 
-// привязываем значение к параметру запроса
-$stmt->bind_param("ss", $month_month, $year_year);
+// Prepare the SQL query to check for data in each column
+$sql_check = "SELECT appoint1, appoint2, appoint3, appoint4, appoint5, appoint6, appoint7, appoint8, appoint9, appoint10, appoint11, appoint12, appoint13, appoint14
+              FROM patientdb
+              WHERE MONTH(CASE WHEN appoint1 IS NULL THEN DATE('1900-01-01') ELSE appoint1 END) =?
+              AND YEAR(CASE WHEN appoint1 IS NULL THEN DATE('1900-01-01') ELSE appoint1 END) =?";
 
-// выполняем запрос
-$stmt->execute();
+// Prepare the SQL query to get the snils and patient name from the same database
+$sql_get = "SELECT snils, patientname
+            FROM patientdb
+            WHERE MONTH(CASE WHEN appoint1 IS NULL THEN DATE('1900-01-01') ELSE appoint1 END) =?
+            AND YEAR(CASE WHEN appoint1 IS NULL THEN DATE('1900-01-01') ELSE appoint1 END) =?";
 
-// получаем результат запроса в виде набора строк
-$result = $stmt->get_result();
+// Prepare the statement to check for data in each column
+$stmt_check = $conn->prepare($sql_check);
+$stmt_check->bind_param("ss", $month_month, $year_year);
+$stmt_check->execute();
+$result_check = $stmt_check->get_result();
+
+// Prepare the statement to get the snils and patient name from the same database
+$stmt_get = $conn->prepare($sql_get);
+$stmt_get->bind_param("ss", $month_month, $year_year);
+
+// Initialize variables to keep track of the number of rows and the snils and patient name
+$num_rows = 0;
+$snils = array();
+$patientname = array();
+
+// Loop through each column in the result set
+while ($row = $result_check->fetch_assoc()) {
+  // Loop through each non-null value in the column
+  foreach ($row as $value) {
+    if ($value!== null) {
+      // Check if the value is the same as the month and year entered
+      if (date("m-Y", strtotime($value)) == $month_month. "-". $year_year) {
+        // If the value is the same, get the snils and patient name from the same database
+        $stmt_get->bind_param("ss", $month_month, $year_year);
+        $stmt_get->execute();
+        $result_get = $stmt_get->get_result();
+        while ($row_get = $result_get->fetch_assoc()) {
+          $snils[] = $row_get['snils'];
+          $patientname[] = $row_get['patientname'];
+        }
+        $num_rows++;
+        break;
+      }
+    }
+  }
 }
-if(!empty('appoint2')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint2) = ? and YEAR(appoint2) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-if(!empty('appoint3')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint3) = ? and YEAR(appoint3) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-if(!empty('appoint4')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint4) = ? and YEAR(appoint4) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-if(!empty('appoint5')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint5) = ? and YEAR(appoint5) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-if(!empty('appoint6')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint6) = ? and YEAR(appoint6) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-if(!empty('appoint7')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint7) = ? and YEAR(appoint7) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-if(!empty('appoint8')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint8) = ? and YEAR(appoint8) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-if(!empty('appoint9')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint9) = ? and YEAR(appoint9) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-if(!empty('appoint10')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint10) = ? and YEAR(appoint10) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-if(!empty('appoint11')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint11) = ? and YEAR(appoint11) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-if(!empty('appoint12')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint12) = ? and YEAR(appoint12) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-if(!empty('appoint13')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint13) = ? and YEAR(appoint13) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-if(!empty('appoint14')) {
-    // задаем запрос на выборку данных
-    $sql = "SELECT * FROM patientdb WHERE MONTH(appoint14) = ? and YEAR(appoint14) = ?";
-    $stmt = $conn->prepare($sql);
-    
-    // получаем значение месяца из формы
-    $month = $_POST['month'];
-    $year = $_POST['month'];
-    
-    // приводим значение к формату год-месяц
-    $month_month = date("m", strtotime($month));
-    $year_year = date("Y", strtotime($year));
-    
-    // привязываем значение к параметру запроса
-    $stmt->bind_param("ss", $month_month, $year_year);
-    
-    // выполняем запрос
-    $stmt->execute();
-    
-    // получаем результат запроса в виде набора строк
-    $result = $stmt->get_result();
-}
-// выводим таблицу
+
+// Print the table with the snils and patient name
 echo "<table>";
-echo "<tr><th>СНИЛС</th><th>ИМЯ</th><th>ТЕЛЕФОН</th></tr>";
-while ($row = $result->fetch_assoc()) {
-    echo "<tr><td>" . $row["snils"] . "</td><td>" . $row["patientname"] . "</td><td>" . $row["phone"] . "</td></tr>";
+echo "<tr><th>SNILS</th><th>Patient Name</th></tr>";
+for ($i = 0; $i < $num_rows; $i++) {
+  echo "<tr><td>". $snils[$i]. "</td><td>". $patientname[$i]. "</td></tr>";
 }
 echo "</table>";
 
-// закрываем подключение к базе данных
-$stmt->close();
 $conn->close();
 ?>
