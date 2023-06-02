@@ -13,7 +13,15 @@ if ($conn->connect_error) {
     die("Ошибка подключения к базе данных: " . $conn->connect_error);
 }
 // задаем запрос на выборку данных
-$sql = "SELECT * FROM patientdb WHERE MONTH(CASE WHEN appoint1 IS NULL THEN DATE ('1900-01-01') ELSE appoint1 END) =? AND YEAR(CASE WHEN appoint1 IS NULL THEN DATE('1900-01-01') ELSE appoint1 END) =? ORDER BY CASE WHEN appoint1 IS NULL THEN DATE('1900-01-01') ELSE appoint1 END DESC LIMIT 1";
+$sql = "SELECT * FROM patientdb WHERE ";
+$conditions = array();
+for ($i = 1; $i <= 14; $i++) {
+    // добавляем условие по каждому из 14 полей appointN
+    $month_year = "MONTH(appoint$i) = ? AND YEAR(appoint$i) = ?";
+    $conditions[] = $month_year;
+}
+// объединяем все условия в один запрос
+$sql .= implode(" OR ", $conditions);
 $stmt = $conn->prepare($sql);
 
 // получаем значение месяца из формы
@@ -24,8 +32,15 @@ $year = $_POST['month'];
 $month_month = date("m", strtotime($month));
 $year_year = date("Y", strtotime($year));
 
-// привязываем значение к параметру запроса
-$stmt->bind_param("ss", $month_month, $year_year);
+// создаем массив значений для bind_param()
+$params = array();
+for ($i = 0; $i < 28; $i+=2) {
+    // добавляем пары значений месяца и года для каждого из 14 полей appointN
+    $params[] = $month_month;
+    $params[] = $year_year;
+}
+// привязываем значения к параметрам запроса
+$stmt->bind_param(str_repeat("ss", 14), ...$params);
 
 // выполняем запрос
 $stmt->execute();
