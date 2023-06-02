@@ -18,6 +18,7 @@
                 <th>ФИО пациента</th>
                 <th>Дата рождения</th>
                 <th>Дата начала диспансерного наблюдения</th>
+                <th>СНИЛС</th>
                 <th>Диагноз</th>
                 <th>Дата явки</th>
             </tr>
@@ -101,12 +102,14 @@ if (!empty($appoints)) {
         $dob=$row['dob'];
         $startdispanser=$row['startdispanser'];
         $diagnosis=$row['diagnosis'];
+        $snils=$row['snils'];
 
         // выводим строку таблицы
         echo "<tr>
                 <td>$patientname</td>
                 <td>$dob</td>
                 <td>$startdispanser</td>
+                <td>$snils</td>
                 <td>$diagnosis</td>
                 <td>$appoint</td>
              </tr>";
