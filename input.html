@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta content="width=device-width, initial-scale=1.0">
+<title>Форма сбора данных</title>
+<link href="bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<h2>Форма первичного заполнения форму 030/у</h2>
+    <form action="send.php" method="post">
+        <fieldset>
+        <label for="clinicname">Наименование медицинской организации</label><br/>
+        <input type="text" name="clinicname" size="30"><br/>
+        <label for="diagnosis">Диагноз заболевания, по поводу которого пациент подлежит амбулаторному наблюдению</label><br/>
+        <input name="diagnosis" type="text" value="" size="30"><br/>
+        <label for="icd10">Код по МКБ-10</label><br/>
+        <input type="text" list="icd10" name="icd10" size="30"><br/>
+        <datalist id="icd10">
+            <option>K13.2</option>
+            <option>K13.0</option>
+            <option>D10.0</option>
+            <option>D10.1</option>
+            <option>D10.2</option>
+            <option>D10.3</option>
+            <option>K13.7</option>
+            <option>Q78.1</option>
+            <option>L43</option>
+        </datalist>
+        <label for="dateoffilling">Дата заполнения карты:</label><br/>
+        <input type="date" name="dateoffilling" value="" size="30"><br/>
+        <label for="specialtyofdoctor">Специальность врача</label><br/>
+        <input name="specialtyofdoctor" type="text" value="" size="30"><br/>
+        <label for="doctorname">ФИО врача</label><br/>
+        <input name="doctorname" type="text" value="" size="30"><br/>
+        <label for="dateofdiagnosis">Дата установления диагноза:</label><br/>
+        <input type="date" name="dateofdiagnosis" value="" size="30"><br/>
+        <label for="primarydiagnosis">Диагноз установлен</label><br/>
+        <select name="primarydiagnosis">
+            <option>Впервые - 1</option>
+            <option>Повторно - 2</option>
+            </select></br>
+         <label for="typeoffinding">Заболевание выявлено при:</label><br/>
+        <select name="typeoffinding">
+                <option>Обращении за лечением - 1</option>
+                <option>Профилактическом осмотре - 2</option>
+                </select></br>
+        <label for="startdispanser">Дата начала диспансерного наблюдения:</label><br/>
+        <input type="date" name="startdispanser" value="" size="30"><br/>
+        <label for="stopdispanser">Дата прекращения диспансерного наблюдения:</label><br/>
+        <input type="date" name="stopdispanser" value="" size="30"><br/>
+        <label for="stopreason">Причины прекращения диспансерного наблюдения:</label><br/>
+        <input type="text" list="stopreason" name="stopreason" size="30"><br/>
+        <datalist id="stopreason">
+            <option>Выздоровление - 1</option>
+            <option>Выбытие из региона обслуживания - 2</option>
+            <option>Смерть - 3</option>
+            <option></option>
+        </datalist>
+        <label for="patientname">ФИО пациента</label><br/>
+        <input name="patientname" type="text" value="" size="30"><br/>
+        <label for="snils">СНИЛС пациента</label><br/>
+        <input name="snils" type="text" value="" size="30"><br/>
+        <label for="sex">Пол</label><br/>
+        <select name="sex">
+            <option>Муж. - 1</option>
+            <option>Жен. - 2</option>
+            </select></br>
+        <label for="dob">Дата рождения:</label><br/>
+        <input type="date" name="dob" value="" size="30"><br/>
+        <label for="registration">Место регистрации:</label><br/>
+        <label for="regsubj">субъект Российской Федерации:</label><br/>
+        <input type="text" list="regsubj" name="regsubj" size="30"><br/>
+        <datalist id="regsubj">
+<option>62  Рязанская область</option>
+<option>22	Алтайский край</option>
+<option>28	Амурская область</option>
+<option>29	Архангельская область</option>
+<option>30	Астраханская область</option>
+<option>31	Белгородская область</option>
+<option>32	Брянская область</option>
+<option>33	Владимирская область</option>
+<option>34	Волгоградская область</option>
+<option>35	Вологодская область</option>
+<option>36	Воронежская область</option>
+<option>77	город федерального значения Москва</option>
+<option>78	город федерального значения Санкт-Петербург</option>
+<option>92	город федерального значения Севастополь</option>
+<option>93	Донецкая Народная Республика</option>
+<option>79	Еврейская автономная область</option>
+<option>75	Забайкальский край</option>
+<option>90	Запорожская область</option>
+<option>37	Ивановская область</option>
+<option>99	Иные территории,включая город и космодром Байконур</option>
+<option>38	Иркутская область</option>
+<option>7	Кабардино-Балкарская Республика</option>
+<option>39	Калининградская область</option>
+<option>40	Калужская область</option>
+<option>41	Камчатский край</option>
+<option>9	Карачаево-Черкесская Республика</option>
+<option>42	Кемеровская область — Кузбасс</option>
+<option>43	Кировская область</option>
+<option>44	Костромская область</option>
+<option>23	Краснодарский край</option>
+<option>24	Красноярский край</option>
+<option>45	Курганская область</option>
+<option>46	Курская область</option>
+<option>47	Ленинградская область</option>
+<option>48	Липецкая область</option>
+<option>94	Луганская Народная Республика</option>
+<option>49	Магаданская область</option>
+<option>50	Московская область</option>
+<option>51	Мурманская область</option>
+<option>83	Ненецкий автономный округ</option>
+<option>52	Нижегородская область</option>
+<option>53	Новгородская область</option>
+<option>54	Новосибирская область</option>
+<option>55	Омская область</option>
+<option>56	Оренбургская область</option>
+<option>57	Орловская область</option>
+<option>58	Пензенская область</option>
+<option>59	Пермский край</option>
+<option>25	Приморский край</option>
+<option>60	Псковская область</option>
+<option>1	Республика Адыгея (Адыгея)</option>
+<option>4	Республика Алтай</option>
+<option>2	Республика Башкортостан</option>
+<option>3	Республика Бурятия</option>
+<option>5	Республика Дагестан</option>
+<option>6	Республика Ингушетия</option>
+<option>8	Республика Калмыкия</option>
+<option>10	Республика Карелия</option>
+<option>11	Республика Коми</option>
+<option>91	Республика Крым</option>
+<option>12	Республика Марий Эл</option>
+<option>13	Республика Мордовия</option>
+<option>14	Республика Саха (Якутия)</option>
+<option>15	Республика Северная Осетия — Алания</option>
+<option>16	Республика Татарстан (Татарстан)</option>
+<option>17	Республика Тыва</option>
+<option>19	Республика Хакасия</option>
+<option>61	Ростовская область</option>
+<option>63	Самарская область</option>
+<option>64	Саратовская область</option>
+<option>65	Сахалинская область</option>
+<option>66	Свердловская область</option>
+<option>67	Смоленская область</option>
+<option>26	Ставропольский край</option>
+<option>68	Тамбовская область</option>
+<option>69	Тверская область</option>
+<option>70	Томская область</option>
+<option>71	Тульская область</option>
+<option>72	Тюменская область</option>
+<option>18	Удмуртская Республика</option>
+<option>73	Ульяновская область</option>
+<option>27	Хабаровский край</option>
+<option>86	Ханты-Мансийский автономный округ — Югра</option>
+<option>95	Херсонская область</option>
+<option>74	Челябинская область</option>
+<option>20	Чеченская Республика</option>
+<option>21	Чувашская Республика — Чувашия</option>
+<option>87	Чукотский автономный округ</option>
+<option>89	Ямало-Ненецкий автономный округ</option>
+<option>76	Ярославская область</option>
+        </datalist>
+        <label for="regstate">район:</label><br/>
+        <input type="text" name="regstate" size="30"><br/>
+        <label for="city">город:</label><br/>
+        <input type="text" name="city" size="30"><br/>
+        <label for="county">населенный пункт:</label><br/>
+        <input type="text" name="county" size="30"><br/>
+        <label for="street">улица:</label><br/>
+        <input type="text" name="street" size="30"><br/>
+        <label for="house">дом:</label><br/>
+        <input type="text" name="house" size="30"><br/>
+        <label for="flat">квартира:</label><br/>
+        <input type="text" name="flat" size="30"><br/>
+        <label for="phone">телефон:</label><br/>
+        <input type="text" name="phone" size="30"><br/>
+        <label for="lgota">Код категории льготы:</label><br/>
+        <input type="text" name="lgota" size="30"><br/>
+        <label for="controlappointments">Контроль посещений</label><br/>
+        <label for="appoint1">Назначено явиться:</label><br/>
+        <input type="date" name="appoint1" size="30"><br/>
+        <label for="came1">Явился(лась):</label><br/>
+        <input type="date" name="came1" size="30"><br/>
+        <label for="diagchange">Сведения об изменении диагноза:</label><br/>
+        <label for="diagchdate1">Дата:</label><br/>
+        <input type="date" name="diagchdate1" size="30"><br/>
+        <label for="diagchform1">Формулировка диагноза:</label><br/>
+        <input type="text" name="diagchform1" size="30"><br/>
+        <label for="diagchicd1">Код по МКБ-10:</label><br/>
+        <input type="text" name="diagchicd1" size="30"><br/>
+        <label for="diagchdoctor1">ФИО врача:</label><br/>
+        <input type="text" name="diagchdoctor1" size="30"><br/>
+        <label for="complimentarydis">Сопутствующие заболевания:</label><br/>
+        <input type="text" name="complimentarydis" size="30"><br/>
+        <label for="events">Лечебно-профилактические мероприятия:</label><br/>
+        <label for="event1">Мероприятие:</label><br/>
+        <input type="text" name="event1" size="30"><br/>
+        <label for="event1start">Дата начала:</label><br/>
+        <input type="date" name="event1start" size="30"><br/>
+        <label for="event1stop">Дата окончания:</label><br/>
+        <input type="date" name="event1stop" size="30"><br/>
+        <label for="finmark1">Отметка о выполнении:</label><br/>
+        <input type="text" name="finmark1" size="30"><br/>
+        <label for="eventdoc1">ФИО врача:</label><br/>
+        <input type="text" name="eventdoc1" size="30"><br/>
+        <input id="submit" type="submit" value="Отправить данные"><br/>
+        </fieldset>
+        </form>
+        <br/>
+        <a class="btn btn-outline-dark" href=index.html role="button">Назад</button>
+        <script src="bootstrap.bundle.min.js"></script>
+ </body>
+</html> 

@@ -3,125 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta content="width=device-width, initial-scale=1.0">
-<title>Форма сбора данных</title>
+<title>Стартовая страница</title>
 <link href="bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-<h2>Форма первичного заполнения форму 030/у</h2>
-    <form action="send.php" method="post">
-        <fieldset>
-        <label for="clinicname">Наименование медицинской организации</label><br/>
-        <input type="text" name="clinicname" size="30"><br/>
-        <label for="diagnosis">Диагноз заболевания, по поводу которого пациент подлежит амбулаторному наблюдению</label><br/>
-        <input name="diagnosis" type="text" value="" size="30"><br/>
-        <label for="icd10">Код по МКБ-10</label><br/>
-        <input type="text" list="icd10" name="icd10" size="30"><br/>
-        <datalist id="icd10">
-            <option>18-44</option>
-            <option>45-59</option>
-            <option>60-74</option>
-            <option>75-89</option>
-            <option>90+</option>
-        </datalist>
-        <label for="dateoffilling">Дата заполнения карты:</label><br/>
-        <input type="date" name="dateoffilling" value="" size="30"><br/>
-        <label for="specialtyofdoctor">Специальность врача</label><br/>
-        <input name="specialtyofdoctor" type="text" value="" size="30"><br/>
-        <label for="doctorname">ФИО врача</label><br/>
-        <input name="doctorname" type="text" value="" size="30"><br/>
-        <label for="dateofdiagnosis">Дата установления диагноза:</label><br/>
-        <input type="date" name="dateofdiagnosis" value="" size="30"><br/>
-        <label for="primarydiagnosis">Диагноз установлен</label><br/>
-        <select name="primarydiagnosis">
-            <option>Впервые - 1</option>
-            <option>Повторно - 2</option>
-            </select></br>
-         <label for="typeoffinding">Заболевание выявлено при:</label><br/>
-        <select name="typeoffinding">
-                <option>Обращении за лечением - 1</option>
-                <option>Профилактическом осмотре - 2</option>
-                </select></br>
-        <label for="startdispanser">Дата начала диспансерного наблюдения:</label><br/>
-        <input type="date" name="startdispanser" value="" size="30"><br/>
-        <label for="stopdispanser">Дата прекращения диспансерного наблюдения:</label><br/>
-        <input type="date" name="stopdispanser" value="" size="30"><br/>
-        <label for="stopreason">Причины прекращения диспансерного наблюдения:</label><br/>
-        <input type="text" list="stopreason" name="stopreason" size="30"><br/>
-        <datalist id="stopreason">
-            <option>Выздоровление - 1</option>
-            <option>Выбытие из региона обслуживания - 2</option>
-            <option>Смерть - 3</option>
-            <option></option>
-        </datalist>
-        <label for="patientname">ФИО пациента</label><br/>
-        <input name="patientname" type="text" value="" size="30"><br/>
-        <label for="snils">СНИЛС пациента</label><br/>
-        <input name="snils" type="text" value="" size="30"><br/>
-        <label for="sex">Пол</label><br/>
-        <select name="sex">
-            <option>Муж. - 1</option>
-            <option>Жен. - 2</option>
-            </select></br>
-        <label for="dob">Дата рождения:</label><br/>
-        <input type="date" name="dob" value="" size="30"><br/>
-        <label for="registration">Место регистрации:</label><br/>
-        <label for="regsubj">субъект Российской Федерации:</label><br/>
-        <input type="text" list="regsubj" name="regsubj" size="30"><br/>
-        <datalist id="regsubj">
-            <option>18-44</option>
-            <option>45-59</option>
-            <option>60-74</option>
-            <option>75-89</option>
-            <option>90+</option>
-        </datalist>
-        <label for="regstate">район:</label><br/>
-        <input type="text" name="regstate" size="30"><br/>
-        <label for="city">город:</label><br/>
-        <input type="text" name="city" size="30"><br/>
-        <label for="county">населенный пункт:</label><br/>
-        <input type="text" name="county" size="30"><br/>
-        <label for="street">улица:</label><br/>
-        <input type="text" name="street" size="30"><br/>
-        <label for="house">дом:</label><br/>
-        <input type="text" name="house" size="30"><br/>
-        <label for="flat">квартира:</label><br/>
-        <input type="text" name="flat" size="30"><br/>
-        <label for="phone">телефон:</label><br/>
-        <input type="text" name="phone" size="30"><br/>
-        <label for="lgota">Код категории льготы:</label><br/>
-        <input type="text" name="lgota" size="30"><br/>
-        <label for="controlappointments">Контроль посещений</label><br/>
-        <label for="appoint1">Назначено явиться:</label><br/>
-        <input type="date" name="appoint1" size="30"><br/>
-        <label for="came1">Явился(лась):</label><br/>
-        <input type="date" name="came1" size="30"><br/>
-        <label for="diagchange">Сведения об изменении диагноза:</label><br/>
-        <label for="diagchdate1">Дата:</label><br/>
-        <input type="date" name="diagchdate1" size="30"><br/>
-        <label for="diagchform1">Формулировка диагноза:</label><br/>
-        <input type="text" name="diagchform1" size="30"><br/>
-        <label for="diagchicd1">Код по МКБ-10:</label><br/>
-        <input type="text" name="diagchicd1" size="30"><br/>
-        <label for="diagchdoctor1">ФИО врача:</label><br/>
-        <input type="text" name="diagchdoctor1" size="30"><br/>
-        <label for="complimentarydis">Сопутствующие заболевания:</label><br/>
-        <input type="text" name="complimentarydis" size="30"><br/>
-        <label for="events">Лечебно-профилактические мероприятия:</label><br/>
-        <label for="event1">Мероприятие:</label><br/>
-        <input type="text" name="event1" size="30"><br/>
-        <label for="event1start">Дата начала:</label><br/>
-        <input type="date" name="event1start" size="30"><br/>
-        <label for="event1stop">Дата окончания:</label><br/>
-        <input type="date" name="event1stop" size="30"><br/>
-        <label for="finmark1">Отметка о выполнении:</label><br/>
-        <input type="text" name="finmark1" size="30"><br/>
-        <label for="eventdoc1">ФИО врача:</label><br/>
-        <input type="text" name="eventdoc1" size="30"><br/>
-        <input id="submit" type="submit" value="Отправить данные"><br/>
-        </fieldset>
-        </form>
-        <br/>
-        <a class="btn btn-outline-dark" href=pdfgen.html role="button">Перейти к показу данных</button>
+    <h2>Выберите, что вы хотите сделать:</h2>
+    <a class="btn btn-outline-dark" href=input.html role="button">Заполнить форму</button>
+    <a class="btn btn-outline-dark" href=pdfgen.html role="button">Распечатать форму</button>
+    <a class="btn btn-outline-dark" href=edit.html role="button">Дополнить форму</button>
+    <a class="btn btn-outline-dark" href=schedule.html role="button">Посмотреть расписание на месяц</button>
         <script src="bootstrap.bundle.min.js"></script>
- </body>
-</html> 
+    </body>
