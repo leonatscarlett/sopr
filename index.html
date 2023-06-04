@@ -1,16 +1,120 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <html>
+
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta content="width=device-width, initial-scale=1.0">
-<title>Стартовая страница</title>
-<link href="bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медицинская информационная система</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-image: url("https://picsum.photos/1920/1080"); /* Замените ссылку на свою картинку */
+            background-size: cover;
+            background-position: center;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 4rem;
+            text-align: center;
+            margin-top: 10rem;
+        }
+
+        .card {
+            margin-top: 5rem;
+            border: none;
+            background: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            background: #007bff;
+            border-radius: 10px 10px 0 0;
+            color: #fff;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 1.5rem;
+            font-size: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem;
+            background: #6c757d !important;
+            color: #fff !important;
+            border: none !important;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+
+        }
+
+        .btn:hover {
+            background: #343a40 !important;
+        }
+    </style>
 </head>
+
 <body>
-    <h2>Выберите, что вы хотите сделать:</h2>
-    <a class="btn btn-outline-dark" href=input.html role="button">Заполнить форму</button>
-    <a class="btn btn-outline-dark" href=pdfgen.html role="button">Распечатать форму</button>
-    <a class="btn btn-outline-dark" href=edit.html role="button">Дополнить форму</button>
-    <a class="btn btn-outline-dark" href=schedule.html role="button">Посмотреть расписание на месяц</button>
-        <script src="bootstrap.bundle.min.js"></script>
-    </body>
+    <header>
+        <h1>Медицинская информационная система</h1>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Заполнить форму</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Заполните форму для записи на прием к врачу или получения рекомендаций.</p>
+                            <a href="input.html" class="btn">Заполнить</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Распечатать форму</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Распечатайте заполненную форму для дальнейшего использования.</p>
+                            <a href="pdfgen.html" class="btn">Распечатать</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Дополнить форму</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Дополните заполненную форму в случае изменения данных о пациенте.</p>
+                            <a href="edit.html" class="btn">Дополнить</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Посмотреть расписание на месяц</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Просмотрите назначенных пациентов на месяц вперед.</p>
+                            <a href="schedule.html" class="btn">Посмотреть</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+</body>
+
+</html>
