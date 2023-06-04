@@ -1,28 +1,28 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE HTML>
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta content="width=device-width, initial-scale=1.0">
-<title>Форма показа данных</title>
-<link href="bootstrap.min.css" rel="stylesheet">
+<title>Печать формы на основе запроса по СНИЛС пациента</title>
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-<h2>БЛОК 2. ВЫВОД ДАННЫХ НА ОСНОВЕ ЗАПРОСА ПО СНИЛС</h2></br>
-<form action="pdfgenerator.php" method="request">
-<fieldset>
-    <div class="mb-3">
- <label for="snilss">СНИЛС пациента</label><br/>
-    <input name="snilss" type="text" value="" size="30">
-    </div>
-    </fieldset>
-    <br/>
-    <fieldset>
-    <input id="submit" type="submit" value="Запросить данные"><br/>
-    </fieldset>
+<div class="container">
+    <h2 class="mb-3">Печать формы на основе запроса по СНИЛС пациента</h2>
+    <form action="pdfgenerator.php" method="request">
+        <fieldset>
+            <div class="form-group">
+                <label for="snilss">СНИЛС пациента</label>
+                <input type="text" class="form-control" name="snilss">
+            </div>
+        </fieldset>
+        <input type="submit" class="btn btn-primary" value="Запросить данные">
     </form>
-    <br/>
-    <br/>
-    <a class="btn btn-outline-dark" href=index.html role="button">Назад</button>
-        <script src="bootstrap.bundle.min.js"></script>
+    <br>
+    <a class="btn btn-outline-dark mt-3" href="index.html" role="button">Назад</a>
+</div>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
-</html> 
+</html>

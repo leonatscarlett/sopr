@@ -1,16 +1,25 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE HTML>
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta content="width=device-width, initial-scale=1.0">
- <title>Вывод таблицы</title>
- <link href="bootstrap.min.css" rel="stylesheet">
+<title>Вывод расписания на месяц</title>
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body><form method="post" action="schedule.php">
-    <label for="month">Месяц:</label>
-    <input type="month" id="month" name="month">
-    <input type="submit" value="Отправить">
-</form>
-<a class="btn btn-outline-dark" href=index.html role="button">Назад</button>
-    <script src="bootstrap.bundle.min.js"></script>
+<body>
+<div class="container">
+    <h2 class="mb-3">Вывод расписания на месяц</h2>
+    <form method="post" action="schedule.php">
+        <div class="form-group">
+            <label for="month">Месяц:</label>
+            <input type="month" class="form-control" id="month" name="month">
+        </div>
+        <input type="submit" class="btn btn-primary" value="Отправить">
+    </form>
+    <a class="btn btn-outline-dark mt-3" href="index.html" role="button">Назад</a>
+</div>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
+</html>
