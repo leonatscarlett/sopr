@@ -1,141 +1,249 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE HTML>
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta content="width=device-width, initial-scale=1.0">
- <title>Вторичный ввод данных</title>
- <link href="bootstrap.min.css" rel="stylesheet">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta content="width=device-width, initial-scale=1.0">
+  <title>Вторичный ввод данных</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
+  <div class="container">
+    <h2 class="mb-3">Обновить запись по СНИЛС:</h2>
+    <form method="POST" action="update_info.php">
+      <div class="form-group">
+        <label for="snilss">СНИЛС:</label>
+        <input type="text" class="form-control" name="snilss">
+      </div>
+      <fieldset>
+        <legend>Контроль посещений:</legend>
+        <div class="form-group">
+          <label for="stopdispanser">Дата прекращения диспансерного наблюдения:</label>
+          <input type="date" class="form-control" name="stopdispanser">
+        </div>
+        <div class="form-group">
+          <label for="appoint1">Назначено явиться 1:</label>
+          <input type="date" class="form-control" name="appoint1">
+        </div>
+        <div class="form-group">
+          <label for="came1">Явился 1:</label>
+          <input type="date" class="form-control" name="came1">
+        </div>
+        <div class="form-group">
+          <label for="appoint2">Назначено явиться 2:</label>
+          <input type="date" class="form-control" name="appoint2">
+        </div>
+        <div class="form-group">
+          <label for="came2">Явился 2:</label>
+          <input type="date" class="form-control" name="came2">
+        </div>
+        <div class="form-group">
+          <label for="appoint3">Назначено явиться 3:</label>
+          <input type="date" class="form-control" name="appoint3">
+        </div>
+        <div class="form-group">
+          <label for="came3">Явился 3:</label>
+          <input type="date" class="form-control" name="came3">
+        </div>
+        <div class="form-group">
+          <label for="appoint4">Назначено явиться 4:</label>
+          <input type="date" class="form-control" name="appoint4">
+        </div>
+        <div class="form-group">
+          <label for="came4">Явился 4:</label>
+          <input type="date" class="form-control" name="came4">
+        </div>
+        <div class="form-group">
+          <label for="appoint5">Назначено явиться 5:</label>
+          <input type="date" class="form-control" name="appoint5">
+        </div>
+        <div class="form-group">
+          <label for="came5">Явился 5:</label>
+          <input type="date" class="form-control" name="came5">
+        </div>
+        <div class="form-group">
+          <label for="appoint6">Назначено явиться 6:</label>
+          <input type="date" class="form-control" name="appoint6">
+        </div>
+        <div class="form-group">
+          <label for="came6">Явился 6:</label>
+          <input type="date" class="form-control" name="came6">
+        </div>
+        <div class="form-group">
+          <label for="appoint7">Назначено явиться 7:</label>
+          <input type="date" class="form-control" name="appoint7">
+        </div>
+        <div class="form-group">
+          <label for="came7">Явился 7:</label>
+          <input type="date" class="form-control" name="came7">
+        </div>
+        <div class="form-group">
+          <label for="appoint8">Назначено явиться 8:</label>
+          <input type="date" class="form-control" name="appoint8">
+        </div>
+        <div class="form-group">
+          <label for="came8">Явился 8:</label>
+          <input type="date" class="form-control" name="came8">
+        </div>
+        <div class="form-group">
+          <label for="appoint9">Назначено явиться 9:</label>
+          <input type="date" class="form-control" name="appoint9">
+        </div><div class="form-group">
+          <label for="came9">Явился 9:</label>
+          <input type="date" class="form-control" name="came9">
+        </div>
+        <div class="form-group">
+          <label for="appoint10">Назначено явиться 10:</label>
+          <input type="date" class="form-control" name="appoint10">
+        </div>
+        <div class="form-group">
+          <label for="came10">Явился 10:</label>
+          <input type="date" class="form-control" name="came10">
+        </div>
+        <div class="form-group">
+          <label for="appoint11">Назначено явиться 11:</label>
+          <input type="date" class="form-control" name="appoint11">
+        </div>
+        <div class="form-group">
+          <label for="came11">Явился 11:</label>
+          <input type="date" class="form-control" name="came11">
+        </div>
+        <div class="form-group">
+          <label for="appoint12">Назначено явиться 12:</label>
+          <input type="date" class="form-control" name="appoint12">
+        </div>
+        <div class="form-group">
+          <label for="came12">Явился 12:</label>
+          <input type="date" class="form-control" name="came12">
+        </div>
+        <div class="form-group">
+          <label for="appoint13">Назначено явиться 13:</label>
+          <input type="date" class="form-control" name="appoint13">
+        </div>
+        <div class="form-group">
+          <label for="came13">Явился 13:</label>
+          <input type="date" class="form-control" name="came13">
+        </div>
+        <div class="form-group">
+          <label for="appoint14">Назначено явиться 14:</label>
+          <input type="date" class="form-control" name="appoint14">
+        </div>
+        <div class="form-group">
+          <label for="came13">Явился 14:</label>
+          <input type="date" class="form-control" name="came14">
+        </div>
+      </fieldset>
 
- <h2>Получить информацию по СНИЛС:</h2>
- <form method="POST" action="get_info.php">
-  СНИЛС: <input type="text" name="snilss">
-  <input type="submit" value="Получить информацию">
- </form>
+      <fieldset>
+        <legend>Диагнозы и лечебно-профилактические мероприятия:</legend>
 
- <h2>Обновить запись по СНИЛС:</h2>
- <form method="POST" action="update_info.php">
-  СНИЛС: <input type="text" name="snilss"><br>
-  <label for="stopdispanser">Дата прекращения диспансерного наблюдения:</label><br/>
-  <input type="date" name="stopdispanser" size="30"><br/>
-  <label for="controlappointments">Контроль посещений</label><br/>
-<label for="appoint2">Назначено явиться 1:</label><br/>
-<input type="date" name="appoint1" size="30"><br/>
-<label for="came2">Явился 1</label><br/>
-<input type="date" name="came1" size="30"><br/>
-<label for="appoint2">Назначено явиться 2:</label><br/>
-<input type="date" name="appoint2" size="30"><br/>
-<label for="came2">Явился 2</label><br/>
-<input type="date" name="came2" size="30"><br/>
-<label for="appoint4">Назначено явиться 3:</label><br/>
-<input type="date" name="appoint3" size="30"><br/>
-<label for="came3">Явился 3</label><br/>
-<input type="date" name="came3" size="30"><br/>
-<label for="appoint4">Назначено явиться 4:</label><br/>
-<input type="date" name="appoint4" size="30"><br/>
-<label for="came4">Явился 4</label><br/>
-<input type="date" name="came4" size="30"><br/>
-<label for="appoint5">Назначено явиться 5:</label><br/>
-<input type="date" name="appoint5" size="30"><br/>
-<label for="came5">Явился 5</label><br/>
-<input type="date" name="came5" size="30"><br/>
-<label for="appoint6">Назначено явиться 6:</label><br/>
-<input type="date" name="appoint6" size="30"><br/>
-<label for="came6">Явился 6</label><br/>
-<input type="date" name="came6" size="30"><br/>
-<label for="appoint7">Назначено явиться 7:</label><br/>
-<input type="date" name="appoint7" size="30"><br/>
-<label for="came7">Явился 7</label><br/>
-<input type="date" name="came7" size="30"><br/>
-<label for="appoint8">Назначено явиться 8:</label><br/>
-<input type="date" name="appoint8" size="30"><br/>
-<label for="came8">Явился 8</label><br/>
-<input type="date" name="came8" size="30"><br/>
-<label for="appoint9">Назначено явиться 9:</label><br/>
-<input type="date" name="appoint9" size="30"><br/>
-<label for="came9">Явился 9</label><br/>
-<input type="date" name="came9" size="30"><br/>
-<label for="appoint10">Назначено явиться 10:</label><br/>
-<input type="date" name="appoint10" size="30"><br/>
-<label for="came10">Явился 10</label><br/>
-<input type="date" name="came10" size="30"><br/>
-<label for="appoint11">Назначено явиться 11:</label><br/>
-<input type="date" name="appoint11" size="30"><br/>
-<label for="came11">Явился 11</label><br/>
-<input type="date" name="came11" size="30"><br/>
-<label for="appoint12">Назначено явиться 12:</label><br/>
-<input type="date" name="appoint12" size="30"><br/>
-<label for="came12">Явился 12</label><br/>
-<input type="date" name="came12" size="30"><br/>
-<label for="appoint13">Назначено явиться 13:</label><br/>
-<input type="date" name="appoint13" size="30"><br/>
-<label for="came13">Явился 13</label><br/>
-<input type="date" name="came13" size="30"><br/>
-<label for="appoint14">Назначено явиться 14:</label><br/>
-<input type="date" name="appoint14" size="30"><br/>
-<label for="came14">Явился 14</label><br/>
-<input type="date" name="came14" size="30"><br/>
-<label for="diagchange">Сведения об изменении диагноза:</label><br/>
-        <label for="diagchdate1">Дата 1:</label><br/>
-        <input type="date" name="diagchdate1" size="30"><br/>
-        <label for="diagchform1">Формулировка диагноза 1:</label><br/>
-        <input type="text" name="diagchform1" size="30"><br/>
-        <label for="diagchicd1">Код по МКБ-10 1:</label><br/>
-        <input type="text" name="diagchicd1" size="30"><br/>
-        <label for="diagchdoctor1">ФИО врача 1:</label><br/>
-        <input type="text" name="diagchdoctor1" size="30"><br/>
-        <label for="diagchdate2">Дата 2:</label><br/>
-        <input type="date" name="diagchdate2" size="30"><br/>
-        <label for="diagchform2">Формулировка диагноза 2:</label><br/>
-        <input type="text" name="diagchform2" size="30"><br/>
-        <label for="diagchicd2">Код по МКБ-10 2:</label><br/>
-        <input type="text" name="diagchicd2" size="30"><br/>
-        <label for="diagchdoctor2">ФИО врача 2:</label><br/>
-        <input type="text" name="diagchdoctor2" size="30"><br/>
-        <label for="diagchdate3">Дата 3:</label><br/>
-        <input type="date" name="diagchdate3" size="30"><br/>
-        <label for="diagchform3">Формулировка диагноза 3:</label><br/>
-        <input type="text" name="diagchform3" size="30"><br/>
-        <label for="diagchicd3">Код по МКБ-10 3:</label><br/>
-        <input type="text" name="diagchicd3" size="30"><br/>
-        <label for="diagchdoctor3">ФИО врача 3:</label><br/>
-        <input type="text" name="diagchdoctor3" size="30"><br/>
-        <label for="events">Лечебно-профилактические мероприятия:</label><br/>
-        <label for="event1">Мероприятие 1:</label><br/>
-        <input type="text" name="event1" size="30"><br/>
-        <label for="event1start">Дата начала 1:</label><br/>
-        <input type="date" name="event1start" size="30"><br/>
-        <label for="event1stop">Дата окончания 1:</label><br/>
-        <input type="date" name="event1stop" size="30"><br/>
-        <label for="finmark1">Отметка о выполнении 1:</label><br/>
-        <input type="text" name="finmark1" size="30"><br/>
-        <label for="eventdoc1">ФИО врача 1:</label><br/>
-        <input type="text" name="eventdoc1" size="30"><br/>
-        <label for="event2">Мероприятие 2:</label><br/>
-        <input type="text" name="event2" size="30"><br/>
-        <label for="event2start">Дата начала 2:</label><br/>
-        <input type="date" name="event2start" size="30"><br/>
-        <label for="event2stop">Дата окончания 2:</label><br/>
-        <input type="date" name="event2stop" size="30"><br/>
-        <label for="finmark2">Отметка о выполнении 2:</label><br/>
-        <input type="text" name="finmark2" size="30"><br/>
-        <label for="eventdoc2">ФИО врача 2:</label><br/>
-        <input type="text" name="eventdoc2" size="30"><br/>
-        <label for="event3">Мероприятие 3:</label><br/>
-        <input type="text" name="event3" size="30"><br/>
-        <label for="event3start">Дата начала 3:</label><br/>
-        <input type="date" name="event3start" size="30"><br/>
-        <label for="event3stop">Дата окончания 3:</label><br/>
-        <input type="date" name="event3stop" size="30"><br/>
-        <label for="finmark3">Отметка о выполнении 3:</label><br/>
-        <input type="text" name="finmark3" size="30"><br/>
-        <label for="eventdoc3">ФИО врача 3:</label><br/>
-        <input type="text" name="eventdoc3" size="30"><br/>
+        <div class="form-group">
+          <label for="diagchdate1">Дата 1:</label>
+          <input type="date" class="form-control" name="diagchdate1">
+        </div>
+        <div class="form-group">
+          <label for="diagchform1">Формулировка диагноза 1:</label>
+          <input type="text" class="form-control" name="diagchform1">
+        </div>
+        <div class="form-group">
+          <label for="diagchicd1">Код по МКБ-10 1:</label>
+          <input type="text" class="form-control" name="diagchicd1">
+        </div>
+        <div class="form-group">
+          <label for="diagchdoctor1">ФИО врача 1:</label>
+          <input type="text" class="form-control" name="diagchdoctor1">
+        </div>
 
-  <input type="submit" value="Обновить запись">
- </form>
- <a class="btn btn-outline-dark" href=index.html role="button">Назад</button>
-  <script src="bootstrap.bundle.min.js"></script>
+        <div class="form-group">
+          <label for="diagchdate2">Дата 2:</label>
+          <input type="date" class="form-control" name="diagchdate2">
+        </div>
+        <div class="form-group">
+          <label for="diagchform2">Формулировка диагноза 2:</label>
+          <input type="text" class="form-control" name="diagchform2">
+        </div>
+        <div class="form-group">
+          <label for="diagchicd2">Код по МКБ-10 2:</label>
+          <input type="text" class="form-control" name="diagchicd2">
+        </div>
+        <div class="form-group">
+          <label for="diagchdoctor2">ФИО врача 2:</label>
+          <input type="text" class="form-control" name="diagchdoctor2">
+        </div>
+
+        <div class="form-group">
+          <label for="diagchdate3">Дата 3:</label>
+          <input type="date" class="form-control" name="diagchdate3">
+        </div>
+        <div class="form-group">
+          <label for="diagchform3">Формулировка диагноза 3:</label>
+          <input type="text" class="form-control" name="diagchform3">
+        </div>
+        <div class="form-group">
+          <label for="diagchicd3">Код по МКБ-10 3:</label>
+          <input type="text" class="form-control" name="diagchicd3">
+        </div>
+        <div class="form-group">
+          <label for="diagchdoctor3">ФИО врача 3:</label>
+          <input type="text" class="form-control" name="diagchdoctor3">
+        </div>
+
+        <div class="form-group">
+          <label for="events">Лечебно-профилактические мероприятия:</label>
+          <div class="events">
+            <div class="event">
+              <div class="form-group">
+                <label for="event1">Мероприятие 1:</label>
+                <input type="text" class="form-control" name="event1">
+              </div>
+              <div class="form-group">
+                <label for="event1start">Дата начала 1:</label>
+                <input type="date" class="form-control" name="event1start">
+              </div>
+              <div class="form-group">
+                <label for="event1end">Дата окончания 1:</label>
+                <input type="date" class="form-control" name="event1end">
+              </div>
+            </div>
+
+            <div class="event">
+              <div class="form-group">
+                <label for="event2">Мероприятие 2:</label>
+                <input type="text" class="form-control" name="event2">
+              </div>
+              <div class="form-group">
+                <label for="event2start">Дата начала 2:</label>
+                <input type="date" class="form-control" name="event2start">
+              </div>
+              <div class="form-group">
+                <label for="event2end">Дата окончания 2:</label>
+                <input type="date" class="form-control" name="event2end">
+              </div>
+            </div>
+
+            <div class="event">
+              <div class="form-group">
+                <label for="event3">Мероприятие 3:</label>
+                <input type="text" class="form-control" name="event3">
+              </div>
+              <div class="form-group">
+                <label for="event3start">Дата начала 3:</label>
+                <input type="date" class="form-control" name="event3start">
+              </div>
+              <div class="form-group">
+                <label for="event3end">Дата окончания 3:</label>
+                <input type="date" class="form-control" name="event3end">
+              </div>
+            </div>
+
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary">Отправить</button>
+    </form>
+    <a class="btn btn-outline-dark mt-3" href="index.html" role="button">Назад</a>
+  </div>
+
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>
