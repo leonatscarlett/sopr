@@ -65,8 +65,7 @@
         <div class="form-group">
             <label for="diagnosis">Диагноз заболевания, по поводу которого 
             пациент подлежит амбулаторному наблюдению</label>
-            <input type="text" class="form-control" name="diagnosis" list="diagnosis">
-            <datalist id="diagnosis">
+            <select class="form-control" name="diagnosis">
                 <option>Лейкоплакия и другие изменения эпителия полости рта,включая язык</option>
                 <option>Абразивный хейлит Манганотти</option>
                 <option>Ограниченный гиперкератоз</option>
@@ -78,14 +77,12 @@
                 <option>Меланоз полости рта</option>
                 <option>Полиостозная фиброзная дисплазия</option>
                 <option>Лишай красный плоский (слизистой оболочки рта)</option>
-            </datalist>
         </div>
 
         <!-- Код МКБ-10 -->
         <div class="form-group">
             <label for="icd10">Код по МКБ-10</label>
-            <input type="text" class="form-control" name="icd10" list="icd10">
-            <datalist id="icd10">
+            <select class="form-control" name="icd10">
                 <option>K13.2</option>
                 <option>K13.0</option>
                 <option>D10.0</option>
@@ -95,7 +92,6 @@
                 <option>K13.7</option>
                 <option>Q78.1</option>
                 <option>L43</option>
-            </datalist>
         </div>
 
         <!-- Дата заполнения карты -->
