@@ -19,11 +19,18 @@
         <div class="form-group">
           <label for="stopdispanser">Дата прекращения диспансерного наблюдения:</label>
           <input type="date" class="form-control" name="stopdispanser">
-        </div>
-        <div class="form-group">
-          <label for="appoint1">Назначено явиться 1:</label>
-          <input type="date" class="form-control" name="appoint1">
-        </div>
+      </div>
+
+      <!-- Причины прекращения диспансерного наблюдения -->
+      <div class="form-group">
+          <label for="stopreason">Причины прекращения диспансерного наблюдения:</label>
+          <input type="text" class="form-control" name="stopreason" list="stopreason">
+          <datalist id="stopreason">
+              <option>Выздоровление - 1</option>
+              <option>Выбытие из региона обслуживания - 2</option>
+              <option>Смерть - 3</option>
+          </datalist>
+      </div>
         <div class="form-group">
           <label for="came1">Явился 1:</label>
           <input type="date" class="form-control" name="came1">

@@ -5,50 +5,6 @@
 <meta content="width=device-width, initial-scale=1.0">
 <title>Форма первичного заполнения формы 030/у</title>
 <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-<script type="text/javascript">
-    var diagnosisSelector = document.getElementsByName("diagnosis")[0];
-    var icd10Selector = document.getElementsByName("icd10")[0];
-    diagnosisSelector.addEventListener("change", function() {
-        switch(diagnosisSelector.value) {
-            case "Лейкоплакия и другие изменения эпителия полости рта,включая язык":
-                icd10Selector.value = "K13.2";
-                break;
-            case "Абразивный хейлит Манганотти":
-                icd10Selector.value = "K13.0";
-                break;
-            case "Ограниченный гиперкератоз":
-                icd10Selector.value = "K13.0";
-                break;
-            case "Бородавчатый предрак":
-                icd10Selector.value = "K13.0";
-                break;
-            case "Доброкачественное новообразование губы":
-                icd10Selector.value = "D10.0";
-                break;
-            case "Доброкачественное новообразование языка":
-                icd10Selector.value = "D10.1";
-                break;
-            case "Доброкачественное новообразование дна полости рта":
-                icd10Selector.value = "D10.2";
-                break;
-            case "Доброкачественное новообразование других неуточненных частей рта":
-                icd10Selector.value = "D10.3";
-                break;
-            case "Меланоз полости рта":
-                icd10Selector.value = "K13.7";
-                break;
-            case "Полиостозная фиброзная дисплазия":
-                icd10Selector.value = "Q78.1";
-                break;
-            case "Лишай красный плоский (слизистой оболочки рта)":
-                icd10Selector.value = "L43";
-                break;
-            default:
-                icd10Selector.value = "";
-                break;
-        }
-    });
-</script>
 </head>
 <body>
 <div class="container">
@@ -65,7 +21,7 @@
         <div class="form-group">
             <label for="diagnosis">Диагноз заболевания, по поводу которого 
             пациент подлежит амбулаторному наблюдению</label>
-            <select class="form-control" name="diagnosis">
+            <select class="form-control" name="diagnosis" list="diagnosis">
                 <option>Лейкоплакия и другие изменения эпителия полости рта,включая язык</option>
                 <option>Абразивный хейлит Манганотти</option>
                 <option>Ограниченный гиперкератоз</option>
@@ -83,7 +39,7 @@
         <!-- Код МКБ-10 -->
         <div class="form-group">
             <label for="icd10">Код по МКБ-10</label>
-            <select class="form-control" name="icd10">
+            <select class="form-control" name="icd10" list="icd10">
                 <option>K13.2</option>
                 <option>K13.0</option>
                 <option>D10.0</option>
@@ -105,7 +61,12 @@
         <!-- Специальность врача -->
         <div class="form-group">
             <label for="specialtyofdoctor">Специальность врача</label>
-            <input type="text" class="form-control" name="specialtyofdoctor">
+            <input type="text" class="form-control" name="specialtyofdoctor" list="specialtyofdoctor">
+            <datalist id="specialtyofdoctor">
+                <option>стоматология терапевтическая</option>
+                <option>стоматология хирургическая</option>
+                <option>стоматология ортопедическая</option>
+            </datalist>
         </div>
 
         <!-- ФИО врача -->
@@ -141,18 +102,7 @@
         <!-- Дата начала и прекращения диспансерного наблюдения -->
         <div class="form-group">
             <label for="startdispanser">Дата начала диспансерного наблюдения:</label>
-            <input type="date" class="form-control" name="stopdispanser">
-        </div>
-
-        <!-- Причины прекращения диспансерного наблюдения -->
-        <div class="form-group">
-            <label for="stopreason">Причины прекращения диспансерного наблюдения:</label>
-            <input type="text" class="form-control" name="stopreason" list="stopreason">
-            <datalist id="stopreason">
-                <option>Выздоровление - 1</option>
-                <option>Выбытие из региона обслуживания - 2</option>
-                <option>Смерть - 3</option>
-            </datalist>
+            <input type="date" class="form-control" name="startdispanser">
         </div>
 
         <!-- ФИО пациента -->
@@ -285,7 +235,34 @@
 </div>
 <div class="form-group">
     <label for="regstate">район:</label>
-    <input type="text" class="form-control" name="regstate">
+    <input type="text" class="form-control" name="regstate" list="regstate">
+    <datalist id="regstate">
+        <option>Рязанский район</option>
+            <option>Скопинский район</option>
+            <option>Александро-Невский район</option>
+            <option>Ермишинский район</option>
+            <option>Захаровский район</option>
+            <option>Кадомский район</option>
+            <option>Касимовский район</option>
+            <option>Клепиковский район</option>
+            <option>Кораблинский район</option>
+            <option>Милославский район</option>
+            <option>Михайловский район</option>
+            <option>Пителинский район</option>
+            <option>Пронский район</option>
+            <option>Путятинский район</option>
+            <option>Рыбновский район</option>
+            <option>Ряжский район</option>
+            <option>Сапожковский район</option>
+            <option>Сараевский район</option>
+            <option>Сасовский район</option>
+            <option>Спасский район</option>
+            <option>Старожиловский район</option>
+            <option>Ухоловский район</option>
+            <option>Чучковский район</option>
+            <option>Шацкий район</option>
+            <option>Шиловский район</option>
+    </datalist>
 </div>
 <div class="form-group">
     <label for="city">город:</label>
@@ -311,7 +288,7 @@
 <!-- Телефон пациента -->
 <div class="form-group">
     <label for="phone">телефон:</label>
-    <input type="tel" class="form-control" name="phone">
+    <input type="text" class="form-control" value="+7" name="phone" maxlength="12">
 </div>
 
 <!-- Категория льгот -->
@@ -326,10 +303,6 @@
     <div class="form-group">
         <label for="appoint1">Назначено явиться:</label>
         <input type="date" class="form-control" name="appoint1">
-    </div>
-    <div class="form-group">
-        <label for="came1">Явился(лась):</label>
-        <input type="date" class="form-control" name="came1">
     </div>
     <fieldset>
         <legend>Сведения об изменении диагноза:</legend>
@@ -390,7 +363,51 @@
 <a class="btn btn-outline-dark mt-3" href="index.html" role="button">Назад</a>
 
 </div>
-
+<script type="text/javascript">
+    var diagnosisSelector = document.getElementsByName("diagnosis")[0];
+    var icd10Selector = document.getElementsByName("icd10")[0];
+    diagnosisSelector.addEventListener("change", function() {
+        switch(diagnosisSelector.value) {
+            case "Лейкоплакия и другие изменения эпителия полости рта,включая язык":
+                icd10Selector.value = "K13.2";
+                break;
+            case "Абразивный хейлит Манганотти":
+                icd10Selector.value = "K13.0";
+                break;
+            case "Ограниченный гиперкератоз":
+                icd10Selector.value = "K13.0";
+                break;
+            case "Бородавчатый предрак":
+                icd10Selector.value = "K13.0";
+                break;
+            case "Доброкачественное новообразование губы":
+                icd10Selector.value = "D10.0";
+                break;
+            case "Доброкачественное новообразование языка":
+                icd10Selector.value = "D10.1";
+                break;
+            case "Доброкачественное новообразование дна полости рта":
+                icd10Selector.value = "D10.2";
+                break;
+            case "Доброкачественное новообразование других неуточненных частей рта":
+                icd10Selector.value = "D10.3";
+                break;
+            case "Меланоз полости рта":
+                icd10Selector.value = "K13.7";
+                break;
+            case "Полиостозная фиброзная дисплазия":
+                icd10Selector.value = "Q78.1";
+                break;
+            case "Лишай красный плоский (слизистой оболочки рта)":
+                icd10Selector.value = "L43";
+                break;
+            default:
+                icd10Selector.value = "";
+                break;
+        }
+    });
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 </body>

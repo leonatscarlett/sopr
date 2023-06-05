@@ -11,7 +11,7 @@ if (!$conn) {
 // Получение значения уникального ID и новой строки из запроса POST
 $snilss = $_POST['snilss'];
 $stopdispanser = $_POST['stopdispanser'];
-$appoint1 = $_POST['appoint1'];
+$stopreason = $_POST['stopreason'];
 $came1 = $_POST['came1'];
 $appoint2 = $_POST['appoint2'];
 $came2 = $_POST['came2'];
@@ -70,7 +70,7 @@ $eventdoc3 = $_POST['eventdoc3'];
 
 $sql = "UPDATE patientdb SET ";
 
-$fields = ['stopdispanser', 'appoint1', 'came1', 'appoint2', 'came2', 'appoint3', 'came3', 'appoint4', 'came4', 'appoint5', 'came5', 'appoint6', 'came6', 'appoint7', 'came7', 'appoint8', 'came8', 'appoint9', 'came9', 'appoint10', 'came10', 'appoint11', 'came11', 'appoint12', 'came12', 'appoint13', 'came13', 'appoint14', 'came14', 'diagchdate1', 'diagchform1', 'diagchicd1', 'diagchdoctor1', 'diagchdate2', 'diagchform2', 'diagchicd2', 'diagchdoctor2', 'diagchdate3', 'diagchform3', 'diagchicd3', 'diagchdoctor3', 'event1', 'event1start', 'event1stop', 'finmark1', 'eventdoc1', 'event2', 'event2start', 'event2stop', 'finmark2', 'eventdoc2', 'event3', 'event3start', 'event3stop', 'finmark3', 'eventdoc3'];
+$fields = ['stopdispanser', 'stopreason', 'came1', 'appoint2', 'came2', 'appoint3', 'came3', 'appoint4', 'came4', 'appoint5', 'came5', 'appoint6', 'came6', 'appoint7', 'came7', 'appoint8', 'came8', 'appoint9', 'came9', 'appoint10', 'came10', 'appoint11', 'came11', 'appoint12', 'came12', 'appoint13', 'came13', 'appoint14', 'came14', 'diagchdate1', 'diagchform1', 'diagchicd1', 'diagchdoctor1', 'diagchdate2', 'diagchform2', 'diagchicd2', 'diagchdoctor2', 'diagchdate3', 'diagchform3', 'diagchicd3', 'diagchdoctor3', 'event1', 'event1start', 'event1stop', 'finmark1', 'eventdoc1', 'event2', 'event2start', 'event2stop', 'finmark2', 'eventdoc2', 'event3', 'event3start', 'event3stop', 'finmark3', 'eventdoc3'];
 $values = [];
 
 foreach ($fields as $field) {

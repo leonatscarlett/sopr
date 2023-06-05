@@ -20,8 +20,8 @@ $dateofdiagnosis = mysqli_real_escape_string($link, $_REQUEST['dateofdiagnosis']
 $primarydiagnosis = mysqli_real_escape_string($link, $_REQUEST['primarydiagnosis']);
 $typeoffinding = mysqli_real_escape_string($link, $_REQUEST['typeoffinding']); 
 $startdispanser = mysqli_real_escape_string($link, $_REQUEST['startdispanser']);
-$stopdispanser = mysqli_real_escape_string($link, $_REQUEST['stopdispanser']);
-$stopreason = mysqli_real_escape_string($link, $_REQUEST['stopreason']);
+/* $stopdispanser = mysqli_real_escape_string($link, $_REQUEST['stopdispanser']);
+$stopreason = mysqli_real_escape_string($link, $_REQUEST['stopreason']); */
 $patientname = mysqli_real_escape_string($link, $_REQUEST['patientname']);
 $sex = mysqli_real_escape_string($link, $_REQUEST['sex']);
 $dob = mysqli_real_escape_string($link, $_REQUEST['dob']);
@@ -35,7 +35,7 @@ $flat = mysqli_real_escape_string($link, $_REQUEST['flat']);
 $phone = mysqli_real_escape_string($link, $_REQUEST['phone']);
 $lgota = mysqli_real_escape_string($link, $_REQUEST['lgota']);
 $appoint1 = mysqli_real_escape_string($link, $_REQUEST['appoint1']);
-$came1 = mysqli_real_escape_string($link, $_REQUEST['came1']);
+/* $came1 = mysqli_real_escape_string($link, $_REQUEST['came1']); */
 $diagchdate1 = mysqli_real_escape_string($link, $_REQUEST['diagchdate1']);
 $diagchform1 = mysqli_real_escape_string($link, $_REQUEST['diagchform1']);
 $diagchicd1 = mysqli_real_escape_string($link, $_REQUEST['diagchicd1']);
@@ -49,7 +49,7 @@ $eventdoc1 = mysqli_real_escape_string($link, $_REQUEST['eventdoc1']);
 $snils = mysqli_real_escape_string($link, $_REQUEST['snils']);
 /* Попытка выполнения запроса вставки.
 Вставка выполняется в определенную таблицу БД, перечисляем переменные из прошлых запросов */
-$sql = "INSERT INTO patientdb (clinicname, diagnosis, icd10, dateoffilling, specialtyofdoctor, doctorname, dateofdiagnosis, primarydiagnosis, typeoffinding, startdispanser, stopdispanser, stopreason, patientname, sex, dob, regsubj, regstate, city, county, street, house, flat, phone, lgota, appoint1, came1, diagchdate1, diagchform1, diagchicd1, diagchdoctor1, complimentarydis, event1, event1start, event1stop, finmark1, eventdoc1, snils) VALUES ('$clinicname', '$diagnosis', '$icd10', '$dateoffilling', '$specialtyofdoctor', '$doctorname', '$dateofdiagnosis', '$primarydiagnosis', '$typeoffinding', '$startdispanser', '$stopdispanser', '$stopreason', '$patientname', '$sex', '$dob', '$regsubj', '$regstate', '$city', '$county', '$street', '$house', '$flat', '$phone', '$lgota', '$appoint1', '$came1', '$diagchdate1', '$diagchform1', '$diagchicd1', '$diagchdoctor1', '$complimentarydis', '$event1', '$event1start', '$event1stop', '$finmark1', '$eventdoc1', '$snils')";
+$sql = "INSERT INTO patientdb (clinicname, diagnosis, icd10, dateoffilling, specialtyofdoctor, doctorname, dateofdiagnosis, primarydiagnosis, typeoffinding, startdispanser, patientname, sex, dob, regsubj, regstate, city, county, street, house, flat, phone, lgota, appoint1, came1, diagchdate1, diagchform1, diagchicd1, diagchdoctor1, complimentarydis, event1, event1start, event1stop, finmark1, eventdoc1, snils) VALUES ('$clinicname', '$diagnosis', '$icd10', '$dateoffilling', '$specialtyofdoctor', '$doctorname', '$dateofdiagnosis', '$primarydiagnosis', '$typeoffinding', '$startdispanser', '$patientname', '$sex', '$dob', '$regsubj', '$regstate', '$city', '$county', '$street', '$house', '$flat', '$phone', '$lgota', '$appoint1', '$diagchdate1', '$diagchform1', '$diagchicd1', '$diagchdoctor1', '$complimentarydis', '$event1', '$event1start', '$event1stop', '$finmark1', '$eventdoc1', '$snils')";
 /*Простой JS скрипт для возвращения на исходную страницу после введения данных. Выдает окно об успешности введения данных. */
 if(mysqli_query($link, $sql)){
     echo "<script LANGUAGE='JavaScript'>
