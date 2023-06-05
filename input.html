@@ -5,6 +5,50 @@
 <meta content="width=device-width, initial-scale=1.0">
 <title>Форма первичного заполнения формы 030/у</title>
 <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+<script type="text/javascript">
+    var diagnosisSelector = document.getElementsByName("diagnosis")[0];
+    var icd10Selector = document.getElementsByName("icd10")[0];
+    diagnosisSelector.addEventListener("change", function() {
+        switch(diagnosisSelector.value) {
+            case "Лейкоплакия и другие изменения эпителия полости рта,включая язык":
+                icd10Selector.value = "K13.2";
+                break;
+            case "Абразивный хейлит Манганотти":
+                icd10Selector.value = "K13.0";
+                break;
+            case "Ограниченный гиперкератоз":
+                icd10Selector.value = "K13.0";
+                break;
+            case "Бородавчатый предрак":
+                icd10Selector.value = "K13.0";
+                break;
+            case "Доброкачественное новообразование губы":
+                icd10Selector.value = "D10.0";
+                break;
+            case "Доброкачественное новообразование языка":
+                icd10Selector.value = "D10.1";
+                break;
+            case "Доброкачественное новообразование дна полости рта":
+                icd10Selector.value = "D10.2";
+                break;
+            case "Доброкачественное новообразование других неуточненных частей рта":
+                icd10Selector.value = "D10.3";
+                break;
+            case "Меланоз полости рта":
+                icd10Selector.value = "K13.7";
+                break;
+            case "Полиостозная фиброзная дисплазия":
+                icd10Selector.value = "Q78.1";
+                break;
+            case "Лишай красный плоский (слизистой оболочки рта)":
+                icd10Selector.value = "L43";
+                break;
+            default:
+                icd10Selector.value = "";
+                break;
+        }
+    });
+</script>
 </head>
 <body>
 <div class="container">
@@ -21,7 +65,20 @@
         <div class="form-group">
             <label for="diagnosis">Диагноз заболевания, по поводу которого 
             пациент подлежит амбулаторному наблюдению</label>
-            <input type="text" class="form-control" name="diagnosis">
+            <input type="text" class="form-control" name="diagnosis" list="diagnosis">
+            <datalist id="diagnosis">
+                <option>Лейкоплакия и другие изменения эпителия полости рта,включая язык</option>
+                <option>Абразивный хейлит Манганотти</option>
+                <option>Ограниченный гиперкератоз</option>
+                <option>Бородавчатый предрак</option>
+                <option>Доброкачественное новообразование губы</option>
+                <option>Доброкачественное новообразование языка</option>
+                <option>Доброкачественное новообразование дна полости рта</option>
+                <option>Доброкачественное новообразование других неуточненных частей рта</option>
+                <option>Меланоз полости рта</option>
+                <option>Полиостозная фиброзная дисплазия</option>
+                <option>Лишай красный плоский (слизистой оболочки рта)</option>
+            </datalist>
         </div>
 
         <!-- Код МКБ-10 -->
