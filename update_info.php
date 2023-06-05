@@ -35,7 +35,7 @@ $finmark = $_POST['finmark'];
 $eventdoc_field = $_POST['eventdoc_field'];
 $eventdoc = $_POST['eventdoc'];
 
-$sql = "UPDATE patientdb SET $appoint_field = '$dateappoint', $came_field = '$datecame', $diagchdate_field = '$diagchdate', $diagchform_field = '$diagchform', $diagchicd_field = '$diagchicd', $diagchdoctor_field = '$diagchdoctor', $event_field = '$event', $eventstart_field = '$eventstart', $eventstop_field = '$eventstop', $finmark_field = '$finmark', $eventdoc_field = '$eventdoc', stopdispanser = 'stopdispanser', stopreason = 'stopreason' WHERE snils=$snilss";
+$sql = "UPDATE patientdb SET $appoint_field='$dateappoint', $came_field='$datecame', $diagchdate_field='$diagchdate', $diagchform_field ='$diagchform', $diagchicd_field='$diagchicd', $diagchdoctor_field='$diagchdoctor', $event_field='$event', $eventstart_field='$eventstart', $eventstop_field='$eventstop', $finmark_field='$finmark', $eventdoc_field='$eventdoc', stopdispanser='stopdispanser', stopreason='stopreason' WHERE snils=$snilss";
 
 /* $fields = ['stopdispanser', 'stopreason', 'diagchdate1', 'diagchform1', 'diagchicd1', 'diagchdoctor1', 'diagchdate2', 'diagchform2', 'diagchicd2', 'diagchdoctor2', 'diagchdate3', 'diagchform3', 'diagchicd3', 'diagchdoctor3', 'event1', 'event1start', 'event1stop', 'finmark1', 'eventdoc1', 'event2', 'event2start', 'event2stop', 'finmark2', 'eventdoc2', 'event3', 'event3start', 'event3stop', 'finmark3', 'eventdoc3'];
 $values = [];
