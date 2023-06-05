@@ -64,133 +64,95 @@
           <label for="datecame">Дата явки:</label>
           <input type="date" class="form-control" name="datecame">
         </div>
-        <input type="hidden" name="appoint_field" id="appoint_field" value="appoint1">
-        <input type="hidden" name="came_field" id="came_field" value="came1">
       </fieldset>
 
       <fieldset>
         <legend>Диагнозы и лечебно-профилактические мероприятия:</legend>
+        <div class="form-group">
+          <label for="diagch_select">Изменение диагноза:</label>
+          <select class="form-control" id="diagch_select" name="diagch_select">
+            <option value="diagch1">Изменение 1</option>
+            <option value="diagch2">Изменение 2</option>
+            <option value="diagch3">Изменение 3</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="diagchdate">Дата:</label>
+          <input type="date" class="form-control" name="diagchdate">
+        </div>
+        <div class="form-group">
+          <label for="diagchform">Формулировка диагноза:</label>
+          <select class="form-control" name="diagchform">
+            <option>Лейкоплакия и другие изменения эпителия полости рта,включая язык</option>
+            <option>Абразивный хейлит Манганотти</option>
+            <option>Ограниченный гиперкератоз</option>
+            <option>Бородавчатый предрак</option>
+            <option>Доброкачественное новообразование губы</option>
+            <option>Доброкачественное новообразование языка</option>
+            <option>Доброкачественное новообразование дна полости рта</option>
+            <option>Доброкачественное новообразование других неуточненных частей рта</option>
+            <option>Меланоз полости рта</option>
+            <option>Полиостозная фиброзная дисплазия</option>
+            <option>Лишай красный плоский (слизистой оболочки рта)</option>
+            </select>
+        </div>
+        <div class="form-group">
+          <label for="diagchicd">Код по МКБ-10:</label>
+          <select class="form-control" name="diagchicd">
+            <option>K13.2</option>
+            <option>K13.0</option>
+            <option>D10.0</option>
+            <option>D10.1</option>
+            <option>D10.2</option>
+            <option>D10.3</option>
+            <option>K13.7</option>
+            <option>Q78.1</option>
+            <option>L43</option>
+        </select>
+        </div>
+        <div class="form-group">
+          <label for="diagchdoctor">ФИО врача:</label>
+          <input type="text" class="form-control" name="diagchdoctor">
+        </div>
 
-        <div class="form-group">
-          <label for="diagchdate1">Дата 1:</label>
-          <input type="date" class="form-control" name="diagchdate1">
-        </div>
-        <div class="form-group">
-          <label for="diagchform1">Формулировка диагноза 1:</label>
-          <input type="text" class="form-control" name="diagchform1">
-        </div>
-        <div class="form-group">
-          <label for="diagchicd1">Код по МКБ-10 1:</label>
-          <input type="text" class="form-control" name="diagchicd1">
-        </div>
-        <div class="form-group">
-          <label for="diagchdoctor1">ФИО врача 1:</label>
-          <input type="text" class="form-control" name="diagchdoctor1">
-        </div>
-
-        <div class="form-group">
-          <label for="diagchdate2">Дата 2:</label>
-          <input type="date" class="form-control" name="diagchdate2">
-        </div>
-        <div class="form-group">
-          <label for="diagchform2">Формулировка диагноза 2:</label>
-          <input type="text" class="form-control" name="diagchform2">
-        </div>
-        <div class="form-group">
-          <label for="diagchicd2">Код по МКБ-10 2:</label>
-          <input type="text" class="form-control" name="diagchicd2">
-        </div>
-        <div class="form-group">
-          <label for="diagchdoctor2">ФИО врача 2:</label>
-          <input type="text" class="form-control" name="diagchdoctor2">
-        </div>
-
-        <div class="form-group">
-          <label for="diagchdate3">Дата 3:</label>
-          <input type="date" class="form-control" name="diagchdate3">
-        </div>
-        <div class="form-group">
-          <label for="diagchform3">Формулировка диагноза 3:</label>
-          <input type="text" class="form-control" name="diagchform3">
-        </div>
-        <div class="form-group">
-          <label for="diagchicd3">Код по МКБ-10 3:</label>
-          <input type="text" class="form-control" name="diagchicd3">
-        </div>
-        <div class="form-group">
-          <label for="diagchdoctor3">ФИО врача 3:</label>
-          <input type="text" class="form-control" name="diagchdoctor3">
-        </div>
 
         <div class="form-group">
           <label for="events">Лечебно-профилактические мероприятия:</label>
           <div class="events">
             <div class="event">
               <div class="form-group">
-                <label for="event1">Мероприятие 1:</label>
-                <input type="text" class="form-control" name="event1">
+                <label for="event_select">Выбор мероприятия:</label>
+                <select class="form-control" id="event_select" name="event_select">
+                  <option value="even1">Мероприятие 1</option>
+                  <option value="even2">Мероприятие 2</option>
+                  <option value="even3">Мероприятие 3</option>
+                </select>
               </div>
               <div class="form-group">
-                <label for="event1start">Дата начала 1:</label>
-                <input type="date" class="form-control" name="event1start">
+                <label for="event">Мероприятие:</label>
+                <input type="text" class="form-control" name="event">
               </div>
               <div class="form-group">
-                <label for="event1end">Дата окончания 1:</label>
-                <input type="date" class="form-control" name="event1stop">
+                <label for="eventstart">Дата начала:</label>
+                <input type="date" class="form-control" name="eventstart">
               </div>
               <div class="form-group">
-                <label for="finmark1">Отметка о выполнении:</label>
-                <input type="text" class="form-control" name="finmark1">
+                <label for="eventend">Дата окончания:</label>
+                <input type="date" class="form-control" name="eventstop">
               </div>
               <div class="form-group">
-                <label for="eventdoc1">ФИО врача:</label>
-                <input type="text" class="form-control" name="eventdoc1">
-              </div>
-            </div>
-
-            <div class="event">
-              <div class="form-group">
-                <label for="event2">Мероприятие 2:</label>
-                <input type="text" class="form-control" name="event2">
+                <label for="finmark">Отметка о выполнении:</label>
+                <select class="form-control" name="finmark">
+                  <option> </option>
+                  <option>Выполнено</option>
+                  <option>Не выполнено</option>
+                </select>
               </div>
               <div class="form-group">
-                <label for="event2start">Дата начала 2:</label>
-                <input type="date" class="form-control" name="event2start">
-              </div>
-              <div class="form-group">
-                <label for="event2end">Дата окончания 2:</label>
-                <input type="date" class="form-control" name="event2stop">
-              </div>
-              <div class="form-group">
-                <label for="finmark1">Отметка о выполнении:</label>
-                <input type="text" class="form-control" name="finmark2">
-              </div>
-              <div class="form-group">
-                <label for="eventdoc1">ФИО врача:</label>
-                <input type="text" class="form-control" name="eventdoc2">
+                <label for="eventdoc">ФИО врача:</label>
+                <input type="text" class="form-control" name="eventdoc">
               </div>
             </div>
-
-            <div class="event">
-              <div class="form-group">
-                <label for="event3">Мероприятие 3:</label>
-                <input type="text" class="form-control" name="event3">
-              </div>
-              <div class="form-group">
-                <label for="event3start">Дата начала 3:</label>
-                <input type="date" class="form-control" name="event3start">
-              </div>
-              <div class="form-group">
-                <label for="event3end">Дата окончания 3:</label>
-                <input type="date" class="form-control" name="event3stop">
-                <div class="form-group">
-                  <label for="finmark1">Отметка о выполнении:</label>
-                  <input type="text" class="form-control" name="finmark3">
-                </div>
-                <div class="form-group">
-                  <label for="eventdoc1">ФИО врача:</label>
-                  <input type="text" class="form-control" name="eventdoc3">
-                </div>
               </div>
             </div>
             <legend>Прекращение диспансерного наблюдения:</legend>
@@ -209,6 +171,17 @@
                 <option>Смерть - 3</option>
               </datalist>
             </div>
+            <input type="hidden" name="appoint_field" id="appoint_field" value="appoint1">
+            <input type="hidden" name="came_field" id="came_field" value="came1">
+            <input type="hidden" name="diagchform_field" id="diagchform_field" value="diagchform1">
+            <input type="hidden" name="diagchdate_field" id="diagchdate_field" value="diagchdate1">
+            <input type="hidden" name="diagchicd_field" id="diagchicd_field" value="diagchicd1">
+            <input type="hidden" name="diagchdoctor_field" id="diagchdoctor_field" value="diagchdoctor1">
+            <input type="hidden" name="event_field" id="event_field" value="event1">
+            <input type="hidden" name="eventstart_field" id="eventstart_field" value="event1start">
+            <input type="hidden" name="eventstop_field" id="eventstop_field" value="event1stop">
+            <input type="hidden" name="finmark_field" id="finmark_field" value="finmark1">
+            <input type="hidden" name="eventdoc_field" id="eventdoc_field" value="eventdoc1">
       </fieldset>
 
       <button type="submit" class="btn btn-primary">Отправить</button>
@@ -216,6 +189,126 @@
     <a class="btn btn-outline-dark mt-3" href="index.html" role="button">Назад</a>
   </div>
   <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script type="text/javascript">
+    var diagchformSelector = document.getElementsByName("diagchform")[0];
+    var diagchicdSelector = document.getElementsByName("diagchicd")[0];
+    diagchformSelector.addEventListener("change", function() {
+        switch(diagchformSelector.value) {
+            case "Лейкоплакия и другие изменения эпителия полости рта,включая язык":
+                giagchicdSelector.value = "K13.2";
+                break;
+            case "Абразивный хейлит Манганотти":
+                giagchicdSelector.value = "K13.0";
+                break;
+            case "Ограниченный гиперкератоз":
+                giagchicdSelector.value = "K13.0";
+                break;
+            case "Бородавчатый предрак":
+                giagchicdSelector.value = "K13.0";
+                break;
+            case "Доброкачественное новообразование губы":
+                giagchicdSelector.value = "D10.0";
+                break;
+            case "Доброкачественное новообразование языка":
+                giagchicdSelector.value = "D10.1";
+                break;
+            case "Доброкачественное новообразование дна полости рта":
+                giagchicdSelector.value = "D10.2";
+                break;
+            case "Доброкачественное новообразование других неуточненных частей рта":
+                giagchicdSelector.value = "D10.3";
+                break;
+            case "Меланоз полости рта":
+                giagchicdSelector.value = "K13.7";
+                break;
+            case "Полиостозная фиброзная дисплазия":
+                giagchicdSelector.value = "Q78.1";
+                break;
+            case "Лишай красный плоский (слизистой оболочки рта)":
+                giagchicdSelector.value = "L43";
+                break;
+            default:
+                giagchicdSelector.value = "";
+                break;
+        }
+    });
+    </script>
+      <script type="text/javascript">
+        var eventselectSelector = document.getElementsByName("event_select")[0];
+        var eventSelector = document.getElementsByName("event_field")[0];
+        var eventstartSelector = document.getElementsByName("eventstart_field")[0];
+        var eventstopSelector = document.getElementsByName("eventstop_field")[0];
+        var eventfinSelector = document.getElementsByName("eventfin_field")[0];
+        var eventdocSelector = document.getElementsByName("eventdoc_field")[0];
+        eventselectSelector.addEventListener("change", function() {
+            switch(eventselectSelector.value) {
+                case "even1":
+                    eventSelector = "event1";
+                    eventstartSelector = "event1start";
+                    eventstopSelector = "event1stop";
+                    eventfinSelector = "eventfin1";
+                    eventdocSelector = "eventdoc1";
+                    break;
+                case "even2":
+                    eventSelector = "event2";
+                    eventstartSelector = "event2start";
+                    eventstopSelector = "event2stop";
+                    eventfinSelector = "eventfin2";
+                    eventdocSelector = "eventdoc2";
+                    break;
+                case "even3":
+                    eventSelector = "event2";
+                    eventstartSelector = "event2start";
+                    eventstopSelector = "event2stop";
+                    eventfinSelector = "eventfin2";
+                    eventdocSelector = "eventdoc2";
+                    break;
+                default:
+                    eventSelector = "";
+                    eventstartSelector = "";
+                    eventstopSelector = "";
+                    eventfinSelector = "";
+                    eventdocSelector = "";
+                    break;
+            }
+        });
+        </script>
+        </script>
+        <script type="text/javascript">
+          var diagchselectSelector = document.getElementsByName("diagch_select")[0];
+          var diagchformSelector = document.getElementsByName("diagchform_field")[0];
+          var diagchdateSelector = document.getElementsByName("diagchdate_field")[0];
+          var diagchicdSelector = document.getElementsByName("diagchicd_field")[0];
+          var diagchdoctorSelector = document.getElementsByName("diagchdoctor_field")[0];
+          diagchselectSelector.addEventListener("change", function() {
+              switch(diagchselectSelector.value) {
+                  case "diagch1":
+                      diagchformSelector = "diagchform1";
+                      diagchdateSelector = "diagchdate1";
+                      diagchicdSelector = "diagchdate1";
+                      diagchdoctorSelector = "diagchdoctor1";
+                      break;
+                  case "diagch2":
+                      diagchformSelector = "diagchform2";
+                      diagchdateSelector = "diagchdate2";
+                      diagchicdSelector = "diagchdate2";
+                      diagchdoctorSelector = "diagchdoctor2";
+                      break;
+                  case "diagch3":
+                      diagchformSelector = "diagchform3";
+                      diagchdateSelector = "diagchdate3";
+                      diagchicdSelector = "diagchdate3";
+                      diagchdoctorSelector = "diagchdoctor3";
+                      break;
+                  default:
+                      diagchformSelector = "";
+                      diagchdateSelector = "";
+                      diagchicdSelector = "";
+                      diagchdoctorSelector = "";
+                      break;
+              }
+          });
+          </script>
   <script>
     $("#appoint_select").change(function() {
       var value = $(this).val();
