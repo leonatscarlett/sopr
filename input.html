@@ -11,11 +11,12 @@
     <h2 class="mb-3">Форма первичного заполнения формы 030/у</h2>
     <form action="send.php" method="post">
         <!-- Наименование медицинской организации -->
+       
         <div class="form-group">
             <label for="clinicname">Наименование медицинской организации</label>
             <input type="text" class="form-control" name="clinicname">
         </div>
-
+         <legend>Сведения о пациенте:</legend>
         <!-- Диагноз заболевания, по поводу которого пациент подлежит
         амбулаторному наблюдению -->
         <div class="form-group">
@@ -305,24 +306,7 @@
         <input type="date" class="form-control" name="appoint1">
     </div>
     <fieldset>
-        <legend>Сведения об изменении диагноза:</legend>
-        <div class="form-group">
-            <label for="diagchdate1">Дата:</label>
-            <input type="date" class="form-control" name="diagchdate1">
-        </div>
-        <div class="form-group">
-            <label for="diagchform1">Формулировка диагноза:</label>
-            <input type="text" class="form-control" name="diagchform1">
-        </div>
-        <div class="form-group">
-            <label for="diagchicd1">Код по МКБ-10:</label>
-            <input type="text" class="form-control" name="diagchicd1">
-        </div>
-        <div class="form-group">
-            <label for="diagchdoctor1">ФИО врача:</label>
-            <input type="text" class="form-control" name="diagchdoctor1">
-        </div>
-    </fieldset>
+        <legend>Сопутствующие заболевания:</legend>
     <div class="form-group">
         <label for="complimentarydis">Сопутствующие заболевания:</label>
         <input type="text" class="form-control" name="complimentarydis">
