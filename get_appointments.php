@@ -1,5 +1,5 @@
 <?php
-
+function getAppointments($snils) {
 // подключаемся к базе данных
 $dbserver = 'localhost';
 $dbuser = 'collector';
@@ -7,30 +7,51 @@ $dbpassword = 'connector';
 $dbname = 'soprdb';
 $mysqli = new mysqli($dbserver, $dbuser, $dbpassword, $dbname);
 if(mysqli_connect_errno()) {
- echo "Failed to connect to MySQL: " . mysqli_connect_error();
- exit();
-}
-
-// получаем snils из запроса
-$snils = $_POST['snils'];
-
-// получаем даты посещений из базы данных и записываем их в массив
-$query = "SELECT appoint1, appoint2, appoint3, appoint4, appoint5, appoint6, appoint7, came1, came2, came3, came4, came5, came6, came7 FROM patientdb WHERE snils='$snils'";
+    echo "Failed to connect to MySQL: " . mysqli_connect_error();
+    exit();
+  }
+// формируем запрос к базе данных
+  // получаем snils из формы на предыдущей странице
+  $snils = $_POST['snils'];
+$query = "SELECT appoint1, appoint2, appoint3, appoint4, appoint5, appoint6, appoint7 FROM patientdb WHERE snils='$snils'";
 $result = $mysqli->query($query);
 $data = array();
 if($result->num_rows == 1) {
- $row = $result->fetch_assoc();
- for($i = 1; $i <= 7; $i++) {
-  $data['appoint'.$i] = $row['appoint'.$i];
-  $data['came'.$i] = $row['came'.$i];
- }
+  // получаем данные из базы данных и записываем их в массив
+  $row = $result->fetch_assoc();
+  $data['appoint1'] = $row['appoint1'];
+  $data['appoint2'] = $row['appoint2'];
+  $data['appoint3'] = $row['appoint3'];
+  $data['appoint4'] = $row['appoint4'];
+  $data['appoint5'] = $row['appoint5'];
+  $data['appoint6'] = $row['appoint6'];
+  $data['appoint7'] = $row['appoint7'];
+
+
+
+// получаем даты посещений для заполнения таблицы
+$data = getAppointments($snils);
+
+// заменяем переменные в таблице на селекторы даты
+foreach($data as $key => $value) {
+  if($value != null) {
+    // если в базе данных есть дата, то показываем селектор даты с этой датой
+    $selector = '<input type="date" name="'.$key.'" value="'.$value.'">';
+  } else {
+    // иначе показываем просто селектор даты
+    $selector = '<input type="date" name="'.$key.'">';
+  }
+  
+  // заменяем переменную в таблице на селектор даты
+  $table = str_replace('{{ '.$key.' }}', $selector, $table);
+}
 }
 
 // закрываем соединение с базой данных
 $mysqli->close();
 
-// отправляем массив с датами обратно на клиент
-echo json_encode($data);
+return $data;
+}
 
 ?>
 <!DOCTYPE  html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -54,31 +75,31 @@ echo json_encode($data);
 </head>
 <body>
  <form id="dates-form">
-  <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
-   <tr style="border:1px solid black;">
-    <td colspan="8" style="text-align:center;">Даты посещений</td>
-   </tr>
-   <tr style="border:1px solid black;">
-    <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Назначено явиться</td>
-    <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" name="appoint1"></td>
-    <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" name="appoint2"></td>
-    <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" name="appoint3"></td>
-    <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" name="appoint4"></td>
-    <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" name="appoint5"></td>
-    <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" name="appoint6"></td>
-    <td style="border-bottom:1px solid black;width:12.5%;"><input type="date" name="appoint7"></td>
-   </tr>
-   <tr style="border:1px solid black;">
-    <td style="border-right:1px solid black;width:25%;">Явился(лась)</td>
-    <td style="border-right:1px solid black;width:12.5%;"><input type="date" name="came1"></td>
-    <td style="border-right:1px solid black;width:12.5%;"><input type="date" name="came2"></td>
-    <td style="border-right:1px solid black;width:12.5%;"><input type="date" name="came3"></td>
-    <td style="border-right:1px solid black;width:12.5%;"><input type="date" name="came4"></td>
-    <td style="border-right:1px solid black;width:12.5%;"><input type="date" name="came5"></td>
-    <td style="border-right:1px solid black;width:12.5%;"><input type="date" name="came6"></td>
-    <td style="width:12.5%;"><input type="date" name="came7"></td>
-   </tr>
-  </table>
+ <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
+    <tr style="border:1px solid black;">
+       <td colspan="8" style="text-align:center;">Даты посещений</td>
+    </tr>
+    <tr style="border:1px solid black;">
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Назначено явиться</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint1 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint2 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint3 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint4 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint5 }}</td>
+       <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint6 }}</td>
+       <td style="border-bottom:1px solid black;width:12.5%;">{{ appoint7 }}</td>
+    </tr>
+    <tr style="border:1px solid black;">
+       <td style="border-right:1px solid black;width:25%;">Явился(лась)</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came1 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came2 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came3 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came4 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came5 }}</td>
+       <td style="border-right:1px solid black;width:12.5%;">{{ came6 }}</td>
+       <td style="width:12.5%;">{{ came7 }}</td>
+    </tr>
+ </table></br>
   <button type="submit">Отправить</button>
   <input type="hidden" name="snils">
  </form>
