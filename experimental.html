@@ -9,13 +9,13 @@
   <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
   <script>
    $(document).ready(function() {
-    $("#snilss").on("keyup", function() {
+    $("#snils").on("keyup", function() {
      var snilss = $(this).val();
      if (snilss.length == 11) {
       $.ajax({
        type: "POST",
        url: "get_appointments.php",
-       data: { snilss: snilss },
+       data: { snils: snils },
        success: function(response) {
         $("#experimental").html(response);
        }
@@ -30,8 +30,8 @@
    <h2>Обновить запись по СНИЛС:</h2>
    <form>
     <div class="form-group">
-     <label for="snilss">СНИЛС:</label>
-     <input type="text" class="form-control" id="snilss" name="snilss" placeholder="Введите СНИЛС">
+     <label for="snils">СНИЛС:</label>
+     <input type="text" class="form-control" id="snils" name="snils" placeholder="Введите СНИЛС">
     </div>
    </form>
   </form>
