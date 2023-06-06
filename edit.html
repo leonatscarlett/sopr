@@ -71,9 +71,9 @@
         <div class="form-group">
           <label for="diagch_select">Изменение диагноза:</label>
           <select class="form-control" id="diagch_select" name="diagch_select" list="diagch_select">
-            <option value="diagch1">Изменение 1</option>
-            <option value="diagch2">Изменение 2</option>
-            <option value="diagch3">Изменение 3</option>
+            <option>Изменение 1</option>
+            <option>Изменение 2</option>
+            <option>Изменение 3</option>
           </select>
         </div>
         <div class="form-group">
@@ -273,19 +273,19 @@
           var diagchdoctorSelector = document.getElementsByName("diagchdoctor_field")[0];
           diagchselectSelector.addEventListener("change", function() {
               switch(diagchselectSelector.value) {
-                  case "diagch1":
+                  case "Изменение 1":
                       diagchformSelector = "diagchform1";
                       diagchdateSelector = "diagchdate1";
                       diagchicdSelector = "diagchdate1";
                       diagchdoctorSelector = "diagchdoctor1";
                       break;
-                  case "diagch2":
+                  case "Изменение 2":
                       diagchformSelector = "diagchform2";
                       diagchdateSelector = "diagchdate2";
                       diagchicdSelector = "diagchdate2";
                       diagchdoctorSelector = "diagchdoctor2";
                       break;
-                  case "diagch3":
+                  case "Изменение 3":
                       diagchformSelector = "diagchform3";
                       diagchdateSelector = "diagchdate3";
                       diagchicdSelector = "diagchdate3";
