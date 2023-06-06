@@ -11,7 +11,7 @@
  }
  
  // Получаем информацию о пациенте
- $query = "SELECT * FROM patientdb WHERE snilss='$snilss'";
+ $query = "SELECT * FROM patientdb WHERE snils='$snilss'";
  $result = mysqli_query($conn, $query);
  if (!$result) {
   die("Ошибка выполнения запроса: " . mysqli_error($conn));
@@ -26,8 +26,8 @@
   for ($i = 1; $i <= 14; $i++) {
    $appointField = 'appoint' . $i;
    $cameField = 'came' . $i;
-   $appointResult = mysqli_query($conn, "SELECT $appointField FROM patientdb WHERE snilss='$snilss'");
-   $cameResult = mysqli_query($conn, "SELECT $cameField FROM patientdb WHERE snilss='$snilss'");
+   $appointResult = mysqli_query($conn, "SELECT $appointField FROM patientdb WHERE snils='$snilss'");
+   $cameResult = mysqli_query($conn, "SELECT $cameField FROM patientdb WHERE snils='$snilss'");
    $appointDates[] = mysqli_fetch_array($appointResult)[0];
    $cameDates[] = mysqli_fetch_array($cameResult)[0];
   }
