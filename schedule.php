@@ -11,7 +11,7 @@
 </script>
     <h1>Перечень пациентов</h1>
     <br>
-    <table     <table class="table table-hover">
+    <table table class="table table-hover">
         <thead>
             <tr>
                 <th>ФИО пациента</th>
