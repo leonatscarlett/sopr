@@ -10,49 +10,57 @@
      die("Ошибка подключения: " . mysqli_connect_error());
  }
  
-  // Получаем информацию о пациенте
-  $query = "SELECT * FROM patientdb WHERE snils='$snils'";
-  $result = mysqli_query($conn, $query);
-  if (!$result) {
-   die("Ошибка выполнения запроса: " . mysqli_error($conn));
+  // Проверка подключения к базе данных
+if (!$conn) {
+  die("Ошибка подключения: " . mysqli_connect_error());
+}
+
+// Получаем информацию о пациенте
+$query = "SELECT * FROM patientdb WHERE snils='$snils'";
+$result = mysqli_query($conn, $query);
+if (!$result) {
+  die("Ошибка выполнения запроса: " . mysqli_error($conn));
+}
+
+if (mysqli_num_rows($result) > 0) {
+  // Извлекаем данные пациента
+  $row = mysqli_fetch_assoc($result);
+  $patientname = $row['patientname'];
+  $appointDates = array();
+  $cameDates = array();
+  for ($i = 1; $i <= 14; $i++) {
+      $appointField = 'appoint' . $i;
+      $cameField = 'came' . $i;
+      if (!empty($row[$appointField])) {
+          $appointDates[$i] = $row[$appointField];
+      }
+      if (!empty($row[$cameField])) {
+          $cameDates[$i] = $row[$cameField];
+      }
   }
-  
-  if (mysqli_num_rows($result) > 0) {
-   // Извлекаем данные пациента
-   $row = mysqli_fetch_assoc($result);
-   $patientname = $row['patientname'];
-   $appointDates = array();
-   $cameDates = array();
-   for ($i = 0; $i < 14; $i++) {
-    $appointField = 'appoint' . ($i+1);
-    $cameField = 'came' . ($i+1);
-    $appointResult = mysqli_query($conn, "SELECT $appointField FROM patientdb WHERE snils='$snils'");
-    $cameResult = mysqli_query($conn, "SELECT $cameField FROM patientdb WHERE snils='$snils'");
-    $appointDate = mysqli_fetch_assoc($appointResult)[$appointField];
-    $cameDate = mysqli_fetch_assoc($cameResult)[$cameField];
-    if (!empty($appointDate) && !empty($cameDate)) {
-        $appointDates[] = date_create($appointDate);
-        $cameDates[] = date_create($cameDate);
-    }
-   }
-   $lastDate = max(array_merge($appointDates, $cameDates));
-   $lastCameIndex = array_search($lastDate, $cameDates);
-   $lastAppointIndex = array_search($lastDate, $appointDates);
-   if ($lastCameIndex !== false) {
-    $lastCame = 'came' . ($lastCameIndex + 1);
-   } else {
-    $lastCame = '-';
-   }
-   if ($lastAppointIndex !== false) {
-    $lastAppoint = 'appoint' . ($lastAppointIndex + 1);
-   } else {
-    $lastAppoint = '-';
-   }
-   echo $patientname . ', последнее посещение ' . $lastAppoint . ' - ' . date_format($lastDate, 'Y-m-d') . ', явился ' . $lastCame . ' - ' . date('Y-m-d');
-  } else {
-   echo "Пациент не найден.";
+  // Находим дату последнего посещения
+  arsort($appointDates);
+  foreach ($appointDates as $appointN => $appointDate) {
+      if (!empty($appointDate)) {
+          $lastAppoint = $appointN;
+          $lastAppointDate = $appointDate;
+          break;
+      }
   }
-  
-  // Закрываем соединение с базой данных
-  mysqli_close($conn);
- ?>
+  // Находим дату последней явки
+  arsort($cameDates);
+  foreach ($cameDates as $cameN => $cameDate) {
+      if (!empty($cameDate)) {
+          $lastCame = $cameN;
+          $lastCameDate = $cameDate;
+          break;
+      }
+  }
+  echo $patientname . ', последнее посещение ' . $lastAppoint . ' - ' . $lastAppointDate . ', явился ' . $lastCame . ' - ' . $lastCameDate;
+} else {
+  echo "Пациент не найден.";
+}
+
+// Закрываем соединение с базой данных
+mysqli_close($conn);
+?>
