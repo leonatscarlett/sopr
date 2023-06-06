@@ -10,8 +10,8 @@
   <script>
    $(document).ready(function() {
     $("#snils").on("keyup", function() {
-     var snilss = $(this).val();
-     if (snilss.length == 11) {
+     var snils = $(this).val();
+     if (snils.length == 11) {
       $.ajax({
        type: "POST",
        url: "get_appointments.php",
