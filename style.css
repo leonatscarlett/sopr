@@ -1,0 +1,20 @@
+#appointments {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Times New Roman;
+  }
+  
+  #appointments td,
+  #appointments th {
+    border: 1px solid black;
+    padding: 5px;
+    text-align: center;
+  }
+  
+  #appointments th {
+    background-color: #f5f5f5;
+  }
+  
+  .form-control {
+    width: 50%;
+  }
