@@ -268,26 +268,26 @@
 
         <script type="text/javascript">
           var diagchselectSelector = document.getElementsByName("diagch_select")[0];
-          var diagchformSelector = document.getElementsByName("diagchform_field")[0];
+          var diagchformfSelector = document.getElementsByName("diagchform_field")[0];
           var diagchdateSelector = document.getElementsByName("diagchdate_field")[0];
           var diagchicdfSelector = document.getElementsByName("diagchicd_field")[0];
           var diagchdoctorSelector = document.getElementsByName("diagchdoctor_field")[0];
           diagchselectSelector.addEventListener("change", function() {
               switch(diagchselectSelector.value) {
                   case "Изменение 1":
-                      diagchformSelector.value = "diagchform1";
+                      diagchformfSelector.value = "diagchform1";
                       diagchdateSelector.value = "diagchdate1";
                       diagchicdfSelector.value = "diagchicd1";
                       diagchdoctorSelector.value = "diagchdoctor1";
                       break;
                   case "Изменение 2":
-                      diagchformSelector.value = "diagchform2";
+                      diagchformfSelector.value = "diagchform2";
                       diagchdateSelector.value = "diagchdate2";
                       diagchicdfSelector.value = "diagchicd2";
                       diagchdoctorSelector.value = "diagchdoctor2";
                       break;
                   case "Изменение 3":
-                      diagchformSelector.value = "diagchform3";
+                      diagchformfSelector.value = "diagchform3";
                       diagchdateSelector.value = "diagchdate3";
                       diagchicdfSelector.value = "diagchicd3";
                       diagchdoctorSelector.value = "diagchdoctor3";
