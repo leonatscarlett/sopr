@@ -16,6 +16,60 @@
         <label for="snilss">СНИЛС:</label>
         <input type="text" class="form-control" name="snilss">
       </div>
+      <?php
+      $conn = mysqli_connect('localhost', 'collector', 'connector', 'soprdb');
+
+      // Проверка подключения к базе данных
+      if (!$conn) {
+          die("Ошибка подключения: " . mysqli_connect_error());
+      }
+
+// Получение значения уникального ID и новой строки из запроса POST
+$snilss = $_POST['snilss'];
+
+// Проверка, есть ли запись в таблице с заданным СНИЛС
+$result = mysqli_query($conn, "SELECT * FROM patientdb WHERE snilss='$snilss' LIMIT 1");
+if (!$result || mysqli_num_rows($result) == 0) {
+    die("Запись не найдена.");
+} else {
+    $row = mysqli_fetch_array($result);
+    $patientname = $row['patientname'];
+    $appointDates = array();
+    $cameDates = array();
+    for ($i = 1; $i <= 14; $i++) {
+        $appointField = 'appoint' . $i;
+        $cameField = 'came' . $i;
+        $appointResult = mysqli_query($conn, "SELECT $appointField FROM patientdb WHERE snilss='$snilss'");
+        $cameResult = mysqli_query($conn, "SELECT $cameField FROM patientdb WHERE snilss='$snilss'");
+        $appointDates[] = mysqli_fetch_array($appointResult)[0];
+        $cameDates[] = mysqli_fetch_array($cameResult)[0];
+    }
+    $maxN = 0;
+    for ($i = 1; $i <= 14; $i++) {
+        if (!empty($appointDates[$i-1]) && !empty($cameDates[$i-1])) {
+            $maxN = $i;
+        }
+    }
+    $lastAppoint = 'appoint' . $maxN;
+    $lastCame = 'came' . $maxN;
+    $lastDates = array($row[$lastAppoint], $row[$lastCame]);
+    $lastDate = max($lastDates);
+    $lastCameIndex = array_search($lastDate, $cameDates);
+    $lastAppointIndex = array_search($lastDate, $appointDates);
+    if ($lastCameIndex !== false) {
+        $lastCame = $lastCameIndex;
+    } else {
+        $lastCame = '-';
+    }
+    if ($lastAppointIndex !== false) {
+        $lastAppoint = $lastAppointIndex;
+    } else {
+        $lastAppoint = '-';
+    }
+    // Вывод сообщения
+    echo $patientname . ', последнее посещение ' . $lastAppoint . ' - ' . $lastDate . ', явился ' . $lastCame . ' - ' . date('Y-m-d');
+}
+?>
       <fieldset>
         <legend>Контроль посещений:</legend>
         <div class="form-group">
