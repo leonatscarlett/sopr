@@ -26,8 +26,8 @@
    for ($i = 0; $i < 14; $i++) {
     $appointField = 'appoint' . ($i+1);
     $cameField = 'came' . ($i+1);
-    $appointResult = mysqli_query($conn, "SELECT $appointField FROM patientdb WHERE snilss='$snils'");
-    $cameResult = mysqli_query($conn, "SELECT $cameField FROM patientdb WHERE snilss='$snils'");
+    $appointResult = mysqli_query($conn, "SELECT $appointField FROM patientdb WHERE snils='$snils'");
+    $cameResult = mysqli_query($conn, "SELECT $cameField FROM patientdb WHERE snils='$snils'");
     $appointDate = mysqli_fetch_assoc($appointResult)[$appointField];
     $cameDate = mysqli_fetch_assoc($cameResult)[$cameField];
     if (!empty($appointDate) && !empty($cameDate)) {
