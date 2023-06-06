@@ -6,70 +6,37 @@
   <meta content="width=device-width, initial-scale=1.0">
   <title>Вторичный ввод данных</title>
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-</head>
-
-<body>
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script>
+   $(document).ready(function() {
+    $("#snilss").on("keyup", function() {
+     var snilss = $(this).val();
+     if (snilss.length == 11) {
+      $.ajax({
+       type: "POST",
+       url: "get_patient_info.php",
+       data: { snilss: snilss },
+       success: function(response) {
+        $("#patient_info").html(response);
+       }
+      });
+     }
+    });
+   });
+  </script>
+ </head>
+ <body>
   <div class="container">
-    <h2 class="mb-3">Обновить запись по СНИЛС:</h2>
-    <form method="POST" action="update_info.php">
-      <div class="form-group">
-        <label for="snilss">СНИЛС:</label>
-        <input type="text" class="form-control" name="snilss">
-      </div>
-      <?php
-      $conn = mysqli_connect('localhost', 'collector', 'connector', 'soprdb');
-
-      // Проверка подключения к базе данных
-      if (!$conn) {
-          die("Ошибка подключения: " . mysqli_connect_error());
-      }
-
-// Получение значения уникального ID и новой строки из запроса POST
-$snilss = $_POST['snilss'];
-
-// Проверка, есть ли запись в таблице с заданным СНИЛС
-$result = mysqli_query($conn, "SELECT * FROM patientdb WHERE snilss='$snilss' LIMIT 1");
-if (!$result || mysqli_num_rows($result) == 0) {
-    die("Запись не найдена.");
-} else {
-    $row = mysqli_fetch_array($result);
-    $patientname = $row['patientname'];
-    $appointDates = array();
-    $cameDates = array();
-    for ($i = 1; $i <= 14; $i++) {
-        $appointField = 'appoint' . $i;
-        $cameField = 'came' . $i;
-        $appointResult = mysqli_query($conn, "SELECT $appointField FROM patientdb WHERE snilss='$snilss'");
-        $cameResult = mysqli_query($conn, "SELECT $cameField FROM patientdb WHERE snilss='$snilss'");
-        $appointDates[] = mysqli_fetch_array($appointResult)[0];
-        $cameDates[] = mysqli_fetch_array($cameResult)[0];
-    }
-    $maxN = 0;
-    for ($i = 1; $i <= 14; $i++) {
-        if (!empty($appointDates[$i-1]) && !empty($cameDates[$i-1])) {
-            $maxN = $i;
-        }
-    }
-    $lastAppoint = 'appoint' . $maxN;
-    $lastCame = 'came' . $maxN;
-    $lastDates = array($row[$lastAppoint], $row[$lastCame]);
-    $lastDate = max($lastDates);
-    $lastCameIndex = array_search($lastDate, $cameDates);
-    $lastAppointIndex = array_search($lastDate, $appointDates);
-    if ($lastCameIndex !== false) {
-        $lastCame = $lastCameIndex;
-    } else {
-        $lastCame = '-';
-    }
-    if ($lastAppointIndex !== false) {
-        $lastAppoint = $lastAppointIndex;
-    } else {
-        $lastAppoint = '-';
-    }
-    // Вывод сообщения
-    echo $patientname . ', последнее посещение ' . $lastAppoint . ' - ' . $lastDate . ', явился ' . $lastCame . ' - ' . date('Y-m-d');
-}
-?>
+   <h2>Обновить запись по СНИЛС:</h2>
+   <form>
+    <div class="form-group">
+     <label for="snilss">СНИЛС:</label>
+     <input type="text" class="form-control" id="snilss" name="snilss" placeholder="Введите СНИЛС">
+    </div>
+   </form>
+   <div id="patient_info">
+    <!-- Здесь будет вывод информации о пациенте -->
+   </div>
       <fieldset>
         <legend>Контроль посещений:</legend>
         <div class="form-group">
