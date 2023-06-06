@@ -10,8 +10,8 @@
     var snils = $(this).val();
     $.post('get_appointments.php', {snils: snils}, function(response) {
       var data = JSON.parse(response);
-      $('#appoint1').val(data.appoint1).prop('readonly', true);
-      $('#came1').val(data.came1).prop('readonly', true);
+      $('#appoint1').val(data.appoint1);
+      $('#came1').val(data.came1);
       $('#appoint2').val(data.appoint2);
       $('#came2').val(data.came2);
       $('#appoint3').val(data.appoint3);
@@ -53,31 +53,31 @@
             </tr>
             <tr>
                <td><input type="date" name="appoint1" id="appoint1"></td>
-               <td><input type="date" name="came1" id="came1" readonly></td>
+               <td><input type="date" name="came1" id="came1"></td>
             </tr>
             <tr>
                <td><input type="date" name="appoint2" id="appoint2"></td>
-               <td><input type="date" name="came2" id="came2" readonly></td>
+               <td><input type="date" name="came2" id="came2"></td>
             </tr>
             <tr>
                <td><input type="date" name="appoint3" id="appoint3"></td>
-               <td><input type="date" name="came3" id="came3" readonly></td>
+               <td><input type="date" name="came3" id="came3"></td>
             </tr>
             <tr>
                <td><input type="date" name="appoint4" id="appoint4"></td>
-               <td><input type="date" name="came4" id="came4" readonly></td>
+               <td><input type="date" name="came4" id="came4"></td>
             </tr>
             <tr>
                <td><input type="date" name="appoint5" id="appoint5"></td>
-               <td><input type="date" name="came5" id="came5" readonly></td>
+               <td><input type="date" name="came5" id="came5"></td>
             </tr>
             <tr>
                <td><input type="date" name="appoint6" id="appoint6"></td>
-               <td><input type="date" name="came6" id="came6" readonly></td>
+               <td><input type="date" name="came6" id="came6"></td>
             </tr>
             <tr>
                <td><input type="date" name="appoint7" id="appoint7"></td>
-               <td><input type="date" name="came7" id="came7" readonly></td>
+               <td><input type="date" name="came7" id="came7"></td>
             </tr>
          </table>
       </div>
