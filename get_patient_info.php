@@ -56,7 +56,7 @@ if (mysqli_num_rows($result) > 0) {
           break;
       }
   }
-  echo $patientname . ', последнее посещение ' . $lastAppoint . ' - ' . $lastAppointDate . ', явился ' . $lastCame . ' - ' . $lastCameDate;
+  echo $patientname . ', последнее посещение (' . $lastAppoint . ') - ' . $lastAppointDate . ', явился(лась) (' . $lastCame . ') - ' . $lastCameDate;
 } else {
   echo "Пациент не найден.";
 }
