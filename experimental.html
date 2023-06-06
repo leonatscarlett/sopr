@@ -34,12 +34,6 @@
   });
 });
 
-function saveData(fieldName, dateValue) {
-  var snils = $('#snils').val();
-  $.post('save-data.php', {snils: snils, field: fieldName, value: dateValue}, function(response) {
-    console.log('Data saved');
-  });
-}
       </script>
       <link rel="stylesheet" href="style.css">
    </head>
