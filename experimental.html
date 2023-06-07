@@ -156,9 +156,24 @@ function saveData(fieldName, dateValue) {
             <option>Полиостозная фиброзная дисплазия</option>
             <option>Лишай красный плоский (слизистой оболочки рта)</option>
         </select> </div></br>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >Код по МКБ-10: <input type="text" id='icd10' name='icd10'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >Код по МКБ-10: <select id='icd10' name='icd10'list="icd10">
+            <option>K13.2</option>
+            <option>K13.0</option>
+            <option>D10.0</option>
+            <option>D10.1</option>
+            <option>D10.2</option>
+            <option>D10.3</option>
+            <option>K13.7</option>
+            <option>Q78.1</option>
+            <option>L43</option>
+        </select></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >2. Дата заполнения карты: <input type="date" id='dateoffilling' name='dateoffilling'></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >3. Специальность врача: <input type="text" id='specialtyofdoctor' name='specialtyofdoctor'> 4. ФИО врача: <input type="text" id='doctorname'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >3. Специальность врача: <input type="text" id='specialtyofdoctor' name='specialtyofdoctor' list="specialtyofdoctor">
+            <datalist id="specialtyofdoctor">
+                <option>стоматология терапевтическая</option>
+                <option>стоматология хирургическая</option>
+                <option>стоматология ортопедическая</option>
+            </datalist> 4. ФИО врача: <input type="text" id='doctorname'></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >5. Дата установления диагноза: <input type="date" id='dateofdiagnosis' name="dateofdiagnosis"> 6. Диагноз установлен: <input type="text" id='primarydiagnosis'></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >7. Заболевание выявлено при: <input type="text" id='typeoffinding'></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >8. Дата начала диспансерного наблюдения: <input type="date" id='startdispanser'> 9. Дата прекращения диспансерного наблюдения: <input type="date" id='stopdispanser'></div></br>
@@ -301,5 +316,49 @@ function saveData(fieldName, dateValue) {
        </div>
          <p> </p>
           </div>
+          <script type="text/javascript">
+            var diagnosisSelector = document.getElementsByName("diagnosis")[0];
+            var icd10Selector = document.getElementsByName("icd10")[0];
+            diagnosisSelector.addEventListener("change", function() {
+                switch(diagnosisSelector.value) {
+                    case "Лейкоплакия и другие изменения эпителия полости рта,включая язык":
+                        icd10Selector.value = "K13.2";
+                        break;
+                    case "Абразивный хейлит Манганотти":
+                        icd10Selector.value = "K13.0";
+                        break;
+                    case "Ограниченный гиперкератоз":
+                        icd10Selector.value = "K13.0";
+                        break;
+                    case "Бородавчатый предрак":
+                        icd10Selector.value = "K13.0";
+                        break;
+                    case "Доброкачественное новообразование губы":
+                        icd10Selector.value = "D10.0";
+                        break;
+                    case "Доброкачественное новообразование языка":
+                        icd10Selector.value = "D10.1";
+                        break;
+                    case "Доброкачественное новообразование дна полости рта":
+                        icd10Selector.value = "D10.2";
+                        break;
+                    case "Доброкачественное новообразование других неуточненных частей рта":
+                        icd10Selector.value = "D10.3";
+                        break;
+                    case "Меланоз полости рта":
+                        icd10Selector.value = "K13.7";
+                        break;
+                    case "Полиостозная фиброзная дисплазия":
+                        icd10Selector.value = "Q78.1";
+                        break;
+                    case "Лишай красный плоский (слизистой оболочки рта)":
+                        icd10Selector.value = "L43";
+                        break;
+                    default:
+                        icd10Selector.value = "";
+                        break;
+                }
+            });
+        </script>
           </body>
 </html>
