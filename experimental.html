@@ -93,7 +93,7 @@
   });
   
   $('#appointments input[type="date"], #appointments input[type="text"]').on('input', function() {
-    var fieldName = $(this).attr('id');
+    var fieldName = $(this).attr('name');
     var dateValue = $(this).val();
     saveData(fieldName, dateValue);
   });
@@ -145,8 +145,8 @@ function saveData(fieldName, dateValue) {
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >1. Диагноз заболевания, по поводу которого пациент подлежит диспансерному наблюдению: <input type="text" id='diagnosis'> </div></br>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >Код по МКБ-10: <input type="text" id='icd10' name='icd10'></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >2. Дата заполнения карты: <input type="date" id='dateoffilling' name='dateoffilling'></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >3. Специальность врача: <input type="text" id='specialtyofdoctor'> 4. ФИО врача: <input type="text" id='doctorname'></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >5. Дата установления диагноза: <input type="date" id='dateofdiagnosis'> 6. Диагноз установлен: <input type="text" id='primarydiagnosis'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >3. Специальность врача: <input type="text" id='specialtyofdoctor' name='specialtyofdoctor'> 4. ФИО врача: <input type="text" id='doctorname'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >5. Дата установления диагноза: <input type="date" id='dateofdiagnosis' name="dateofdiagnosis"> 6. Диагноз установлен: <input type="text" id='primarydiagnosis'></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >7. Заболевание выявлено при: <input type="text" id='typeoffinding'></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >8. Дата начала диспансерного наблюдения: <input type="date" id='startdispanser'> 9. Дата прекращения диспансерного наблюдения: <input type="date" id='stopdispanser'></div></br>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >10. Причины прекращения диспансерного наблюдения: <input type="text" id='stopreason'></div></br>
