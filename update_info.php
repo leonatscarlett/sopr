@@ -119,7 +119,7 @@ if (isset($_POST['eventdoc_field']) && $_POST['eventdoc_field'] !== '' && isset(
 $sql = rtrim($sql, ', ');
 
 // Добавление условия в запрос SQL
-$sql .= " WHERE snils=$snilss";
+$sql .= " WHERE snils='$snilss'";
 
 // Выполнение запроса
 if (mysqli_query($conn, $sql)) {
