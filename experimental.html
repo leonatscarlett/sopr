@@ -3,9 +3,7 @@
    <head>
       <meta charset="UTF-8">
       <title>Форма заполнения дат визитов</title>
-      <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="//code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
       <script>
         $(function() {
   $('#snils').on('input', function() {
@@ -93,59 +91,22 @@
       $('#eventdoc3').val(data.eventdoc3);
     });
   });
-  var delayTimer; // глобальная переменная для таймера
-
-$('#appointments input[type="date"], #appointments input[type="text"]').on('input', function() {
-  var fieldName = $(this).attr('id');
-  var dateValue = $(this).val();
-});
-  // сброс таймера при каждом вводе
-  clearTimeout(delayTimer);
-
-  // установка нового таймера на 5 секунд
-  delayTimer = setTimeout(function(){
+  
+  $('#appointments input[type="date"], #appointments input[type="text"]').on('input', function() {
+    var fieldName = $(this).attr('id');
+    var dateValue = $(this).val();
     saveData(fieldName, dateValue);
-  }, 5000); // 5000 мс = 5 секунд
+  });
 });
 
 function saveData(fieldName, dateValue) {
   var snils = $('#snils').val();
   $.post('save-data.php', {snils: snils, field: fieldName, value: dateValue}, function(response) {
-    console.log('Data saved'); // отладочный вывод в консоль
-    showResult('success'); // вызов модального окна с сообщением об успешном сохранении
-  }).fail(function() {
-    console.log('Data not saved'); // отладочный вывод в консоль
-    showResult('error'); // вызов модального окна с сообщением об ошибке сохранения
+    console.log('Data saved');
   });
   console.log({snils: snils, field: fieldName, value: dateValue});
 }
-function showResult(result) {
-  var modal = $('#messageModal');
-  var message = modal.find('p');
-  if (result === 'success') {
-    message.html('Данные успешно сохранены');
-    modal.dialog({
-      dialogClass: 'no-close',
-      buttons: [{
-        text: 'OK',
-        click: function() {
-          modal.dialog('close');
-        }
-      }]
-    });
-  } else {
-    message.html('Ошибка сохранения данных');
-    modal.dialog({
-      dialogClass: 'error-dialog',
-      buttons: [{
-        text: 'OK',
-        click: function() {
-          modal.dialog('close');
-        }
-      }]
-    });
-  }
-}
+
       </script>
       <link rel="stylesheet" href="style.css">
       <style type="text/css">
@@ -153,27 +114,7 @@ function showResult(result) {
          .s_2 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 10pt; }
          .s_3 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10pt; }
          .s_16 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10pt; }
-         #messageModal {
-  display: none;
-}
-
-#messageModal p {
-  font-size: 16px;font-weight: bold;
-  text-align: center;
-  margin: 20px;
-}
-
-.ui-dialog-titlebar-close {
-  visibility: hidden;
-}
-
-#messageModal.ui-dialog .ui-dialog-titlebar {
-  display: none;
-}
-.error-dialog .ui-dialog-titlebar {
-  background-color:#FF0000;
-  color: #FFFFFF;
-}
+        
         </style>
    </head>
    <body>
@@ -182,7 +123,7 @@ function showResult(result) {
          <form>
             <div class="form-group">
                <label for="snils">СНИЛС:</label>
-               <input type="text" class="form-control" id="snils" name="snils" placeholder="Введите СНИЛС">
+               <input type="text" class="form-control" id="snils" name="snils" clinicname="Введите СНИЛС">
             </div>
          </form>
          <form id='appointments' name='appointments' method="POST">
