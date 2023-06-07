@@ -129,7 +129,7 @@ function saveData(fieldName, dateValue) {
          <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
             <span style="float: left">Наименование медицинской организации</span>Код формы по ОКУД _______________</div>
           <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
-            <span style="float: left"><input type="text" id='clinicname' style="width: 200px;"></span>Код организации по ОКПО ____________</div>
+            <span style="float: left"><input type="text" id='clinicname' style="width: 500px;"></span>Код организации по ОКПО ____________</div>
           <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
             <span style="float: left">____________________________________</span>Медицинская документация</div>
           <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
@@ -168,7 +168,7 @@ function saveData(fieldName, dateValue) {
         </select></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >2. Дата заполнения карты: <input type="date" id='dateoffilling' name='dateoffilling'></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >3. Специальность врача: <input type="text" id='specialtyofdoctor' name='specialtyofdoctor' list="specialtyofdocto">
-            <datalist id="specialtyofdocto" style="width: 200px;">
+            <datalist id="specialtyofdocto" style="width: 500px;">
                 <option>стоматология терапевтическая</option>
                 <option>стоматология хирургическая</option>
                 <option>стоматология ортопедическая</option>
@@ -183,10 +183,10 @@ function saveData(fieldName, dateValue) {
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >10. Причины прекращения диспансерного наблюдения: <select id='stopreason'><option>Выздоровление - 1</option>
             <option>Выбытие из региона обслуживания - 2</option>
             <option>Смерть - 3</option></select></div></br>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >11. Фамилия, имя, отчество пациента: <input type="text" id='patientname' style="width: 200px;"></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >11. Фамилия, имя, отчество пациента: <input type="text" id='patientname' style="width: 400px;"></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >12. Пол: <select id='sex'> <option>Муж. - 1</option>
             <option>Жен. - 2</option></select> 13. Дата рождения: <input type="date" id='dob'></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >14. Место регистрации: субъект Российской Федерации: <input type="text" id='regsubj' list="regsub">
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >14. Место регистрации: субъект Российской Федерации: <input type="text" id='regsubj' list="regsub" style="width: 500px;">
             <datalist id="regsub">
 <option>62  Рязанская область</option>
 <option>22	Алтайский край</option>
@@ -279,7 +279,7 @@ function saveData(fieldName, dateValue) {
 <option>89	Ямало-Ненецкий автономный округ</option>
 <option>76	Ярославская область</option>
 </datalist></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >район: <input type="text" id='regstate' list="regstat" style="width: 400px;">
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >район: <input type="text" id='regstate' list="regstat" style="width: 300px;">
             <datalist id="regstat">
                 <option>Рязанский район</option>
                     <option>Скопинский район</option>
@@ -376,19 +376,19 @@ function saveData(fieldName, dateValue) {
            </tr>
            <tr style="border:1px solid black;">
               <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="date" id='diagchdate1'></td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchform1'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchform1' style="width: 400px;"></td>
               <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchicd1'></td>
               <td style="border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchdoctor1'></td>
            </tr>
            <tr style="border:1px solid black;">
               <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="date" id='diagchdate2'></td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchform2'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchform2' style="width: 400px;"></td>
               <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchicd2'></td>
               <td style="border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchdoctor2'></td>
            </tr>
            <tr style="border:1px solid black;">
               <td style="border-right:1px solid black;">&nbsp;<input type="date" id='diagchdate3'></td>
-              <td style="border-right:1px solid black;">&nbsp;<input type="text" id='diagchform3'></td>
+              <td style="border-right:1px solid black;">&nbsp;<input type="text" id='diagchform3' style="width: 400px;"></td>
               <td style="border-right:1px solid black;">&nbsp;<input type="text" id='diagchicd3'></td>
               <td>&nbsp;<input type="text" id='diagchdoctor3'></td>
            </tr>
@@ -396,7 +396,7 @@ function saveData(fieldName, dateValue) {
         
         
          <p> </p>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: <input type="text" id='complimentarydis' style="width: 200px;"></div></br>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: <input type="text" id='complimentarydis' style="width: 500px;"></div></br>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >19. Лечебно-профилактические мероприятия</div>
           <p> </p>
          
@@ -411,7 +411,7 @@ function saveData(fieldName, dateValue) {
            </tr>
            <tr style="border:1px solid black;">
               <td style="border-right:1px solid black;border-bottom:1px solid black;">1</td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='event1'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='event1' style="width: 500px;"></td>
               <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event1start'></td>
         <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event1stop'></td>
         <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='finmark1'></td>
@@ -419,7 +419,7 @@ function saveData(fieldName, dateValue) {
            </tr>
            <tr style="border:1px solid black;">
               <td style="border-right:1px solid black;border-bottom:1px solid black;">2</td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='event2'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='event2' style="width: 500px;"></td>
         <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event2start'></td>
         <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event2stop'></td>
               <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='finmark2'></td>
@@ -427,7 +427,7 @@ function saveData(fieldName, dateValue) {
            </tr>
            <tr style="border:1px solid black;">
               <td style="border-right:1px solid black;">3</td>
-              <td style="border-right:1px solid black;"><input type="text" id='event3'></td>
+              <td style="border-right:1px solid black;"><input type="text" id='event3' style="width: 500px;"></td>
         <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event3start'></td>
         <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event3stop'></td>
               <td style="border-right:1px solid black;"><input type="text" id='finmark3'></td>
