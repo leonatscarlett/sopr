@@ -18,6 +18,5 @@ if ($result) {
 } else {
   echo json_encode(array('error' => 'Ошибка сохранения данных'));
 }
-echo "ERROR: ".$e->getMessage();
 mysqli_close($con);
 ?>
