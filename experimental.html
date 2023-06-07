@@ -93,12 +93,19 @@
       $('#eventdoc3').val(data.eventdoc3);
     });
   });
-  
-  $('#appointments input[type="date"], #appointments input[type="text"]').on('input', function() {
-    var fieldName = $(this).attr('id');
-    var dateValue = $(this).val();
+  var delayTimer; // глобальная переменная для таймера
+
+$('#appointments input[type="date"], #appointments input[type="text"]').on('input', function() {
+  var fieldName = $(this).attr('id');
+  var dateValue = $(this).val();
+});
+  // сброс таймера при каждом вводе
+  clearTimeout(delayTimer);
+
+  // установка нового таймера на 5 секунд
+  delayTimer = setTimeout(function(){
     saveData(fieldName, dateValue);
-  });
+  }, 5000); // 5000 мс = 5 секунд
 });
 
 function saveData(fieldName, dateValue) {
