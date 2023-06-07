@@ -102,11 +102,41 @@
 function saveData(fieldName, dateValue) {
   var snils = $('#snils').val();
   $.post('save-data.php', {snils: snils, field: fieldName, value: dateValue}, function(response) {
-    console.log('Data saved');
+    console.log('Data saved'); // отладочный вывод в консоль
+    showResult('success'); // вызов модального окна с сообщением об успешном сохранении
+  }).fail(function() {
+    console.log('Data not saved'); // отладочный вывод в консоль
+    showResult('error'); // вызов модального окна с сообщением об ошибке сохранения
   });
   console.log({snils: snils, field: fieldName, value: dateValue});
 }
-
+function showResult(result) {
+  var modal = $('#messageModal');
+  var message = modal.find('p');
+  if (result === 'success') {
+    message.html('Данные успешно сохранены');
+    modal.dialog({
+      dialogClass: 'no-close',
+      buttons: [{
+        text: 'OK',
+        click: function() {
+          modal.dialog('close');
+        }
+      }]
+    });
+  } else {
+    message.html('Ошибка сохранения данных');
+    modal.dialog({
+      dialogClass: 'error-dialog',
+      buttons: [{
+        text: 'OK',
+        click: function() {
+          modal.dialog('close');
+        }
+      }]
+    });
+  }
+}
       </script>
       <link rel="stylesheet" href="style.css">
       <style type="text/css">
@@ -114,6 +144,27 @@ function saveData(fieldName, dateValue) {
          .s_2 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 10pt; }
          .s_3 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10pt; }
          .s_16 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10pt; }
+         #messageModal {
+  display: none;
+}
+
+#messageModal p {
+  font-size: 16px;font-weight: bold;
+  text-align: center;
+  margin: 20px;
+}
+
+.ui-dialog-titlebar-close {
+  visibility: hidden;
+}
+
+#messageModal.ui-dialog .ui-dialog-titlebar {
+  display: none;
+}
+.error-dialog .ui-dialog-titlebar {
+  background-color:#FF0000;
+  color: #FFFFFF;
+}
         </style>
    </head>
    <body>
@@ -283,6 +334,9 @@ function saveData(fieldName, dateValue) {
         </table>
         
         </form>
+        <div id="messageModal" title="Результат">
+         <p></p>
+       </div>
          <p> </p>
           </div>
           </body>
