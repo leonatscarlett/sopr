@@ -143,7 +143,19 @@ function saveData(fieldName, dateValue) {
           <div style="width: 100%; height: 30px; text-align: center; font-family: Times New Roman" >КОНТРОЛЬНАЯ КАРТА</div>
           <div style="width: 100%; height: 30px; text-align: center; font-family: Times New Roman" >ДИСПАНСЕРНОГО НАБЛЮДЕНИЯ N _______</div>
           <p> </p>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >1. Диагноз заболевания, по поводу которого пациент подлежит диспансерному наблюдению: <input type="text" id='diagnosis'> </div></br>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >1. Диагноз заболевания, по поводу которого пациент подлежит диспансерному наблюдению: <input type="text" id='diagnosis'list="diagnosis">
+            <option>Лейкоплакия и другие изменения эпителия полости рта,включая язык</option>
+            <option>Абразивный хейлит Манганотти</option>
+            <option>Ограниченный гиперкератоз</option>
+            <option>Бородавчатый предрак</option>
+            <option>Доброкачественное новообразование губы</option>
+            <option>Доброкачественное новообразование языка</option>
+            <option>Доброкачественное новообразование дна полости рта</option>
+            <option>Доброкачественное новообразование других неуточненных частей рта</option>
+            <option>Меланоз полости рта</option>
+            <option>Полиостозная фиброзная дисплазия</option>
+            <option>Лишай красный плоский (слизистой оболочки рта)</option>
+        </select> </div></br>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >Код по МКБ-10: <input type="text" id='icd10' name='icd10'></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >2. Дата заполнения карты: <input type="date" id='dateoffilling' name='dateoffilling'></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >3. Специальность врача: <input type="text" id='specialtyofdoctor' name='specialtyofdoctor'> 4. ФИО врача: <input type="text" id='doctorname'></div>
