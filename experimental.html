@@ -129,7 +129,7 @@ function saveData(fieldName, dateValue) {
          <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
             <span style="float: left">Наименование медицинской организации</span>Код формы по ОКУД _______________</div>
           <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
-            <span style="float: left"><input type="text" id='clinicname'></span>Код организации по ОКПО ____________</div>
+            <span style="float: left"><input type="text" id='clinicname' style="width: 200px;"></span>Код организации по ОКПО ____________</div>
           <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
             <span style="float: left">____________________________________</span>Медицинская документация</div>
           <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
@@ -155,7 +155,7 @@ function saveData(fieldName, dateValue) {
             <option>Полиостозная фиброзная дисплазия</option>
             <option>Лишай красный плоский (слизистой оболочки рта)</option>
         </select> </div></br>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >Код по МКБ-10: <select id='icd10' name='icd10'list="icd10">
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >Код по МКБ-10: <select id='icd10' name='icd10' list="icd10">
             <option>K13.2</option>
             <option>K13.0</option>
             <option>D10.0</option>
@@ -168,7 +168,7 @@ function saveData(fieldName, dateValue) {
         </select></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >2. Дата заполнения карты: <input type="date" id='dateoffilling' name='dateoffilling'></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >3. Специальность врача: <input type="text" id='specialtyofdoctor' name='specialtyofdoctor' list="specialtyofdocto">
-            <datalist id="specialtyofdocto">
+            <datalist id="specialtyofdocto" style="width: 200px;">
                 <option>стоматология терапевтическая</option>
                 <option>стоматология хирургическая</option>
                 <option>стоматология ортопедическая</option>
@@ -183,11 +183,11 @@ function saveData(fieldName, dateValue) {
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >10. Причины прекращения диспансерного наблюдения: <select id='stopreason'><option>Выздоровление - 1</option>
             <option>Выбытие из региона обслуживания - 2</option>
             <option>Смерть - 3</option></select></div></br>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >11. Фамилия, имя, отчество пациента: <input type="text" id='patientname'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >11. Фамилия, имя, отчество пациента: <input type="text" id='patientname' style="width: 200px;"></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >12. Пол: <select id='sex'> <option>Муж. - 1</option>
             <option>Жен. - 2</option></select> 13. Дата рождения: <input type="date" id='dob'></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >14. Место регистрации: субъект Российской Федерации: <input type="text" id='regsubj' list="regsubj">
-            <datalist id="regsubj">
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >14. Место регистрации: субъект Российской Федерации: <input type="text" id='regsubj' list="regsub">
+            <datalist id="regsub">
 <option>62  Рязанская область</option>
 <option>22	Алтайский край</option>
 <option>28	Амурская область</option>
@@ -279,8 +279,8 @@ function saveData(fieldName, dateValue) {
 <option>89	Ямало-Ненецкий автономный округ</option>
 <option>76	Ярославская область</option>
 </datalist></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >район: <input type="text" id='regstate'list="regstate">
-            <datalist id="regstate">
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >район: <input type="text" id='regstate' list="regstat" style="width: 200px;">
+            <datalist id="regstat">
                 <option>Рязанский район</option>
                     <option>Скопинский район</option>
                     <option>Александро-Невский район</option>
@@ -306,7 +306,7 @@ function saveData(fieldName, dateValue) {
                     <option>Чучковский район</option>
                     <option>Шацкий район</option>
                     <option>Шиловский район</option>
-            </datalist> город: <input type="text" id='city'> населенный пункт: <input type="text" id='county'> </div>
+            </datalist> город: <input type="text" id='city' style="width: 200px;"> населенный пункт: <input type="text" id='county' style="width: 200px;"> </div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >улица: <input type="text" id='street'> дом: <input type="text" id='house'> квартира: <input type="text" id='flat'> тел. <input type="text" id='phone'></div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >15. Код категории льготы: <input type="text" id='lgota'> </div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >16. Контроль посещений:</div>
