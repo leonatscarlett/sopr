@@ -55,7 +55,7 @@
          <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
             <span style="float: left">Наименование медицинской организации</span>Код формы по ОКУД _______________</div>
           <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
-            <span style="float: left"><input type=date clinicname }}</span>Код организации по ОКПО ____________</div>
+            <span style="float: left"><input type=date id='clinicname'></span>Код организации по ОКПО ____________</div>
           <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
             <span style="float: left">____________________________________</span>Медицинская документация</div>
           <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
@@ -68,20 +68,20 @@
           <div style="width: 100%; height: 30px; text-align: center; font-family: Times New Roman" >КОНТРОЛЬНАЯ КАРТА</div>
           <div style="width: 100%; height: 30px; text-align: center; font-family: Times New Roman" >ДИСПАНСЕРНОГО НАБЛЮДЕНИЯ N _______</div>
           <p> </p>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >1. Диагноз заболевания, по поводу которого пациент подлежит диспансерному наблюдению: <input type=date diagnosis }} </div></br>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >Код по МКБ-10: <input type=date icd10 }}</div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >2. Дата заполнения карты: <input type=date dateoffilling }}</div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >3. Специальность врача: <input type=date specialtyofdoctor }} 4. ФИО врача: <input type=date doctorname }}</div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >5. Дата установления диагноза: <input type=date dateofdiagnosis }} 6. Диагноз установлен: <input type=date primarydiagnosis }}</div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >7. Заболевание выявлено при: <input type=date typeoffinding }}</div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >8. Дата начала диспансерного наблюдения: <input type=date startdispanser }} 9. Дата прекращения диспансерного наблюдения: <input type=date stopdispanser }}</div></br>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >10. Причины прекращения диспансерного наблюдения: <input type=date stopreason }}</div></br>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >11. Фамилия, имя, отчество пациента: <input type=date patientname }}</div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >12. Пол: <input type=date sex }} 13. Дата рождения: <input type=date dob }}</div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >14. Место регистрации: субъект Российской Федерации: <input type=date regsubj }}</div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >район: <input type=date regstate }} город: <input type=date city }} населенный пункт: <input type=date county }} </div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >улица: <input type=date street }} дом: <input type=date house }} квартира: <input type=date flat }} тел. <input type=date phone }}</div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >15. Код категории льготы: <input type=date lgota }} </div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >1. Диагноз заболевания, по поводу которого пациент подлежит диспансерному наблюдению: <input type=date id='diagnosis'> </div></br>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >Код по МКБ-10: <input type=date id='icd10'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >2. Дата заполнения карты: <input type=date id='dateoffilling'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >3. Специальность врача: <input type=date id='specialtyofdoctor'> 4. ФИО врача: <input type=date id='doctorname'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >5. Дата установления диагноза: <input type=date id='dateofdiagnosis'> 6. Диагноз установлен: <input type=date id='primarydiagnosis'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >7. Заболевание выявлено при: <input type=date id='typeoffinding'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >8. Дата начала диспансерного наблюдения: <input type=date id='startdispanser'> 9. Дата прекращения диспансерного наблюдения: <input type=date id='stopdispanser'></div></br>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >10. Причины прекращения диспансерного наблюдения: <input type=date id='stopreason'></div></br>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >11. Фамилия, имя, отчество пациента: <input type=date id='patientname'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >12. Пол: <input type=date id='sex'> 13. Дата рождения: <input type=date id='dob'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >14. Место регистрации: субъект Российской Федерации: <input type=date id='regsubj'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >район: <input type=date id='regstate'> город: <input type=date id='city'> населенный пункт: <input type=date id='county'> </div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >улица: <input type=date id='street'> дом: <input type=date id='house'> квартира: <input type=date id='flat'> тел. <input type=date id='phone'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >15. Код категории льготы: <input type=date id='lgota'> </div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >16. Контроль посещений:</div>
           <p> </p>
           <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
@@ -90,23 +90,23 @@
             </tr>
             <tr style="border:1px solid black;">
                <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Назначено явиться</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date appoint1 }}</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date appoint2 }}</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date appoint3 }}</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date appoint4 }}</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date appoint5 }}</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date appoint6 }}</td>
-               <td style="border-bottom:1px solid black;width:12.5%;"><input type=date appoint7 }}</td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint1'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint2'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint3'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint4'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint5'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint6'></td>
+               <td style="border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint7'></td>
             </tr>
             <tr style="border:1px solid black;">
                <td style="border-right:1px solid black;width:25%;">Явился(лась)</td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type=date came1 }}</td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type=date came2 }}</td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type=date came3 }}</td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type=date came4 }}</td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type=date came5 }}</td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type=date came6 }}</td>
-               <td style="width:12.5%;"><input type=date came7 }}</td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type=date id='came1'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type=date id='came2'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type=date id='came3'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type=date id='came4'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type=date id='came5'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type=date id='came6'></td>
+               <td style="width:12.5%;"><input type=date id='came7'></td>
             </tr>
          </table></br>
          <p> </p>
@@ -118,23 +118,23 @@
             </tr>
             <tr style="border:1px solid black;">
                <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Назначено явиться</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date appoint8 }}</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date appoint9 }}</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date appoint10 }}</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date appoint11 }}</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date appoint12 }}</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date appoint13 }}</td>
-               <td style="border-bottom:1px solid black;width:12.5%;"><input type=date appoint14 }}</td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint8'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint9'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint10'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint11'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint12'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint13'></td>
+               <td style="border-bottom:1px solid black;width:12.5%;"><input type=date id='appoint14'></td>
             </tr>
             <tr style="border:1px solid black;">
                <td style="border-right:1px solid black;width:25%;">Явился(лась)</td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type=date came8 }}</td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type=date came9 }}</td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type=date came10 }}</td>
-               <td style="border-right:1px solid black;width:12.5%;">&nbsp;<input type=date came11 }}</td>
-               <td style="border-right:1px solid black;width:12.5%;">&nbsp;<input type=date came12 }}</td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type=date came13 }}</td>
-               <td style="width:12.5%;"><input type=date came14 }}</td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type=date id='came8'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type=date id='came9'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type=date id='came10'></td>
+               <td style="border-right:1px solid black;width:12.5%;">&nbsp;<input type=date id='came11'></td>
+               <td style="border-right:1px solid black;width:12.5%;">&nbsp;<input type=date id='came12'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type=date id='came13'></td>
+               <td style="width:12.5%;"><input type=date id='came14'></td>
             </tr>
          </table>
          <p> </p>
@@ -148,28 +148,28 @@
               <td style="border-bottom:1px solid black;width:20%;">ФИО врача</td>
            </tr>
            <tr style="border:1px solid black;">
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type=date diagchdate1 }}</td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type=date diagchform1 }}</td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type=date diagchicd1 }}</td>
-              <td style="border-bottom:1px solid black;">&nbsp;<input type=date diagchdoctor1 }}</td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type=date id='diagchdate1'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type=date id='diagchform1'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type=date id='diagchicd1'></td>
+              <td style="border-bottom:1px solid black;">&nbsp;<input type=date id='diagchdoctor1'></td>
            </tr>
            <tr style="border:1px solid black;">
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type=date diagchdate2 }}</td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type=date diagchform2 }}</td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type=date diagchicd2 }}</td>
-              <td style="border-bottom:1px solid black;">&nbsp;<input type=date diagchdoctor2 }}</td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type=date id='diagchdate2'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type=date id='diagchform2'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type=date id='diagchicd2'></td>
+              <td style="border-bottom:1px solid black;">&nbsp;<input type=date id='diagchdoctor2'></td>
            </tr>
            <tr style="border:1px solid black;">
-              <td style="border-right:1px solid black;">&nbsp;<input type=date diagchdate3 }}</td>
-              <td style="border-right:1px solid black;">&nbsp;<input type=date diagchform3 }}</td>
-              <td style="border-right:1px solid black;">&nbsp;<input type=date diagchicd3 }}</td>
-              <td>&nbsp;<input type=date diagchdoctor3 }}</td>
+              <td style="border-right:1px solid black;">&nbsp;<input type=date id='diagchdate3'></td>
+              <td style="border-right:1px solid black;">&nbsp;<input type=date id='diagchform3'></td>
+              <td style="border-right:1px solid black;">&nbsp;<input type=date id='diagchicd3'></td>
+              <td>&nbsp;<input type=date id='diagchdoctor3'></td>
            </tr>
         </table>
         
         
          <p> </p>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: <input type=date complimentarydis }}</div></br>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: <input type=date id='complimentarydis'></div></br>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >19. Лечебно-профилактические мероприятия</div>
           <p> </p>
          
@@ -184,27 +184,27 @@
            </tr>
            <tr style="border:1px solid black;">
               <td style="border-right:1px solid black;border-bottom:1px solid black;">1</td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date event1 }}</td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date event1start }}</td>
-        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date event1stop }}</td>
-        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date finmark1 }}</td>
-              <td style="border-bottom:1px solid black;"><input type=date eventdoc1 }}</td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date id='event1'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date id='event1start'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date id='event1stop'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date id='finmark1'></td>
+              <td style="border-bottom:1px solid black;"><input type=date id='eventdoc1'></td>
            </tr>
            <tr style="border:1px solid black;">
               <td style="border-right:1px solid black;border-bottom:1px solid black;">2</td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date event2 }}</td>
-        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date event2start }}</td>
-        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date event2stop }}</td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date finmark2 }}</td>
-              <td style="border-bottom:1px solid black;"><input type=date eventdoc2 }}</td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date id='event2'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date id='event2start'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date id='event2stop'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date id='finmark2'></td>
+              <td style="border-bottom:1px solid black;"><input type=date id='eventdoc2'></td>
            </tr>
            <tr style="border:1px solid black;">
               <td style="border-right:1px solid black;">3</td>
-              <td style="border-right:1px solid black;"><input type=date event3 }}</td>
-        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date event3start }}</td>
-        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date event3stop }}</td>
-              <td style="border-right:1px solid black;"><input type=date finmark3 }}</td>
-              <td><input type=date eventdoc3 }}</td>
+              <td style="border-right:1px solid black;"><input type=date id='event3'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date id='event3start'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type=date id='event3stop'></td>
+              <td style="border-right:1px solid black;"><input type=date id='finmark3'></td>
+              <td><input type=date id='eventdoc3'></td>
            </tr>
         </table>
         
