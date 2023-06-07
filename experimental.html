@@ -92,7 +92,7 @@
     });
   });
   
-  $('#appointments input[type="date"], #appointments input[type="text"]').on('input', function() {
+  $('#appointments input[type="date"], #appointments input[type="text"], #appointments input[type="select"]').on('input', function() {
     var fieldName = $(this).attr('id');
     var dateValue = $(this).val();
     saveData(fieldName, dateValue);
