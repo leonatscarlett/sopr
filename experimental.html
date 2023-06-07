@@ -104,6 +104,7 @@ function saveData(fieldName, dateValue) {
   $.post('save-data.php', {snils: snils, field: fieldName, value: dateValue}, function(response) {
     console.log('Data saved');
   });
+  console.log({snils: snils, field: fieldName, value: dateValue});
 }
 
       </script>
