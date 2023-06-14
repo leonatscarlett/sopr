@@ -111,11 +111,11 @@ function saveData(fieldName, dateValue) {
     if (data.hasOwnProperty('success')) { // если ответ содержит поле success, значит запрос выполнен успешно
       $('#messageBanner').addClass('success'); // добавляем класс success элементу #messageBanner
       $('.messageText').addClass('success').html(data['success']); // добавляем класс success и отображаем сообщение в .messageText
-      $('.messageIcon').css({'background-color': '#8bc34a', 'background-image': 'url(path_to_icon/green-check.png)'}); // меняем фон иконки на зеленый фон и галочку
+      $('.messageIcon').css({'background-color': '#8bc34a', 'background-image': 'url(img/green-check.png)'}); // меняем фон иконки на зеленый фон и галочку
     } else { // если ответ содержит поле error, значит запрос выполнен с ошибкой
       $('#messageBanner').addClass('error'); // добавляем класс error элементу #messageBanner
       $('.messageText').addClass('error').html(data['error']); // добавляем класс error и отображаем сообщение в .messageText
-      $('.messageIcon').css({'background-color': '#ff5252', 'background-image': 'url(path_to_icon/red-cross.png)'}); // меняем фон иконки на красный фон и крестик
+      $('.messageIcon').css({'background-color': '#ff5252', 'background-image': 'url(img/red-cross.png)'}); // меняем фон иконки на красный фон и крестик
     }
     setTimeout(function() {
       $('#messageBanner').fadeOut(); // убираем баннер через 3 секунды после получения ответа
