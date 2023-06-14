@@ -101,30 +101,29 @@
 
 function saveData(fieldName, dateValue) {
   var snils = $('#snils').val();
-  $('#messageBanner').css({'opacity': 0.5, 'pointer-events': 'none'}); // устанавливаем полупрозрачность и выключаем область реакции мыши перед отправкой запроса
-  $('#messageBanner').removeClass('success error'); // убираем классы success и error перед отправкой запроса
+  $('#messageBanner').removeClass('success error').addClass('progress'); // добавляем класс progress перед началом выполнения запроса
   $('.messageText').html(''); // очищаем сообщение в баннере перед отправкой запроса
   $.post('primarysave.php', {snils: snils, field: fieldName, value: dateValue})
   .done(function(response) {
-    var data = JSON.parse(response); // преобразуем строку JSON в объект JavaScript
-    $('#messageBanner').css({'opacity': 1, 'pointer-events': 'auto'}); // устанавливаем непрозрачность и включаем область реакции мыши после получения ответа
-    if (data.hasOwnProperty('success')) { // если ответ содержит поле success, значит запрос выполнен успешно
-      $('#messageBanner').addClass('success'); // добавляем класс success элементу #messageBanner
-      $('.messageText').addClass('success').html(data['success']); // добавляем класс success и отображаем сообщение в .messageText
-      $('.messageIcon').css({'background-color': '#8bc34a', 'background-image': 'url(img/green-check.png)'}); // меняем фон иконки на зеленый фон и галочку
-    } else { // если ответ содержит поле error, значит запрос выполнен с ошибкой
-      $('#messageBanner').addClass('error'); // добавляем класс error элементу #messageBanner
-      $('.messageText').addClass('error').html(data['error']); // добавляем класс error и отображаем сообщение в .messageText
-      $('.messageIcon').css({'background-color': '#ff5252', 'background-image': 'url(img/red-cross.png)'}); // меняем фон иконки на красный фон и крестик
-    }
-    setTimeout(function() {
-      $('#messageBanner').fadeOut(); // убираем баннер через 3 секунды после получения ответа
-    }, 3000);
-  })
-  .fail(function(jqXHR, textStatus, errorThrown) {
-    console.log(textStatus + ': ' + errorThrown);
-  });
-  console.log({snils: snils, field: fieldName, value: dateValue});
+  var data = JSON.parse(response);
+  $('#messageBanner').removeClass('progress').addClass('success').css({'background-color': '#e3f5e3', 'opacity': 0.5}).fadeIn(); // добавляем класс "success" и изменяем фон в блоке .done()
+  if (data.hasOwnProperty('success')) {
+    $('.messageText').addClass('success').html('<span class="messageIcon" style="background-image: url(path_to_icon/green-check.png)"></span>' + data['success']); // добавляем иконку галочки в блок .done()
+  } else {
+    console.log('Unexpected response:', response);
+  }
+  setTimeout(function() {
+    hideBanner(); // вызываем метод hideBanner() для скрытия баннера
+  }, 3000);
+})
+.fail(function(jqXHR, textStatus, errorThrown) {
+  $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 0.5}).fadeIn();  // добавляем класс "error" и изменяем фон в блоке .fail()
+  $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(path_to_icon/red-cross.png)"></span>Ошибка сохранения. Извините за неудобства.'); // добавляем иконку крестика в блок .fail()
+  setTimeout(function() {
+    hideBanner(); // вызываем метод hideBanner() для скрытия баннера
+  }, 3000);
+  console.log(textStatus + ': ' + errorThrown);
+});
 }
 
       </script>
@@ -175,6 +174,65 @@ function saveData(fieldName, dateValue) {
 
 .messageText.error {
   color: #f44336;
+}
+#messageBanner {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#messageBanner .messageIcon {
+  width: 20px;
+  height: 20px;
+  margin-right: 16px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  background-color: #ccc;
+}
+
+#messageBanner .messageText {
+  font-size: 16px;
+  font-weight: 500;
+  flex-grow: 1;
+  text-align: right;
+}
+#messageBanner.show {
+  animation: slide-down 0.5s ease forwards;
+}
+
+#messageBanner.hide {
+  animation: slide-up 0.5s ease forwards;
+}
+
+@keyframes slide-down {
+  0% {
+    bottom: -50px;
+    opacity: 0;
+  }
+  100% {
+    bottom: 0;
+    opacity: 0.5;
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    bottom: 0;
+    opacity: 0.5;
+  }
+  100% {
+    bottom: -50px;
+    opacity: 0;
+  }
 }
         </style>
    </head>
