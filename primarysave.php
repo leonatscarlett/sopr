@@ -2,15 +2,23 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 $con = mysqli_connect('localhost', 'collector', 'connector', 'soprdb');
+
+// Проверяем, удалось ли подключиться к базе данных
 if (!$con) {
-  die('Ошибка подключения: ' . mysqli_connect_error());
+    die('Ошибка подключения: ' . mysqli_connect_error());
 }
-$snils = mysqli_real_escape_string($con, $_POST['snils']);
+
+// Проверяем, не пустое ли значение snils
+$snils = mysqli_real_escape_string(htmlspecialchars($_POST['snils']));
+if (empty($snils)) {
+    die(json_encode(array('error' => 'Пустое значение СНИЛС')));
+}
+
 $field = mysqli_real_escape_string($con, $_POST['field']);
 $value = mysqli_real_escape_string($con, $_POST['value']);
 
 // Проверяем, есть ли уже запись с таким СНИЛС
-$sql = "SELECT * FROM `patientdb` WHERE `snils` = '{$snils}'";
+$sql = "SELECT * FROM patientdb WHERE snils = '{$snils}'";
 $result = mysqli_query($con, $sql);
 if (mysqli_num_rows($result) == 0) {
     // Если записи нет, добавляем новую
@@ -18,14 +26,15 @@ if (mysqli_num_rows($result) == 0) {
     $result = mysqli_query($con, $sql);
 } else {
     // Если запись уже есть, обновляем ее
-    $sql = "UPDATE `patientdb` SET `$field` = '$value' WHERE `snils` = '{$snils}'";
+    $sql = "UPDATE patientdb SET $field = '$value' WHERE snils = '{$snils}'";
     $result = mysqli_query($con, $sql);
 } 
 
 if ($result) {
-  echo json_encode(array('success' => 'Данные сохранены'));
+    echo json_encode(array('success' => 'Данные сохранены'));
 } else {
-  echo json_encode(array('error' => 'Ошибка сохранения данных: ' . mysqli_error($con)));
+    echo json_encode(array('error' => 'Ошибка сохранения данных: ' . mysqli_error($con)));
 }
+
 mysqli_close($con);
 ?>
