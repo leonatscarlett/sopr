@@ -14,7 +14,7 @@ $sql = "SELECT * FROM `patientdb` WHERE `snils` = '{$snils}'";
 $result = mysqli_query($con, $sql);
 if (mysqli_num_rows($result) == 0) {
     // Если записи нет, добавляем новую
-    $sql = "INSERT INTO `patientdb` SET `snils` = '{$snils}', `$field` = '$value'";
+    $sql = "INSERT INTO patientdb SET snils = '{$snils}', {$field} = '{$value}'";
     $result = mysqli_query($con, $sql);
 } else {
     // Если запись уже есть, обновляем ее
@@ -25,8 +25,7 @@ if (mysqli_num_rows($result) == 0) {
 if ($result) {
   echo json_encode(array('success' => 'Данные сохранены'));
 } else {
-  echo json_encode(array('error' => 'Ошибка сохранения данных'));
-  var_dump($field, $value);
+  echo json_encode(array('error' => 'Ошибка сохранения данных: ' . mysqli_error($con)));
 }
 mysqli_close($con);
 ?>
