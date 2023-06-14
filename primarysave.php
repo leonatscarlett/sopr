@@ -14,6 +14,11 @@ if (empty($snils)) {
     die(json_encode(array('error' => 'Пустое значение СНИЛС')));
 }
 
+// Проверяем, что переменная $snils содержит 11 символов
+if (strlen($snils) != 11) {
+    die(json_encode(array('error' => 'Неверное количество символов в СНИЛС')));
+}
+
 $field = mysqli_real_escape_string($con, $_POST['field']);
 $value = mysqli_real_escape_string($con, $_POST['value']);
 
