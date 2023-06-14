@@ -26,6 +26,7 @@ if ($result) {
   echo json_encode(array('success' => 'Данные сохранены'));
 } else {
   echo json_encode(array('error' => 'Ошибка сохранения данных'));
+  var_dump($field, $value);
 }
 mysqli_close($con);
 ?>
