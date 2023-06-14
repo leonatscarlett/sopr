@@ -9,7 +9,7 @@ if (!$con) {
 }
 
 // Проверяем, не пустое ли значение snils
-$snils = mysqli_real_escape_string(htmlspecialchars($_POST['snils']));
+$snils = isset($_POST['snils']) ? mysqli_real_escape_string($con, $_POST['snils']) : '';
 if (empty($snils)) {
     die(json_encode(array('error' => 'Пустое значение СНИЛС')));
 }
