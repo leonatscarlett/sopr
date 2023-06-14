@@ -10,15 +10,15 @@ $field = mysqli_real_escape_string($con, $_POST['field']);
 $value = mysqli_real_escape_string($con, $_POST['value']);
 
 // Проверяем, есть ли уже запись с таким СНИЛС
-$sql = "SELECT * FROM patientdb WHERE snils = '$snils'";
+$sql = "SELECT * FROM `patientdb` WHERE `snils` = '{$snils}'";
 $result = mysqli_query($con, $sql);
 if (mysqli_num_rows($result) == 0) {
     // Если записи нет, добавляем новую
-    $sql = "INSERT INTO patientdb SET snils = '$snils', $field = '$value'";
+    $sql = "INSERT INTO `patientdb` SET `snils` = '{$snils}', `$field` = '$value'";
     $result = mysqli_query($con, $sql);
 } else {
     // Если запись уже есть, обновляем ее
-    $sql = "UPDATE patientdb SET $field = '$value' WHERE snils = '$snils'";
+    $sql = "UPDATE `patientdb` SET `$field` = '$value' WHERE `snils` = '{$snils}'";
     $result = mysqli_query($con, $sql);
 } 
 
