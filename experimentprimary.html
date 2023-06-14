@@ -101,10 +101,25 @@
 
 function saveData(fieldName, dateValue) {
   var snils = $('#snils').val();
+  $('#messageBanner').css({'opacity': 0.5, 'pointer-events': 'none'}); // устанавливаем полупрозрачность и выключаем область реакции мыши перед отправкой запроса
+  $('#messageBanner').removeClass('success error'); // убираем классы success и error перед отправкой запроса
+  $('.messageText').html(''); // очищаем сообщение в баннере перед отправкой запроса
   $.post('primarysave.php', {snils: snils, field: fieldName, value: dateValue})
   .done(function(response) {
     var data = JSON.parse(response); // преобразуем строку JSON в объект JavaScript
-    $('#messageBanner').html('<p>' + data['success'] + '</p>'); // выводим сообщение в баннере
+    $('#messageBanner').css({'opacity': 1, 'pointer-events': 'auto'}); // устанавливаем непрозрачность и включаем область реакции мыши после получения ответа
+    if (data.hasOwnProperty('success')) { // если ответ содержит поле success, значит запрос выполнен успешно
+      $('#messageBanner').addClass('success'); // добавляем класс success элементу #messageBanner
+      $('.messageText').addClass('success').html(data['success']); // добавляем класс success и отображаем сообщение в .messageText
+      $('.messageIcon').css({'background-color': '#8bc34a', 'background-image': 'url(path_to_icon/green-check.png)'}); // меняем фон иконки на зеленый фон и галочку
+    } else { // если ответ содержит поле error, значит запрос выполнен с ошибкой
+      $('#messageBanner').addClass('error'); // добавляем класс error элементу #messageBanner
+      $('.messageText').addClass('error').html(data['error']); // добавляем класс error и отображаем сообщение в .messageText
+      $('.messageIcon').css({'background-color': '#ff5252', 'background-image': 'url(path_to_icon/red-cross.png)'}); // меняем фон иконки на красный фон и крестик
+    }
+    setTimeout(function() {
+      $('#messageBanner').fadeOut(); // убираем баннер через 3 секунды после получения ответа
+    }, 3000);
   })
   .fail(function(jqXHR, textStatus, errorThrown) {
     console.log(textStatus + ': ' + errorThrown);
@@ -118,7 +133,49 @@ function saveData(fieldName, dateValue) {
          .s_2 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 10pt; }
          .s_3 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10pt; }
          .s_16 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10pt; }
-        
+         .messageIcon {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  background-color: #ccc;
+}
+#messageBanner.success {
+  background-color: #e3f5e3;
+}
+
+#messageBanner.success .messageIcon {
+  background-image: url('path_to_icon/green-check.png');
+  background-color: #8bc34a;
+}
+
+#messageBanner.success .messageText {
+  color: #4caf50;
+}
+#messageBanner.error {
+  background-color: #ffe4e4;
+}
+
+#messageBanner.error .messageIcon {
+  background-image: url('path_to_icon/red-cross.png');
+  background-color: #ff5252;
+}
+
+#messageBanner.error .messageText {
+  color: #f44336;
+}
+.messageText.success {
+  color: #4caf50;
+}
+
+.messageText.error {
+  color: #f44336;
+}
         </style>
    </head>
    <body>
@@ -441,12 +498,12 @@ function saveData(fieldName, dateValue) {
         </table>
         
         </form>
-        <div id="messageModal" title="Результат">
-         <p></p>
-       </div>
+        <div id="messageBanner">
+          <div class="messageIcon"></div>
+          <div class="messageText"></div>
+        </div>
          <p> </p>
           </div>
-          <div id="messageBanner"></div>
           <script type="text/javascript">
             var diagnosisSelector = document.getElementsByName("diagnosis")[0];
             var icd10Selector = document.getElementsByName("icd10")[0];
