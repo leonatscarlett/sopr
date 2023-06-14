@@ -10,7 +10,7 @@ $snils = mysqli_real_escape_string($con, $_POST['snils']);
 $field = mysqli_real_escape_string($con, $_POST['field']);
 $value = mysqli_real_escape_string($con, $_POST['value']);
 
-$sql = "UPDATE `patientdb` SET `$field` = '$value'";
+$sql = "INSERT INTO `patientdb` SET `$field` = '$value'";
 $result = mysqli_query($con, $sql);
 
 if ($result) {
