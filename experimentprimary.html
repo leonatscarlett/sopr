@@ -101,8 +101,13 @@
 
 function saveData(fieldName, dateValue) {
   var snils = $('#snils').val();
-  $.post('primarysave.php', {snils: snils, field: fieldName, value: dateValue}, function(response) {
-    console.log('Data saved');
+  $.post('primarysave.php', {snils: snils, field: fieldName, value: dateValue})
+  .done(function(response) {
+    var data = JSON.parse(response); // преобразуем строку JSON в объект JavaScript
+    console.log(data); // выводим данные в консоль
+  })
+  .fail(function(jqXHR, textStatus, errorThrown) {
+    console.log(textStatus + ': ' + errorThrown);
   });
   console.log({snils: snils, field: fieldName, value: dateValue});
 }
