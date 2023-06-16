@@ -274,7 +274,7 @@ function hideBanner(delay = 0) {
          <form>
           <div class="form-group">
              <label for="snils">СНИЛС:</label>
-             <input type="text" class="form-control" id="snils" name="snils" placeholder="Введите СНИЛС">
+             <input type="text" class="form-control" id="snils" name='snils" placeholder="Введите СНИЛС">
           </div>
        </form>
        <form id='appointments' name='appointments' method="POST">
@@ -294,7 +294,7 @@ function hideBanner(delay = 0) {
           <div style="width: 100%; height: 30px; text-align: center; font-family: Times New Roman" >КОНТРОЛЬНАЯ КАРТА</div>
           <div style="width: 100%; height: 30px; text-align: center; font-family: Times New Roman" >ДИСПАНСЕРНОГО НАБЛЮДЕНИЯ N _______</div>
           <p> </p>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >1. Диагноз заболевания, по поводу которого пациент подлежит диспансерному наблюдению: <select id='diagnosis' name="diagnosis" list="diagnosis">
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >1. Диагноз заболевания, по поводу которого пациент подлежит диспансерному наблюдению: <select id='diagnosis' name='diagnosis" list="diagnosis">
             <option>Лейкоплакия и другие изменения эпителия полости рта,включая язык</option>
             <option>Абразивный хейлит Манганотти</option>
             <option>Ограниченный гиперкератоз</option>
@@ -324,21 +324,21 @@ function hideBanner(delay = 0) {
                 <option>стоматология терапевтическая</option>
                 <option>стоматология хирургическая</option>
                 <option>стоматология ортопедическая</option>
-            </datalist></div> 4. ФИО врача: <input type="text" id='doctorname' name="doctorname" style="width: 500px;"></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >5. Дата установления диагноза: <input type="date" id='dateofdiagnosis' name="dateofdiagnosis"> 6. Диагноз установлен: <select id='primarydiagnosis' name="primarydiagnosis" ><option>Впервые - 1</option>
+            </datalist></div> 4. ФИО врача: <input type="text" id='doctorname' name='doctorname' style="width: 500px;"></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >5. Дата установления диагноза: <input type="date" id='dateofdiagnosis' name='dateofdiagnosis'> 6. Диагноз установлен: <select id='primarydiagnosis' name='primarydiagnosis' ><option>Впервые - 1</option>
             <option>Повторно - 2</option>
         </select></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >7. Заболевание выявлено при: <select id='typeoffinding' name="typeoffinding" ><option>Обращении за лечением - 1</option>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >7. Заболевание выявлено при: <select id='typeoffinding' name='typeoffinding' ><option>Обращении за лечением - 1</option>
             <option>Профилактическом осмотре - 2</option>
         </select></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >8. Дата начала диспансерного наблюдения: <input type="date" name="startdispanser" id='startdispanser'> 9. Дата прекращения диспансерного наблюдения: <input type="date" id='stopdispanser' name="stopdispanser"></div></br>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >10. Причины прекращения диспансерного наблюдения: <select id='stopreason' name="stopreason"><option>Выздоровление - 1</option>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >8. Дата начала диспансерного наблюдения: <input type="date" name='startdispanser' id='startdispanser'> 9. Дата прекращения диспансерного наблюдения: <input type="date" id='stopdispanser' name='stopdispanser'></div></br>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >10. Причины прекращения диспансерного наблюдения: <select id='stopreason' name='stopreason'><option>Выздоровление - 1</option>
             <option>Выбытие из региона обслуживания - 2</option>
             <option>Смерть - 3</option></select></div></br>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >11. Фамилия, имя, отчество пациента: <input type="text" id='patientname' name="patientname" style="width: 400px;"></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >12. Пол: <select id='sex' name="sex"> <option>Муж. - 1</option>
-            <option>Жен. - 2</option></select> 13. Дата рождения: <input type="date" id='dob' name="dob"></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >14. Место регистрации: субъект Российской Федерации: <input type="text" id='regsubj' name="regsubj" list="regsub" style="width: 500px;">
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >11. Фамилия, имя, отчество пациента: <input type="text" id='patientname' name='patientname' style="width: 400px;"></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >12. Пол: <select id='sex' name='sex'> <option>Муж. - 1</option>
+            <option>Жен. - 2</option></select> 13. Дата рождения: <input type="date" id='dob' name='dob'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >14. Место регистрации: субъект Российской Федерации: <input type="text" id='regsubj' name='regsubj' list="regsub' style="width: 500px;">
             <datalist id="regsub">
 <option>62  Рязанская область</option>
 <option>22	Алтайский край</option>
@@ -431,7 +431,7 @@ function hideBanner(delay = 0) {
 <option>89	Ямало-Ненецкий автономный округ</option>
 <option>76	Ярославская область</option>
 </datalist></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >район: <input type="text" id='regstate' name="regstate" list="regstat" style="width: 300px;">
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >район: <input type="text" id='regstate' name='regstate' list="regstat" style="width: 300px;">
             <datalist id="regstat">
                 <option>Рязанский район</option>
                     <option>Скопинский район</option>
@@ -458,9 +458,9 @@ function hideBanner(delay = 0) {
                     <option>Чучковский район</option>
                     <option>Шацкий район</option>
                     <option>Шиловский район</option>
-            </datalist> город: <input type="text" id='city' name="city" style="width: 200px;"> населенный пункт: <input type="text" id='county' name="county" style="width: 200px;"> </div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >улица: <input type="text" id='street' name="street" style="width: 200px;"> дом: <input type="text" id='house' name="house" style="width: 200px;"> квартира: <input type="text" id='flat' name="flat"> тел. <input type="text" id='phone' name="phone"></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >15. Код категории льготы: <input type="text" id='lgota' name="lgota" style="width: 200px;"> </div>
+            </datalist> город: <input type="text" id='city' name='city' style="width: 200px;"> населенный пункт: <input type="text" id='county' name='county' style="width: 200px;"> </div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >улица: <input type="text" id='street' name='street' style="width: 200px;"> дом: <input type="text" id='house' name='house' style="width: 200px;"> квартира: <input type="text" id='flat' name='flat'> тел. <input type="text" id='phone' name='phone'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >15. Код категории льготы: <input type="text" id='lgota' name='lgota' style="width: 200px;"> </div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >16. Контроль посещений:</div>
           <p> </p>
           <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
@@ -469,23 +469,23 @@ function hideBanner(delay = 0) {
             </tr>
             <tr style="border:1px solid black;">
                <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Назначено явиться</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint1' name="appoint1"></td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint2' name="appoint2"></td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint3' name="appoint3"></td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint4' name="appoint4"></td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint5' name="appoint5"></td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint6' name="appoint6"></td>
-               <td style="border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint7' name="appoint7"></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint1' name='appoint1'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint2' name='appoint2'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint3' name='appoint3'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint4' name='appoint4'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint5' name='appoint5'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint6' name='appoint6'></td>
+               <td style="border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint7' name='appoint7'></td>
             </tr>
             <tr style="border:1px solid black;">
                <td style="border-right:1px solid black;width:25%;">Явился(лась)</td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came1' name="came1"></td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came2' name="came2"></td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came3' name="came3"></td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came4' name="came4"></td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came5' name="came5"></td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came6' name="came6"></td>
-               <td style="width:12.5%;"><input type="date" id='came7' name="came7"></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came1' name='came1'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came2' name='came2'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came3' name='came3'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came4' name='came4'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came5' name='came5'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came6' name='came6'></td>
+               <td style="width:12.5%;"><input type="date" id='came7' name='came7'></td>
             </tr>
          </table></br>
          <p> </p>
@@ -497,23 +497,23 @@ function hideBanner(delay = 0) {
             </tr>
             <tr style="border:1px solid black;">
                <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Назначено явиться</td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint8' name="appoint8"></td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint9' name="appoint9"></td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint10' name="appoint10"></td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint11' name="appoint11"></td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint12' name="appoint12"></td>
-               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint13' name="appoint13"></td>
-               <td style="border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint14' name="appoint14"></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint8' name='appoint8'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint9' name='appoint9'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint10' name='appoint10'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint11' name='appoint11'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint12' name='appoint12'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint13' name='appoint13'></td>
+               <td style="border-bottom:1px solid black;width:12.5%;"><input type="date" id='appoint14' name='appoint14'></td>
             </tr>
             <tr style="border:1px solid black;">
                <td style="border-right:1px solid black;width:25%;">Явился(лась)</td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came8' name="came8"></td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came9' name="came9"></td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came10' name="came10"></td>
-               <td style="border-right:1px solid black;width:12.5%;">&nbsp;<input type="date" id='came11' name="came11"></td>
-               <td style="border-right:1px solid black;width:12.5%;">&nbsp;<input type="date" id='came12' name="came12"></td>
-               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came13' name="came13"></td>
-               <td style="width:12.5%;"><input type="date" id='came14' name="came14"></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came8' name='came8'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came9' name='came9'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came10' name='came10'></td>
+               <td style="border-right:1px solid black;width:12.5%;">&nbsp;<input type="date" id='came11' name='came11'></td>
+               <td style="border-right:1px solid black;width:12.5%;">&nbsp;<input type="date" id='came12' name='came12'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type="date" id='came13' name='came13'></td>
+               <td style="width:12.5%;"><input type="date" id='came14' name='came14'></td>
             </tr>
          </table>
          <p> </p>
@@ -527,28 +527,28 @@ function hideBanner(delay = 0) {
               <td style="border-bottom:1px solid black;width:20%;">ФИО врача</td>
            </tr>
            <tr style="border:1px solid black;">
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="date" id='diagchdate1' name="diagchdate1"></td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchform1' name="diagchform1" style="width: 400px;"></td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchicd1' name="diagchicd1"></td>
-              <td style="border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchdoctor1' name="diagchdoctor1"></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="date" id='diagchdate1' name='diagchdate1'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchform1' name='diagchform1' style="width: 400px;"></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchicd1' name='diagchicd1'></td>
+              <td style="border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchdoctor1' name='diagchdoctor1'></td>
            </tr>
            <tr style="border:1px solid black;">
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="date" id='diagchdate2' name="diagchdate2"></td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchform2' name="diagchform2" style="width: 400px;"></td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchicd2' name="diagchicd2"></td>
-              <td style="border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchdoctor2' name="diagchdoctor2"></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="date" id='diagchdate2' name='diagchdate2'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchform2' name='diagchform2' style="width: 400px;"></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchicd2' name='diagchicd2'></td>
+              <td style="border-bottom:1px solid black;">&nbsp;<input type="text" id='diagchdoctor2' name='diagchdoctor2'></td>
            </tr>
            <tr style="border:1px solid black;">
-              <td style="border-right:1px solid black;">&nbsp;<input type="date" id='diagchdate3' name="diagchdate3"></td>
-              <td style="border-right:1px solid black;">&nbsp;<input type="text" id='diagchform3' name=diagchform3 style="width: 400px;"></td>
-              <td style="border-right:1px solid black;">&nbsp;<input type="text" id='diagchicd3' name="diagchicd3"></td>
-              <td>&nbsp;<input type="text" id='diagchdoctor3' name="diagchdoctor3"></td>
+              <td style="border-right:1px solid black;">&nbsp;<input type="date" id='diagchdate3' name='diagchdate3'></td>
+              <td style="border-right:1px solid black;">&nbsp;<input type="text" id='diagchform3' name='diagchform3' style="width: 400px;"></td>
+              <td style="border-right:1px solid black;">&nbsp;<input type="text" id='diagchicd3' name='diagchicd3'></td>
+              <td>&nbsp;<input type="text" id='diagchdoctor3' name='diagchdoctor3'></td>
            </tr>
         </table>
         
         
          <p> </p>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: <input type="text" id='complimentarydis' name="complimentarydis" style="width: 500px;"></div></br>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: <input type="text" id='complimentarydis' name='complimentarydis' style="width: 500px;"></div></br>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >19. Лечебно-профилактические мероприятия</div>
           <p> </p>
          
@@ -563,27 +563,27 @@ function hideBanner(delay = 0) {
            </tr>
            <tr style="border:1px solid black;">
               <td style="border-right:1px solid black;border-bottom:1px solid black;">1</td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='event1' name="event1" style="width: 500px;"></td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event1start' name="event1start"></td>
-        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event1stop' name="event1stop"></td>
-        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='finmark1' name="finmark1"></td>
-              <td style="border-bottom:1px solid black;"><input type="text" id='eventdoc1' name="eventdoc1"></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='event1' name='event1' style="width: 500px;"></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event1start' name='event1start'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event1stop' name='event1stop'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='finmark1' name='finmark1'></td>
+              <td style="border-bottom:1px solid black;"><input type="text" id='eventdoc1' name='eventdoc1'></td>
            </tr>
            <tr style="border:1px solid black;">
               <td style="border-right:1px solid black;border-bottom:1px solid black;">2</td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='event2' name="event2" style="width: 500px;"></td>
-        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event2start' name="event2start"></td>
-        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event2stop' name="event2stop"></td>
-              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='finmark2' name="finmark2"></td>
-              <td style="border-bottom:1px solid black;"><input type="text" id='eventdoc2' name="eventdoc2"></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='event2' name='event2' style="width: 500px;"></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event2start' name='event2start'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event2stop' name='event2stop'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" id='finmark2' name='finmark2'></td>
+              <td style="border-bottom:1px solid black;"><input type="text" id='eventdoc2' name='eventdoc2'></td>
            </tr>
            <tr style="border:1px solid black;">
               <td style="border-right:1px solid black;">3</td>
               <td style="border-right:1px solid black;"><input type="text" id='event3' style="width: 500px;"></td>
-        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event3start' name="event3start"></td>
-        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event3stop' name="event3stop"></td>
-              <td style="border-right:1px solid black;"><input type="text" id='finmark3' name="finmark3"></td>
-              <td><input type="text" id='eventdoc3' name="eventdoc3"></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event3start' name='event3start'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="date" id='event3stop' name='event3stop'></td>
+              <td style="border-right:1px solid black;"><input type="text" id='finmark3' name='finmark3'></td>
+              <td><input type="text" id='eventdoc3' name='eventdoc3'></td>
            </tr>
         </table>
         
