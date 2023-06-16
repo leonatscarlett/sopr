@@ -142,8 +142,16 @@ function saveData(fieldName, dateValue) {
     console.log(textStatus + ': ' + errorThrown);
   });
 }
-function hideBanner() {
-  $('#messageBanner').removeClass('show').addClass('hide').css({'pointer-events': 'none'}); // добавляем класс 'hide' и включаем параметр 'pointer-events'
+function hideBanner(delay = 0) {
+  setTimeout(function() { // использование setTimeout с задержкой, переданной при вызове метода
+    $('#messageBanner').removeClass('show');
+    $('#messageBanner').addClass('hide');
+
+    setTimeout(function() {
+      $('#messageBanner').removeClass('hide');
+      $('#messageBanner').fadeOut(); // скрываем баннер
+    }, 500); // задержка в 500 миллисекунд для завершения анимации
+  }, delay); // устанавливаем задержку перед скрытием баннера
 }
 
       </script>
