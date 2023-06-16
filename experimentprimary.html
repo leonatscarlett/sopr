@@ -105,7 +105,10 @@
   });
 });
 function showBanner() {
-  $('#messageBanner').removeClass('hide').addClass('show').css({'pointer-events': 'auto'}); // добавляем класс 'show' и отключаем параметр 'pointer-events'
+  $('#messageBanner').addClass('show');
+  setTimeout(function() { // ждем выполнения анимации
+    hideBanner();
+  }, 5000); // скрываем баннер после 5 секунд
 }
 
 function saveData(fieldName, dateValue) {
