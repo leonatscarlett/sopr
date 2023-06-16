@@ -120,7 +120,7 @@ function saveData(fieldName, dateValue) {
   var data = JSON.parse(response);
   $('#messageBanner').removeClass('progress').addClass('success').css({'background-color': '#e3f5e3', 'opacity': 0.5}).fadeIn(); // добавляем класс "success" и изменяем фон в блоке .done()
   if (data.hasOwnProperty('success')) {
-    $('.messageText').addClass('success').html('<span class="messageIcon" style="background-image: url(img/green-check.png)"></span>' + data['success']); // добавляем иконку галочки в блок .done()
+    $('.messageText').addClass('success').html('<span class="messageIcon" style="background-image: url(/img/green-check.png)"></span>' + data['success']); // добавляем иконку галочки в блок .done()
   } else {
     console.log('Unexpected response:', response);
   }
@@ -130,7 +130,7 @@ function saveData(fieldName, dateValue) {
 })
 .fail(function(jqXHR, textStatus, errorThrown) {
   $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 0.5}).fadeIn();  // добавляем класс "error" и изменяем фон в блоке .fail()
-  $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(img/red-cross.png)"></span>Ошибка сохранения. Извините за неудобства.'); // добавляем иконку крестика в блок .fail()
+  $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>Ошибка сохранения. Извините за неудобства.'); // добавляем иконку крестика в блок .fail()
   setTimeout(function() {
     hideBanner(); // вызываем метод hideBanner() для скрытия баннера
   }, 3000);
