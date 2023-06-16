@@ -108,9 +108,6 @@ function showBanner() {
   $('#messageBanner').removeClass('hide').addClass('show').css({'pointer-events': 'auto'}); // добавляем класс 'show' и отключаем параметр 'pointer-events'
 }
 
-function hideBanner() {
-  $('#messageBanner').removeClass('show').addClass('hide').css({'pointer-events': 'none'}); // добавляем класс 'hide' и включаем параметр 'pointer-events'
-}
 function saveData(fieldName, dateValue) {
   var snils = $('#snils').val();
   $('#messageBanner').removeClass('success error').addClass('progress'); // добавляем класс progress перед началом выполнения запроса
@@ -136,6 +133,9 @@ function saveData(fieldName, dateValue) {
   }, 3000);
   console.log(textStatus + ': ' + errorThrown);
 });
+}
+function hideBanner() {
+  $('#messageBanner').removeClass('show').addClass('hide').css({'pointer-events': 'none'}); // добавляем класс 'hide' и включаем параметр 'pointer-events'
 }
 
       </script>
