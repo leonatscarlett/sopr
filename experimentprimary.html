@@ -143,15 +143,17 @@ function saveData(fieldName, dateValue) {
   });
 }
 function hideBanner(delay = 0) {
-  setTimeout(function() { // использование setTimeout с задержкой, переданной при вызове метода
+  setTimeout(function() {
     $('#messageBanner').removeClass('show');
     $('#messageBanner').addClass('hide');
 
     setTimeout(function() {
       $('#messageBanner').removeClass('hide');
-      $('#messageBanner').fadeOut(); // скрываем баннер
-    }, 500); // задержка в 500 миллисекунд для завершения анимации
-  }, delay); // устанавливаем задержку перед скрытием баннера
+      $('#messageBanner').fadeOut(1000, function() { // увеличиваем время для скрытия баннера до 1 секунды, чтобы увидеть его содержимое
+        $('.messageText').html(''); // Очищаем текст внутри баннера
+      });
+    }, 500);
+  }, delay);
 }
 
       </script>
