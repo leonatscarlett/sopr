@@ -110,7 +110,7 @@ function showBanner() {
 
 function saveData(fieldName, dateValue) {
   var snils = $('#snils').val();
-  if (!snils) {
+  if (!snils && fieldName !== 'snils') { // check that snils is not empty and it is not the field 'snils' being saved
     $('#messageBanner').removeClass('success error').addClass('error').fadeIn();
     $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>Пустое значение СНИЛС.');
     setTimeout(function() {
