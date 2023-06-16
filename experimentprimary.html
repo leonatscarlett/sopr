@@ -113,35 +113,38 @@ function showBanner() {
 
 function saveData(fieldName, dateValue) {
   var snils = $('#snils').val();
-  if (!snils && fieldName !== 'snils') { // check that snils is not empty and it is not the field 'snils' being saved
+  if (!snils && fieldName !== 'snils') {
     $('#messageBanner').removeClass('success error').addClass('error').fadeIn();
     $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>Пустое значение СНИЛС.');
     setTimeout(function() {
-      hideBanner(); // вызываем метод hideBanner() для скрытия баннера
+      hideBanner();
     }, 3000);
-    return; // выходим из функции, потому что нет значения СНИЛС
+    return;
   }
-  $('#messageBanner').removeClass('success error').addClass('progress'); // добавляем класс progress перед началом выполнения запроса
-  $('.messageText').html(''); // очищаем сообщение в баннере перед отправкой запроса
+  $('#messageBanner').removeClass('success error').addClass('progress');
+  $('.messageText').html('');
   $.post('primarysave.php', {snils: snils, field: fieldName, value: dateValue})
   .done(function(response) {
     var data = JSON.parse(response);
-    $('#messageBanner').removeClass('progress').addClass('success').css({'background-color': '#e3f5e3', 'opacity': 0.5}).fadeIn(); // добавляем класс "success" и изменяем фон в блоке .done()
     if (data.hasOwnProperty('success')) {
-      $('.messageText').addClass('success').html('<span class="messageIcon" style="background-image: url(/img/green-check.png)"></span>' + data['success']); // добавляем иконку галочки в блок .done()
+      $('#messageBanner').removeClass('progress').addClass('success').css({'background-color': '#e3f5e3', 'opacity': 0.5}).fadeIn();
+      $('.messageText').addClass('success').html('<span class="messageIcon" style="background-image: url(/img/green-check.png)"></span>' + data['success']);
+    } else if (data.hasOwnProperty('error')) { // если есть поле "error" в объекте data, отображаем сообщение об ошибке в баннере
+      $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 0.5}).fadeIn();
+      $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>' + data['error']);
     } else {
       console.log('Unexpected response:', response);
     }
     setTimeout(function() {
-      hideBanner(); // вызываем метод hideBanner() для скрытия баннера
-    }, 3000);
+      hideBanner();
+    }, 5000); // задержка скрытия баннера после 5 секунд
   })
   .fail(function(jqXHR, textStatus, errorThrown) {
-    $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 0.5}).fadeIn();  // добавляем класс "error" и изменяем фон в блоке .fail()
-    $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>Ошибка сохранения. Извините за неудобства.'); // добавляем иконку крестика в блок .fail()
+    $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 0.5}).fadeIn();
+    $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>Ошибка сохранения. Извините за неудобства.');
     setTimeout(function() {
-      hideBanner(); // вызываем метод hideBanner() для скрытия баннера
-    }, 3000);
+      hideBanner();
+    }, 5000);
     console.log(textStatus + ': ' + errorThrown);
   });
 }
