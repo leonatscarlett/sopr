@@ -127,10 +127,10 @@ function saveData(fieldName, dateValue) {
   .done(function(response) {
     var data = JSON.parse(response);
     if (data.hasOwnProperty('success')) {
-      $('#messageBanner').removeClass('progress').addClass('success').css({'background-color': '#e3f5e3', 'opacity': 0.5}).fadeIn();
+      $('#messageBanner').removeClass('progress').addClass('success').css({'background-color': '#e3f5e3', 'opacity': 1}).fadeIn();
       $('.messageText').addClass('success').html('<span class="messageIcon" style="background-image: url(/img/green-check.png)"></span>' + data['success']);
     } else if (data.hasOwnProperty('error')) { // если есть поле "error" в объекте data, отображаем сообщение об ошибке в баннере
-      $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 0.5}).fadeIn();
+      $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 1}).fadeIn();
       $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>' + data['error']);
     } else {
       console.log('Unexpected response:', response);
@@ -140,7 +140,7 @@ function saveData(fieldName, dateValue) {
     }, 5000); // задержка скрытия баннера после 5 секунд
   })
   .fail(function(jqXHR, textStatus, errorThrown) {
-    $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 0.5}).fadeIn();
+    $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 1}).fadeIn();
     $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>Ошибка сохранения. Извините за неудобства.');
     setTimeout(function() {
       hideBanner();
@@ -252,14 +252,14 @@ function hideBanner(delay = 0) {
   }
   100% {
     bottom: 0;
-    opacity: 0.5;
+    opacity: 1;
   }
 }
 
 @keyframes slide-up {
   0% {
     bottom: 0;
-    opacity: 0.5;
+    opacity: 1;
   }
   100% {
     bottom: -50px;
