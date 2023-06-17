@@ -28,10 +28,10 @@ if (!$con_str) {
     die('Internal server error');
 }  
 /* Берем со страницы формы запроса переменные по запросу. Придаем им нужное название для дальнейшего использования. */
-$snilss = mysqli_real_escape_string($con_str, $_REQUEST['snilss']); 
+$snilss = mysqli_real_escape_string($con_str, $_REQUEST['snils']); 
 /* Выбираем из БД данные, соответствующие по заданному параметру переменным, введенным ранее.
 Названия переменных могут быть произвольными.  */
-$result=mysqli_query($con_str, "SELECT *  FROM `soprdb`.`patientdb` WHERE snils= '$snilss'");
+$result=mysqli_query($con_str, "SELECT *  FROM `soprdb`.`patientdb` WHERE snils= '$snils'");
 /* Передаем данные из БД. Присваиваем им переменные. */  
 $row = mysqli_fetch_array($result);
 $clinicname = $row['clinicname'];
