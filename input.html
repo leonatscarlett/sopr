@@ -1,147 +1,347 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta content="width=device-width, initial-scale=1.0">
-<title>Форма первичного заполнения формы 030/у</title>
-<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<div class="container">
-    <h2 class="mb-3">Форма первичного заполнения формы 030/у</h2>
-    <form action="send.php" method="post">
-        <!-- Наименование медицинской организации -->
-       
-        <div class="form-group">
-            <label for="clinicname">Наименование медицинской организации</label>
-            <input type="text" class="form-control" name="clinicname">
-        </div>
-         <legend>Сведения о пациенте:</legend>
-        <!-- Диагноз заболевания, по поводу которого пациент подлежит
-        амбулаторному наблюдению -->
-        <div class="form-group">
-            <label for="diagnosis">Диагноз заболевания, по поводу которого 
-            пациент подлежит амбулаторному наблюдению</label>
-            <select class="form-control" name="diagnosis" list="diagnosis">
-                <option>Лейкоплакия и другие изменения эпителия полости рта,включая язык</option>
-                <option>Абразивный хейлит Манганотти</option>
-                <option>Ограниченный гиперкератоз</option>
-                <option>Бородавчатый предрак</option>
-                <option>Доброкачественное новообразование губы</option>
-                <option>Доброкачественное новообразование языка</option>
-                <option>Доброкачественное новообразование дна полости рта</option>
-                <option>Доброкачественное новообразование других неуточненных частей рта</option>
-                <option>Меланоз полости рта</option>
-                <option>Полиостозная фиброзная дисплазия</option>
-                <option>Лишай красный плоский (слизистой оболочки рта)</option>
-            </select>
-        </div>
+   <head>
+      <meta charset="UTF-8">
+      <title>Форма заполнения дат визитов</title>
+        <!-- Link to jQuery library -->
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 
-        <!-- Код МКБ-10 -->
-        <div class="form-group">
-            <label for="icd10">Код по МКБ-10</label>
-            <select class="form-control" name="icd10" list="icd10">
-                <option>K13.2</option>
-                <option>K13.0</option>
-                <option>D10.0</option>
-                <option>D10.1</option>
-                <option>D10.2</option>
-                <option>D10.3</option>
-                <option>K13.7</option>
-                <option>Q78.1</option>
-                <option>L43</option>
-            </select>
-        </div>
+  <!-- Link to jQueryUI library -->
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <!-- Link to stylesheet for jQueryUI -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
+      <script>
+        $(function() {
+  $('#snils').on('input', function() {
+    var snils = $(this).val();
+    $.post('get_appointments.php', {snils: snils}, function(response) {
+      var data = JSON.parse(response);
+      $('#clinicname').val(data.clinicname);
+      $('#diagnosis').val(data.diagnosis);
+      $('#icd10').val(data.icd10);
+      $('#dateoffilling').val(data.dateoffilling);
+      $('#specialtyofdoctor').val(data.specialtyofdoctor);
+      $('#doctorname').val(data.doctorname);
+      $('#dateofdiagnosis').val(data.dateofdiagnosis);
+      $('#primarydiagnosis').val(data.primarydiagnosis);
+      $('#typeoffinding').val(data.typeoffinding);
+      $('#startdispanser').val(data.startdispanser);
+      $('#stopdispanser').val(data.stopdispanser);
+      $('#stopreason').val(data.stopreason);
+      $('#patientname').val(data.patientname);
+      $('#sex').val(data.sex);
+      $('#dob').val(data.dob);
+      $('#regstate').val(data.regsubj);
+      $('#regstate').val(data.regstate);
+      $('#city').val(data.city);
+      $('#county').val(data.county);
+      $('#street').val(data.street);
+      $('#house').val(data.house);
+      $('#flat').val(data.flat);
+      $('#lgota').val(data.lgota);
+      $('#appoint1').val(data.appoint1);
+      $('#came1').val(data.came1);
+      $('#appoint2').val(data.appoint2);
+      $('#came2').val(data.came2);
+      $('#appoint3').val(data.appoint3);
+      $('#came3').val(data.came3);
+      $('#appoint4').val(data.appoint4);
+      $('#came4').val(data.came4);
+      $('#appoint5').val(data.appoint5);
+      $('#came5').val(data.came5);
+      $('#appoint6').val(data.appoint6);
+      $('#came6').val(data.came6);
+      $('#appoint7').val(data.appoint7);
+      $('#came7').val(data.came7);
+      $('#appoint8').val(data.appoint8);
+      $('#came8').val(data.came8);
+      $('#appoint9').val(data.appoint9);
+      $('#came9').val(data.came9);
+      $('#appoint10').val(data.appoint10);
+      $('#came10').val(data.came10);
+      $('#appoint11').val(data.appoint11);
+      $('#came11').val(data.came11);
+      $('#appoint12').val(data.appoint12);
+      $('#came12').val(data.came12);
+      $('#appoint13').val(data.appoint13);
+      $('#came13').val(data.came13);
+      $('#appoint14').val(data.appoint14);
+      $('#came14').val(data.came14);
+      $('#diagchdate1').val(data.diagchdate1);
+      $('#diagchform1').val(data.diagchform1);
+      $('#diagchicd1').val(data.diagchicd1);
+      $('#diagchdoctor1').val(data.diagchdoctor1);
+      $('#diagchdate2').val(data.diagchdate2);
+      $('#diagchform2').val(data.diagchform2);
+      $('#diagchicd2').val(data.diagchicd2);
+      $('#diagchdoctor2').val(data.diagchdoctor2);
+      $('#diagchdate3').val(data.diagchdate3);
+      $('#diagchform3').val(data.diagchform3);
+      $('#diagchicd3').val(data.diagchicd3);
+      $('#diagchdoctor3').val(data.diagchdoctor3);
+      $('#complimentarydis').val(data.complimentarydis);
+      $('#event1').val(data.event1);
+      $('#event1start').val(data.event1start);
+      $('#event1stop').val(data.event1stop);
+      $('#finmark1').val(data.finmark1);
+      $('#eventdoc1').val(data.eventdoc1);
+      $('#event2').val(data.event2);
+      $('#event2start').val(data.event2start);
+      $('#event2stop').val(data.event2stop);
+      $('#finmark2').val(data.finmark2);
+      $('#eventdoc2').val(data.eventdoc2);
+      $('#event3').val(data.event3);
+      $('#event3start').val(data.event3start);
+      $('#event3stop').val(data.event3stop);
+      $('#finmark3').val(data.finmark3);
+      $('#eventdoc3').val(data.eventdoc3);
+    });
+  });
+  
+  $('#appointments input, #appointments select').on('input', function() {
+    var fieldName = $(this).attr('id');
+    var dateValue = $(this).val();
+    saveData(fieldName, dateValue);
+  });
+});
+function showBanner() {
+  $('#messageBanner').addClass('show');
+  setTimeout(function() { // ждем выполнения анимации
+    hideBanner();
+  }, 5000); // скрываем баннер после 5 секунд
+}
 
-        <!-- Дата заполнения карты -->
-        <div class="form-group">
-            <label for="dateoffilling">Дата заполнения карты:</label>
-            <input type="date" class="form-control" name="dateoffilling">
-        </div>
+function saveData(fieldName, dateValue) {
+  var snils = $('#snils').val();
+  if (!snils && fieldName !== 'snils') {
+    $('#messageBanner').removeClass('success error').addClass('error').fadeIn();
+    $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>Пустое значение СНИЛС.');
+    setTimeout(function() {
+      hideBanner();
+    }, 3000);
+    return;
+  }
+  $('#messageBanner').removeClass('success error').addClass('progress');
+  $('.messageText').html('');
+  $.post('primarysave.php', {snils: snils, field: fieldName, value: dateValue})
+  .done(function(response) {
+    var data = JSON.parse(response);
+    if (data.hasOwnProperty('success')) {
+      $('#messageBanner').removeClass('progress').addClass('success').css({'background-color': '#e3f5e3', 'opacity': 1}).fadeIn();
+      $('.messageText').addClass('success').html('<span class="messageIcon" style="background-image: url(/img/green-check.png)"></span>' + data['success']);
+    } else if (data.hasOwnProperty('error')) { // если есть поле "error" в объекте data, отображаем сообщение об ошибке в баннере
+      $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 1}).fadeIn();
+      $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>' + data['error']);
+    } else {
+      console.log('Unexpected response:', response);
+    }
+    setTimeout(function() {
+      hideBanner();
+    }, 5000); // задержка скрытия баннера после 5 секунд
+  })
+  .fail(function(jqXHR, textStatus, errorThrown) {
+    $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 1}).fadeIn();
+    $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>Ошибка сохранения. Извините за неудобства.');
+    setTimeout(function() {
+      hideBanner();
+    }, 5000);
+    console.log(textStatus + ': ' + errorThrown);
+  });
+}
+function hideBanner(delay = 0) {
+  setTimeout(function() {
+    $('#messageBanner').removeClass('show');
+    $('#messageBanner').addClass('hide');
 
-        <!-- Специальность врача -->
-        <div class="form-group">
-            <label for="specialtyofdoctor">Специальность врача</label>
-            <input type="text" class="form-control" name="specialtyofdoctor" list="specialtyofdoctor">
-            <datalist id="specialtyofdoctor">
+    setTimeout(function() {
+      $('#messageBanner').removeClass('hide');
+      $('#messageBanner').fadeOut(1000, function() { // увеличиваем время для скрытия баннера до 1 секунды, чтобы увидеть его содержимое
+        $('.messageText').html(''); // Очищаем текст внутри баннера
+      });
+    }, 500);
+  }, delay);
+}
+
+      </script>
+      <style type="text/css">
+         .s_1 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 8pt; }
+         .s_2 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 10pt; }
+         .s_3 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10pt; }
+         .s_16 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10pt; }
+         .messageIcon {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  background-color: #ccc;
+}
+#messageBanner {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#messageBanner .messageIcon {
+  width: 20px;
+  height: 20px;
+  margin-right: 16px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  background-color: #ccc;
+}
+
+#messageBanner .messageText {
+  font-size: 16px;
+  font-weight: 500;
+  flex-grow: 1;
+  text-align: right;
+}
+
+#messageBanner.success {
+  background-color: #e3f5e3;
+}
+
+#messageBanner.success .messageIcon {
+  background-image: url('img/green-check.png');
+  background-color: #8bc34a;
+}
+
+#messageBanner.success .messageText {
+  color: #000000;
+}
+
+#messageBanner.error {
+  background-color: #ffe4e4;
+}
+
+#messageBanner.error .messageIcon {
+  background-image: url('img/red-cross.png');
+  background-color: #ff5252;
+}
+
+#messageBanner.error .messageText {
+  color: #000000;
+}
+
+#messageBanner.show {
+  animation: slide-down 0.5s ease forwards;
+}
+
+#messageBanner.hide {
+  animation: slide-up 0.5s ease forwards;
+}
+
+@keyframes slide-down {
+  0% {
+    bottom: -50px;
+    opacity: 0;
+  }
+  100% {
+    bottom: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    bottom: 0;
+    opacity: 1;
+  }
+  100% {
+    bottom: -50px;
+    opacity: 0;
+  }
+}
+        </style>
+   </head>
+   <body>
+      <div class="container">
+         <h2>Обновить запись по СНИЛС:</h2>
+       <form action="pdfgenerator.php" method="request">
+            <div class="form-group">
+                <label for="snils">СНИЛС пациента</label>
+                <input type='text' class="form-control" id='snils' name='snils'>
+            </div>
+        <input type="submit" class="btn btn-primary" value="Распечатать форму">
+    </form>
+       <form id='appointments' name='appointments' method="POST">
+         <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
+            <span style="float: left">Наименование медицинской организации</span>Код формы по ОКУД _______________</div>
+          <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
+            <span style="float: left"><input type='text' id='clinicname' style="width: 500px;"></span>Код организации по ОКПО ____________</div>
+          <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
+            <span style="float: left">____________________________________</span>Медицинская документация</div>
+          <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
+            <span style="float: left">                                                                                 </span>Учетная форма N 030/у</div>
+          <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
+            <span style="float: left">Адрес</span>Утверждена приказом Минздрава России</div>
+          <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
+            <span style="float: left">____________________________________</span>от 15 декабря 2014 г. N 834н</div>
+          <p> </p>
+          <div style="width: 100%; height: 30px; text-align: center; font-family: Times New Roman" >КОНТРОЛЬНАЯ КАРТА</div>
+          <div style="width: 100%; height: 30px; text-align: center; font-family: Times New Roman" >ДИСПАНСЕРНОГО НАБЛЮДЕНИЯ N _______</div>
+          <p> </p>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >1. Диагноз заболевания, по поводу которого пациент подлежит диспансерному наблюдению: <select id='diagnosis' name='diagnosis' list="diagnosis">
+            <option>Лейкоплакия и другие изменения эпителия полости рта,включая язык</option>
+            <option>Абразивный хейлит Манганотти</option>
+            <option>Ограниченный гиперкератоз</option>
+            <option>Бородавчатый предрак</option>
+            <option>Доброкачественное новообразование губы</option>
+            <option>Доброкачественное новообразование языка</option>
+            <option>Доброкачественное новообразование дна полости рта</option>
+            <option>Доброкачественное новообразование других неуточненных частей рта</option>
+            <option>Меланоз полости рта</option>
+            <option>Полиостозная фиброзная дисплазия</option>
+            <option>Лишай красный плоский (слизистой оболочки рта)</option>
+        </select> </div></br>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >Код по МКБ-10: <select id='icd10' name='icd10' list="icd10">
+            <option>K13.2</option>
+            <option>K13.0</option>
+            <option>D10.0</option>
+            <option>D10.1</option>
+            <option>D10.2</option>
+            <option>D10.3</option>
+            <option>K13.7</option>
+            <option>Q78.1</option>
+            <option>L43</option>
+        </select></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >2. Дата заполнения карты: <input type='date' id='dateoffilling' name='dateoffilling'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >3. Специальность врача: <input type='text' id='specialtyofdoctor' name='specialtyofdoctor' list="specialtyofdocto"  style="width: 500px;">
+            <datalist id="specialtyofdocto">
                 <option>стоматология терапевтическая</option>
                 <option>стоматология хирургическая</option>
                 <option>стоматология ортопедическая</option>
-            </datalist>
-        </div>
-
-        <!-- ФИО врача -->
-        <div class="form-group">
-            <label for="doctorname">ФИО врача</label>
-            <input type="text" class="form-control" name="doctorname">
-        </div>
-
-        <!-- Дата установления диагноза -->
-        <div class="form-group">
-            <label for="dateofdiagnosis">Дата установления диагноза:</label>
-            <input type="date" class="form-control" name="dateofdiagnosis">
-        </div>
-
-        <!-- Диагноз установлен впервые/повторно -->
-        <div class="form-group">
-            <label for="primarydiagnosis">Диагноз установлен</label>
-            <select class="form-control" name="primarydiagnosis">
-                <option>Впервые - 1</option>
-                <option>Повторно - 2</option>
-            </select>
-        </div>
-
-        <!-- Заболевание выявлено при обращении/профилактическом осмотре -->
-        <div class="form-group">
-            <label for="typeoffinding">Заболевание выявлено при:</label>
-            <select class="form-control" name="typeoffinding">
-                <option>Обращении за лечением - 1</option>
-                <option>Профилактическом осмотре - 2</option>
-            </select>
-        </div>
-
-        <!-- Дата начала и прекращения диспансерного наблюдения -->
-        <div class="form-group">
-            <label for="startdispanser">Дата начала диспансерного наблюдения:</label>
-            <input type="date" class="form-control" name="startdispanser">
-        </div>
-
-        <!-- ФИО пациента -->
-        <div class="form-group">
-            <label for="patientname">ФИО пациента</label>
-            <input type="text" class="form-control" name="patientname">
-        </div>
-
-        <!-- СНИЛС пациента -->
-        <div class="form-group">
-            <label for="snils">СНИЛС пациента</label>
-            <input type="text" class="form-control" name="snils">
-        </div>
-
-        <!-- Пол пациента -->
-        <div class="form-group">
-            <label for="sex">Пол</label>
-            <select class="form-control" name="sex">
-                <option>Муж. - 1</option>
-                <option>Жен. - 2</option>
-            </select>
-        </div>
-
-        <!-- Дата рождения пациента -->
-        <div class="form-group">
-            <label for="dob">Дата рождения:</label>
-            <input type="date" class="form-control" name="dob">
-        </div>
-
-        <!-- Место регистрации пациента -->
-        <div class="form-group">
-            <label for="registration">Место регистрации:</label>
-
-            <!-- Субъект Российской Федерации -->
-            <div class="form-group">
-                <label for="regsubj">субъект Российской Федерации:</label>
-                <input type="text" class="form-control" name="regsubj" list="regsubj">
-                <datalist id="regsubj">
+            </datalist></div> 
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >4. ФИО врача: <input type='text' id='doctorname' name='doctorname' style="width: 500px;"></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >5. Дата установления диагноза: <input type='date' id='dateofdiagnosis' name='dateofdiagnosis'> 6. Диагноз установлен: <select id='primarydiagnosis' name='primarydiagnosis'><option>Впервые - 1</option>
+            <option>Повторно - 2</option>
+        </select></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >7. Заболевание выявлено при: <select id='typeoffinding' name='typeoffinding'><option>Обращении за лечением - 1</option>
+            <option>Профилактическом осмотре - 2</option>
+        </select></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >8. Дата начала диспансерного наблюдения: <input type='date' name='startdispanser' id='startdispanser'> 9. Дата прекращения диспансерного наблюдения: <input type='date' id='stopdispanser' name='stopdispanser'></div></br>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >10. Причины прекращения диспансерного наблюдения: <select id='stopreason' name='stopreason'><option>Выздоровление - 1</option>
+            <option>Выбытие из региона обслуживания - 2</option>
+            <option>Смерть - 3</option></select></div></br>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >11. Фамилия, имя, отчество пациента: <input type='text' id='patientname' name='patientname' style="width: 400px;"></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >12. Пол: <select id='sex' name='sex'> <option>Муж. - 1</option>
+            <option>Жен. - 2</option></select> 13. Дата рождения: <input type='date' id='dob' name='dob'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >14. Место регистрации: субъект Российской Федерации: <input type='text' id='regsubj' name='regsubj' list="regsub' style="width: 500px;">
+            <datalist id="regsub">
 <option>62  Рязанская область</option>
 <option>22	Алтайский край</option>
 <option>28	Амурская область</option>
@@ -232,167 +432,231 @@
 <option>87	Чукотский автономный округ</option>
 <option>89	Ямало-Ненецкий автономный округ</option>
 <option>76	Ярославская область</option>
-</datalist>
-</div>
-<div class="form-group">
-    <label for="regstate">район:</label>
-    <input type="text" class="form-control" name="regstate" list="regstate">
-    <datalist id="regstate">
-        <option>Рязанский район</option>
-            <option>Скопинский район</option>
-            <option>Александро-Невский район</option>
-            <option>Ермишинский район</option>
-            <option>Захаровский район</option>
-            <option>Кадомский район</option>
-            <option>Касимовский район</option>
-            <option>Клепиковский район</option>
-            <option>Кораблинский район</option>
-            <option>Милославский район</option>
-            <option>Михайловский район</option>
-            <option>Пителинский район</option>
-            <option>Пронский район</option>
-            <option>Путятинский район</option>
-            <option>Рыбновский район</option>
-            <option>Ряжский район</option>
-            <option>Сапожковский район</option>
-            <option>Сараевский район</option>
-            <option>Сасовский район</option>
-            <option>Спасский район</option>
-            <option>Старожиловский район</option>
-            <option>Ухоловский район</option>
-            <option>Чучковский район</option>
-            <option>Шацкий район</option>
-            <option>Шиловский район</option>
-    </datalist>
-</div>
-<div class="form-group">
-    <label for="city">город:</label>
-    <input type="text" class="form-control" name="city">
-</div>
-<div class="form-group">
-    <label for="county">населенный пункт:</label>
-    <input type="text" class="form-control" name="county">
-</div>
-<div class="form-group">
-    <label for="street">улица:</label>
-    <input type="text" class="form-control" name="street">
-</div>
-<div class="form-group">
-    <label for="house">дом:</label>
-    <input type="text" class="form-control" name="house">
-</div>
-<div class="form-group">
-    <label for="flat">квартира:</label>
-    <input type="text" class="form-control" name="flat">
-</div>
-
-<!-- Телефон пациента -->
-<div class="form-group">
-    <label for="phone">телефон:</label>
-    <input type="text" class="form-control" value="+7" name="phone" maxlength="12">
-</div>
-
-<!-- Категория льгот -->
-<div class="form-group">
-    <label for="lgota">Код категории льготы:</label>
-    <input type="text" class="form-control" name="lgota">
-</div>
-
-<!-- Контроль посещений -->
-<fieldset>
-    <legend>Контроль посещений:</legend>
-    <div class="form-group">
-        <label for="appoint1">Назначено явиться:</label>
-        <input type="date" class="form-control" name="appoint1">
-    </div>
-    <fieldset>
-        <legend>Сопутствующие заболевания:</legend>
-    <div class="form-group">
-        <label for="complimentarydis">Сопутствующие заболевания:</label>
-        <input type="text" class="form-control" name="complimentarydis">
-    </div>
-    <fieldset>
-        <legend>Лечебно-профилактические мероприятия:</legend>
-        <div class="form-group">
-            <label for="event1">Мероприятие:</label>
-            <input type="text" class="form-control" name="event1">
+</datalist></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >район: <input type='text' id='regstate' name='regstate' list="regstat" style="width: 300px;">
+            <datalist id="regstat">
+                <option>Рязанский район</option>
+                    <option>Скопинский район</option>
+                    <option>Александро-Невский район</option>
+                    <option>Ермишинский район</option>
+                    <option>Захаровский район</option>
+                    <option>Кадомский район</option>
+                    <option>Касимовский район</option>
+                    <option>Клепиковский район</option>
+                    <option>Кораблинский район</option>
+                    <option>Милославский район</option>
+                    <option>Михайловский район</option>
+                    <option>Пителинский район</option>
+                    <option>Пронский район</option>
+                    <option>Путятинский район</option>
+                    <option>Рыбновский район</option>
+                    <option>Ряжский район</option>
+                    <option>Сапожковский район</option>
+                    <option>Сараевский район</option>
+                    <option>Сасовский район</option>
+                    <option>Спасский район</option>
+                    <option>Старожиловский район</option>
+                    <option>Ухоловский район</option>
+                    <option>Чучковский район</option>
+                    <option>Шацкий район</option>
+                    <option>Шиловский район</option>
+            </datalist> город: <input type='text' id='city' name='city' style="width: 200px;"> населенный пункт: <input type='text' id='county' name='county' style="width: 200px;"> </div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >улица: <input type='text' id='street' name='street' style="width: 200px;"> дом: <input type="text' id='house' name='house' style="width: 200px;"> квартира: <input type="text' id='flat' name='flat'> тел. <input type="text' id='phone' name='phone'></div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >15. Код категории льготы: <input type='text' id='lgota' name='lgota' style="width: 200px;"> </div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >16. Контроль посещений:</div>
+          <p> </p>
+          <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
+            <tr style="border:1px solid black;">
+               <td colspan="8" style="text-align:center;">Даты посещений</td>
+            </tr>
+            <tr style="border:1px solid black;">
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Назначено явиться</td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint1' name='appoint1'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint2' name='appoint2'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint3' name='appoint3'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint4' name='appoint4'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint5' name='appoint5'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint6' name='appoint6'></td>
+               <td style="border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint7' name='appoint7'></td>
+            </tr>
+            <tr style="border:1px solid black;">
+               <td style="border-right:1px solid black;width:25%;">Явился(лась)</td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type='date' id='came1' name='came1'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type='date' id='came2' name='came2'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type='date' id='came3' name='came3'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type='date' id='came4' name='came4'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type='date' id='came5' name='came5'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type='date' id='came6' name='came6'></td>
+               <td style="width:12.5%;"><input type='date' id='came7' name='came7'></td>
+            </tr>
+         </table></br>
+         <p> </p>
+          <div style="width: 100%; height: 60px; text-align: left; font-family: Times New Roman" >                                                                                 оборотная сторона ф. N 030/у</div>
+          <p> </p>
+          <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
+            <tr style="border:1px solid black;">
+               <td colspan="8" style="text-align:center;">Даты посещений</td>
+            </tr>
+            <tr style="border:1px solid black;">
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Назначено явиться</td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint8' name='appoint8'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint9' name='appoint9'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint10' name='appoint10'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint11' name='appoint11'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint12' name='appoint12'></td>
+               <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint13' name='appoint13'></td>
+               <td style="border-bottom:1px solid black;width:12.5%;"><input type='date' id='appoint14' name='appoint14'></td>
+            </tr>
+            <tr style="border:1px solid black;">
+               <td style="border-right:1px solid black;width:25%;">Явился(лась)</td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type='date' id='came8' name='came8'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type='date' id='came9' name='came9'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type='date' id='came10' name='came10'></td>
+               <td style="border-right:1px solid black;width:12.5%;">&nbsp;<input type='date' id='came11' name='came11'></td>
+               <td style="border-right:1px solid black;width:12.5%;">&nbsp;<input type='date' id='came12' name='came12'></td>
+               <td style="border-right:1px solid black;width:12.5%;"><input type='date' id='came13' name='came13'></td>
+               <td style="width:12.5%;"><input type='date' id='came14' name='came14'></td>
+            </tr>
+         </table>
+         <p> </p>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >17. Сведения об изменении диагноза</div>
+          <p> </p>
+        <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
+           <tr style="border:1px solid black;">
+              <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Дата</td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;width:40%;">Формулировка диагноза</td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;width:15%;">Код по МКБ-10</td>
+              <td style="border-bottom:1px solid black;width:20%;">ФИО врача</td>
+           </tr>
+           <tr style="border:1px solid black;">
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type='date' id='diagchdate1' name='diagchdate1'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchform1' name='diagchform1' style="width: 400px;"></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchicd1' name='diagchicd1'></td>
+              <td style="border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchdoctor1' name='diagchdoctor1'></td>
+           </tr>
+           <tr style="border:1px solid black;">
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type='date' id='diagchdate2' name='diagchdate2'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchform2' name='diagchform2' style="width: 400px;"></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchicd2' name='diagchicd2'></td>
+              <td style="border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchdoctor2' name='diagchdoctor2'></td>
+           </tr>
+           <tr style="border:1px solid black;">
+              <td style="border-right:1px solid black;">&nbsp;<input type='date' id='diagchdate3' name='diagchdate3'></td>
+              <td style="border-right:1px solid black;">&nbsp;<input type='text' id='diagchform3' name='diagchform3' style="width: 400px;"></td>
+              <td style="border-right:1px solid black;">&nbsp;<input type='text' id='diagchicd3' name='diagchicd3'></td>
+              <td>&nbsp;<input type='text' id='diagchdoctor3' name='diagchdoctor3'></td>
+           </tr>
+        </table>
+        
+        
+         <p> </p>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: <input type='text' id='complimentarydis' name='complimentarydis' style="width: 500px;"></div></br>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >19. Лечебно-профилактические мероприятия</div>
+          <p> </p>
+         
+        <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
+           <tr style="border:1px solid black;">
+              <td style="border-right:1px solid black;border-bottom:1px solid black;width:10%;">№ п/п</td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;width:40%;">Мероприятия</td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;width:10%;">Дата начала</td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;width:10%;">Дата окончания</td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;width:15%;">Отметка о выполнении</td>
+              <td style="border-bottom:1px solid black;width:15%;">ФИО врача</td>
+           </tr>
+           <tr style="border:1px solid black;">
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">1</td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='text' id='event1' name='event1' style="width: 500px;"></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='date' id='event1start' name='event1start'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='date' id='event1stop' name='event1stop'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='text' id='finmark1' name='finmark1'></td>
+              <td style="border-bottom:1px solid black;"><input type='text' id='eventdoc1' name='eventdoc1'></td>
+           </tr>
+           <tr style="border:1px solid black;">
+              <td style="border-right:1px solid black;border-bottom:1px solid black;">2</td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='text' id='event2' name='event2' style="width: 500px;"></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='date' id='event2start' name='event2start'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='date' id='event2stop' name='event2stop'></td>
+              <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='text' id='finmark2' name='finmark2'></td>
+              <td style="border-bottom:1px solid black;"><input type='text' id='eventdoc2' name='eventdoc2'></td>
+           </tr>
+           <tr style="border:1px solid black;">
+              <td style="border-right:1px solid black;">3</td>
+              <td style="border-right:1px solid black;"><input type='text' id='event3' name='event3' style="width: 500px;"></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='date' id='event3start' name='event3start'></td>
+        <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='date' id='event3stop' name='event3stop'></td>
+              <td style="border-right:1px solid black;"><input type='text' id='finmark3' name='finmark3'></td>
+              <td><input type='text' id='eventdoc3' name='eventdoc3'></td>
+           </tr>
+           <tr style="border:1px solid black;">
+                <td style="border-right:1px solid black;">4</td>
+                <td style="border-right:1px solid black;"><input type='text' id='event4' name='event5' style="width: 500px;"></td>
+          <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='date' id='event4start' name='event4start'></td>
+          <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='date' id='event4stop' name='event4stop'></td>
+                <td style="border-right:1px solid black;"><input type='text' id='finmark4' name='finmark4'></td>
+                <td><input type='text' id='eventdoc4' name='eventdoc4'></td>
+             </tr>
+             <tr style="border:1px solid black;">
+                  <td style="border-right:1px solid black;">5</td>
+                  <td style="border-right:1px solid black;"><input type='text' id='event5' name='event5' style="width: 500px;"></td>
+            <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='date' id='event5start' name='event5start'></td>
+            <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type='date' id='event5stop' name='event5stop'></td>
+                  <td style="border-right:1px solid black;"><input type='text' id='finmark5' name='finmark5'></td>
+                  <td><input type='text' id='eventdoc5' name='eventdoc5'></td>
+               </tr>
+        </table>
+        
+        </form>
+        <div id="messageBanner">
+          <div class="messageIcon"></div>
+          <div class="messageText"></div>
         </div>
-        <div class="form-group">
-            <label for="event1start">Дата начала:</label>
-            <input type="date" class="form-control" name="event1start">
-        </div>
-        <div class="form-group">
-            <label for="event1stop">Дата окончания:</label>
-            <input type="date" class="form-control" name="event1stop">
-        </div>
-        <div class="form-group">
-            <label for="finmark1">Отметка о выполнении:</label>
-            <input type="text" class="form-control" name="finmark1">
-        </div>
-        <div class="form-group">
-            <label for="eventdoc1">ФИО врача:</label>
-            <input type="text" class="form-control" name="eventdoc1">
-        </div>
-    </fieldset>
-</fieldset>
-
-<br>
-
-<!-- Кнопка отправки данных -->
-<input type="submit" class="btn btn-primary" value="Отправить данные">
-
-</form>
-
-<br>
-<a class="btn btn-outline-dark mt-3" href="index.html" role="button">Назад</a>
-
-</div>
-<script type="text/javascript">
-    var diagnosisSelector = document.getElementsByName("diagnosis")[0];
-    var icd10Selector = document.getElementsByName("icd10")[0];
-    diagnosisSelector.addEventListener("change", function() {
-        switch(diagnosisSelector.value) {
-            case "Лейкоплакия и другие изменения эпителия полости рта,включая язык":
-                icd10Selector.value = "K13.2";
-                break;
-            case "Абразивный хейлит Манганотти":
-                icd10Selector.value = "K13.0";
-                break;
-            case "Ограниченный гиперкератоз":
-                icd10Selector.value = "K13.0";
-                break;
-            case "Бородавчатый предрак":
-                icd10Selector.value = "K13.0";
-                break;
-            case "Доброкачественное новообразование губы":
-                icd10Selector.value = "D10.0";
-                break;
-            case "Доброкачественное новообразование языка":
-                icd10Selector.value = "D10.1";
-                break;
-            case "Доброкачественное новообразование дна полости рта":
-                icd10Selector.value = "D10.2";
-                break;
-            case "Доброкачественное новообразование других неуточненных частей рта":
-                icd10Selector.value = "D10.3";
-                break;
-            case "Меланоз полости рта":
-                icd10Selector.value = "K13.7";
-                break;
-            case "Полиостозная фиброзная дисплазия":
-                icd10Selector.value = "Q78.1";
-                break;
-            case "Лишай красный плоский (слизистой оболочки рта)":
-                icd10Selector.value = "L43";
-                break;
-            default:
-                icd10Selector.value = "";
-                break;
-        }
-    });
-</script>
-<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-
-</body>
+         <p> </p>
+          </div>
+          <script type="text/javascript">
+            var diagnosisSelector = document.getElementsByName("diagnosis")[0];
+            var icd10Selector = document.getElementsByName("icd10")[0];
+            diagnosisSelector.addEventListener("change", function() {
+                switch(diagnosisSelector.value) {
+                    case "Лейкоплакия и другие изменения эпителия полости рта,включая язык":
+                        icd10Selector.value = "K13.2";
+                        break;
+                    case "Абразивный хейлит Манганотти":
+                        icd10Selector.value = "K13.0";
+                        break;
+                    case "Ограниченный гиперкератоз":
+                        icd10Selector.value = "K13.0";
+                        break;
+                    case "Бородавчатый предрак":
+                        icd10Selector.value = "K13.0";
+                        break;
+                    case "Доброкачественное новообразование губы":
+                        icd10Selector.value = "D10.0";
+                        break;
+                    case "Доброкачественное новообразование языка":
+                        icd10Selector.value = "D10.1";
+                        break;
+                    case "Доброкачественное новообразование дна полости рта":
+                        icd10Selector.value = "D10.2";
+                        break;
+                    case "Доброкачественное новообразование других неуточненных частей рта":
+                        icd10Selector.value = "D10.3";
+                        break;
+                    case "Меланоз полости рта":
+                        icd10Selector.value = "K13.7";
+                        break;
+                    case "Полиостозная фиброзная дисплазия":
+                        icd10Selector.value = "Q78.1";
+                        break;
+                    case "Лишай красный плоский (слизистой оболочки рта)":
+                        icd10Selector.value = "L43";
+                        break;
+                    default:
+                        icd10Selector.value = "";
+                        break;
+                }
+            });
+        </script>
+        <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+          </body>
 </html>
