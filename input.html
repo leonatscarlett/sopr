@@ -162,7 +162,20 @@ function hideBanner(delay = 0) {
   }, delay);
 }
 
-      </script>
+</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+          $(document).ready(function() {
+              $('#snils').keyup(function() {
+                  var snils = $(this).val();
+                  if(snils.length == 11 && $.isNumeric(snils)) {
+                      $('#submitBtn').prop('disabled', false);
+                  } else {
+                      $('#submitBtn').prop('disabled', true);
+                  }
+              });
+          });
+</script>
       <style type="text/css">
          .s_1 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 8pt; }
          .s_2 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 10pt; }
@@ -276,7 +289,7 @@ function hideBanner(delay = 0) {
                 <label for="snils">СНИЛС пациента</label>
                 <input type='text' class="form-control" id='snils' name='snils'>
             </div>
-        <input type="submit" class="btn btn-primary" value="Распечатать форму">
+        <input type="submit" class="btn btn-primary" value="Распечатать форму"  id="submitBtn" disabled>
     </form>
        <form id='appointments' name='appointments' method="POST">
          <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
