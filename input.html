@@ -462,7 +462,18 @@ function hideBanner(delay = 0) {
                     <option>Шиловский район</option>
             </datalist> город: <input type='text' id='city' name='city' style="width: 200px;"> населенный пункт: <input type='text' id='county' name='county' style="width: 200px;"> </div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >улица: <input type='text' id='street' name='street' style="width: 200px;"> дом: <input type="text' id='house' name='house' style="width: 200px;"> квартира: <input type="text' id='flat' name='flat'> тел. <input type="text' id='phone' name='phone'></div>
-          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >15. Код категории льготы: <input type='text' id='lgota' name='lgota' style="width: 200px;"> </div>
+          <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >15. Код категории льготы: <select id='lgota' name='lgota' list='lgota' style="width: 200px;">
+          <option>"1" - инвалиды войны</option>
+          <option>"2" - участники Великой Отечественной войны</option>
+          <option>"3" - ветераны боевых действий из числа лиц, указанных в подпунктах 1 - 4 пункта 1 статьи 3 Федерального закона от 12.01.1995 N 5-ФЗ "О ветеранах"</option>
+          <option>"4" - военнослужащие, проходившие военную службу в воинских частях, учреждениях, военно-учебных заведениях, не входивших в состав действующей армии, в период с 22 июня 1941 года по 3 сентября 1945 года не менее шести месяцев, военнослужащие, награжденные орденами или медалями СССР за службу в указанный период</option>
+          <option>"5" - лица, награжденные знаком "Жителю блокадного Ленинграда"</option>
+          <option>"6" - лица, работавшие в период Великой Отечественной войны на объектах противовоздушной обороны, местной противовоздушной обороны, на строительстве оборонительных сооружений, военно-морских баз, аэродромов и других военных объектов в пределах тыловых границ действующих фронтов, операционных зон действующих флотов, на прифронтовых участках железных и автомобильных дорог, а также члены экипажей судов транспортного флота, интернированных в начале Великой Отечественной войны в портах других государств</option>
+          <option>"7" - члены семей погибших (умерших) инвалидов войны, участников Великой Отечественной войны и ветеранов боевых действий, члены семей погибших в Великой Отечественной войне лиц из числа личного состава групп самозащиты объектовых и аварийных команд местной противовоздушной обороны, а также члены семей погибших работников госпиталей и больниц города Ленинграда</option>
+          <option>"8" - инвалиды</option>
+          <option>"9" - дети-инвалиды</option>
+          </select>
+         </div>
           <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >16. Контроль посещений:</div>
           <p> </p>
           <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
