@@ -166,48 +166,53 @@
   <script>
   let eventCount = 1;
     let rowCount = 2; // начинаем с 2-й строки
-    
+
     function addEvent(row) {
       let table = document.getElementById("eventTable");
       let eventRow = document.getElementById(`eventRow${row}`);
-      
+
       let eventCell = document.createElement("td");
       eventCell.innerHTML = `<input type="text" name="event${row}a[]" list="evento" style="width: 500px;" />`;
       eventRow.appendChild(eventCell);
-    
-      let eventDocCell = document.createElement("td");
-      eventDocCell.innerHTML = `<input type="text" name="eventdoc${row}[]" />`;
-      eventRow.appendChild(eventDocCell);
-    
+
+      let eventBCell = document.createElement("td");
+      eventBCell.innerHTML = `<input type="text" name="event${row}b[]" />`;
+      eventRow.appendChild(eventBCell);
+
       eventCount++;
     }
-    
+
     function addRow() {
       let table = document.getElementById("eventTable");
       let row = document.createElement("tr");
       row.id = `eventRow${rowCount}`;
-    
+
       let startDateCell = document.createElement("td");
       startDateCell.innerHTML = `<input type="date" name="eventstart${rowCount}[]" />`;
       row.appendChild(startDateCell);
-    
+
       let eventCell = document.createElement("td");
       eventCell.innerHTML = `<input type="text" name="event${rowCount}a[]" list="evento" style="width: 500px;" />`;
       row.appendChild(eventCell);
-    
+
+      let eventBCell = document.createElement("td");
+      eventBCell.innerHTML = `<input type="text" name="event${rowCount}b[]" />`;
+      row.appendChild(eventBCell);
+
       let eventDocCell = document.createElement("td");
       eventDocCell.innerHTML = `<input type="text" name="eventdoc${rowCount}[]" />`;
       row.appendChild(eventDocCell);
-    
+
       let buttonCell = document.createElement("td");
       let addButton = document.createElement("button");
+      addButton.type = "button";
       addButton.onclick = function() { addEvent(rowCount); };
       addButton.innerText = "Добавить мероприятие";
       buttonCell.appendChild(addButton);
       row.appendChild(buttonCell);
-    
+
       table.appendChild(row);
-    
+
       rowCount++;
     }
     </script>
@@ -634,7 +639,7 @@
               </tr>
               <tr id="eventRow">
                 <td><input type="date" name="eventstart1[]" /></td>
-                <td><input type="text" name="event1a[]" list="evento" style="width: 500px;" />
+                <td id="event1aCell"><input type="text" name="event1a[]" list="evento" style="width: 500px;" /></td>
                   <datalist id="evento">
                   <option>B01.065.007 Прием (осмотр, консультация) врача-стоматолога первичный</option>
                   <option>B01.065.008 Прием (осмотр, консультация) врача-стоматолога повторный</option>
