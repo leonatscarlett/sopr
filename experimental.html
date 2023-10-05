@@ -168,15 +168,15 @@
   let rowCount = 2; // начинаем с 2-й строки
 
   function addEvent(row) {
-    let eventRow = document.getElementById(`eventRow${row}`);
-    let eventACell = document.getElementById(`event${row}aCell`);
-    let newFieldId = String.fromCharCode(eventACell.childElementCount + 97);
+  let eventRow = document.getElementById(`eventRow${row}`);
+  let eventACell = document.getElementById(`event${row}aCell`);
+  let newFieldId = String.fromCharCode(eventACell.childElementCount + 97);
 
-    let newCell = document.createElement("td");
-    newCell.innerHTML = `<input type="text" name="event${row}${newFieldId}[]" />`;
+  let newCell = document.createElement("td");
+  newCell.innerHTML = `<input type="text" name="event${row}${newFieldId}[]" />`;
 
-    eventRow.insertBefore(newCell, eventACell.nextSibling);
-  }
+  eventRow.insertBefore(newCell, eventACell.nextElementSibling);
+}
 
   function addRow() {
     let table = document.getElementById("eventTable");
