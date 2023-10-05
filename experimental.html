@@ -164,50 +164,50 @@
 
   </script>
   <script>
-    let eventCount = 1;
-    let rowCount = 2; // начинаем с 2-й строки
+  let eventCount = 1;
+  let rowCount = 2; // начинаем с 2-й строки
 
-    function addEvent(row) {
-      let eventRow = document.getElementById(`eventRow${row}`);
-      let eventACell = document.getElementById(`event${row}aCell`);
-      let newFieldId = String.fromCharCode(eventACell.childElementCount + 97);
+  function addEvent(row) {
+    let eventRow = document.getElementById(`eventRow${row}`);
+    let eventACell = document.getElementById(`event${row}aCell`);
+    let newFieldId = String.fromCharCode(eventACell.childElementCount + 97);
 
-      let newCell = document.createElement("td");
-      newCell.innerHTML = `<input type="text" name="event${row}${newFieldId}[]" />`;
+    let newCell = document.createElement("td");
+    newCell.innerHTML = `<input type="text" name="event${row}${newFieldId}[]" />`;
 
-      eventRow.insertBefore(newCell, eventACell.nextSibling);
-    }
+    eventRow.insertBefore(newCell, eventACell.nextSibling);
+  }
 
-    function addRow() {
-      let table = document.getElementById("eventTable");
-      let row = document.createElement("tr");
-      row.id = `eventRow${rowCount}`;
+  function addRow() {
+    let table = document.getElementById("eventTable");
+    let row = document.createElement("tr");
+    row.id = `eventRow${rowCount}`;
 
-      let startDateCell = document.createElement("td");
-      startDateCell.innerHTML = `<input type="date" name="eventstart${rowCount}[]" />`;
-      row.appendChild(startDateCell);
+    let startDateCell = document.createElement("td");
+    startDateCell.innerHTML = `<input type="date" name="eventstart${rowCount}[]" />`;
+    row.appendChild(startDateCell);
 
-      let eventCell = document.createElement("td");
-      eventCell.id = `event${rowCount}aCell`;
-      eventCell.innerHTML = `<input type="text" name="event${rowCount}a[]" list="evento" style="width: 500px;" />`;
-      row.appendChild(eventCell);
+    let eventCell = document.createElement("td");
+    eventCell.id = `event${rowCount}aCell`;
+    eventCell.innerHTML = `<input type="text" name="event${rowCount}a[]" list="evento" style="width: 500px;" />`;
+    row.appendChild(eventCell);
 
-      let eventDocCell = document.createElement("td");
-      eventDocCell.innerHTML = `<input type="text" name="eventdoc${rowCount}[]" />`;
-      row.appendChild(eventDocCell);
+    let eventDocCell = document.createElement("td");
+    eventDocCell.innerHTML = `<input type="text" name="eventdoc${rowCount}[]" />`;
+    row.appendChild(eventDocCell);
 
-      let buttonCell = document.createElement("td");
-      let addButton = document.createElement("button");
-      addButton.type = "button";
-      addButton.onclick = function() { addEvent(rowCount); };
-      addButton.innerText = "Добавить мероприятие";
-      buttonCell.appendChild(addButton);
-      row.appendChild(buttonCell);
+    let buttonCell = document.createElement("td");
+    let addButton = document.createElement("button");
+    addButton.type = "button";
+    addButton.onclick = function() { addEvent(rowCount); };
+    addButton.innerText = "Добавить мероприятие";
+    buttonCell.appendChild(addButton);
+    row.appendChild(buttonCell);
 
-      table.appendChild(row);
+    table.appendChild(row);
 
-      rowCount++;
-    }
+    rowCount++;
+  }
     </script>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script>
