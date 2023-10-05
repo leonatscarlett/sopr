@@ -164,20 +164,21 @@
 
   </script>
   <script>
-  let eventCount = 1;
+    let eventCount = 1;
     let rowCount = 2; // начинаем с 2-й строки
 
-    function addEvent(row) {
+    function addEvent(row, previousFieldId) {
       let table = document.getElementById("eventTable");
       let eventRow = document.getElementById(`eventRow${row}`);
 
-      let eventCell = document.createElement("td");
-      eventCell.innerHTML = `<input type="text" name="event${row}a[]" list="evento" style="width: 500px;" />`;
-      eventRow.appendChild(eventCell);
+      let previousCell = document.getElementById(previousFieldId + "Cell");
+      let newFieldId = String.fromCharCode(previousFieldId.charCodeAt(5) + 1);
+      
+      let newCell = document.createElement("td");
+      newCell.id = newFieldId + "Cell";
+      newCell.innerHTML = `<input type="text" name="event${row}${newFieldId}[]" />`;
 
-      let eventBCell = document.createElement("td");
-      eventBCell.innerHTML = `<input type="text" name="event${row}b[]" />`;
-      eventRow.appendChild(eventBCell);
+      eventRow.insertBefore(newCell, previousCell.nextSibling);
 
       eventCount++;
     }
@@ -192,12 +193,9 @@
       row.appendChild(startDateCell);
 
       let eventCell = document.createElement("td");
+      eventCell.id = `event${rowCount}aCell`;
       eventCell.innerHTML = `<input type="text" name="event${rowCount}a[]" list="evento" style="width: 500px;" />`;
       row.appendChild(eventCell);
-
-      let eventBCell = document.createElement("td");
-      eventBCell.innerHTML = `<input type="text" name="event${rowCount}b[]" />`;
-      row.appendChild(eventBCell);
 
       let eventDocCell = document.createElement("td");
       eventDocCell.innerHTML = `<input type="text" name="eventdoc${rowCount}[]" />`;
@@ -206,7 +204,7 @@
       let buttonCell = document.createElement("td");
       let addButton = document.createElement("button");
       addButton.type = "button";
-      addButton.onclick = function() { addEvent(rowCount); };
+      addButton.onclick = function() { addEvent(rowCount, `event${rowCount}a`); };
       addButton.innerText = "Добавить мероприятие";
       buttonCell.appendChild(addButton);
       row.appendChild(buttonCell);
