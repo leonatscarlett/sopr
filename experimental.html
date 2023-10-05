@@ -164,23 +164,18 @@
 
   </script>
   <script>
-    let eventCount = 1;
+  let eventCount = 1;
     let rowCount = 2; // начинаем с 2-й строки
 
-    function addEvent(row, previousFieldId) {
-      let table = document.getElementById("eventTable");
+    function addEvent(row) {
       let eventRow = document.getElementById(`eventRow${row}`);
+      let eventACell = document.getElementById(`event${row}aCell`);
+      let newFieldId = String.fromCharCode(eventACell.childElementCount + 97);
 
-      let previousCell = document.getElementById(previousFieldId + "Cell");
-      let newFieldId = String.fromCharCode(previousFieldId.charCodeAt(5) + 1);
-      
       let newCell = document.createElement("td");
-      newCell.id = newFieldId + "Cell";
       newCell.innerHTML = `<input type="text" name="event${row}${newFieldId}[]" />`;
 
-      eventRow.insertBefore(newCell, previousCell.nextSibling);
-
-      eventCount++;
+      eventRow.insertBefore(newCell, eventACell.nextSibling);
     }
 
     function addRow() {
@@ -204,7 +199,7 @@
       let buttonCell = document.createElement("td");
       let addButton = document.createElement("button");
       addButton.type = "button";
-      addButton.onclick = function() { addEvent(rowCount, `event${rowCount}a`); };
+      addButton.onclick = function() { addEvent(rowCount); };
       addButton.innerText = "Добавить мероприятие";
       buttonCell.appendChild(addButton);
       row.appendChild(buttonCell);
