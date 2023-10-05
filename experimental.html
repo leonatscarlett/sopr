@@ -164,49 +164,63 @@
 
   </script>
   <script>
-  let eventCount = 1;
-  let rowCount = 2; // начинаем с 2-й строки
+     let rowCount = 2;
 
-  function addEvent(row) {
+function addEvent(row) {
   let eventRow = document.getElementById(`eventRow${row}`);
   let eventACell = document.getElementById(`event${row}aCell`);
-  let newFieldId = String.fromCharCode(eventACell.childElementCount + 97);
-
+  let newFieldId = String.fromCharCode(eventACell.cellIndex + 98);
+  
   let newCell = document.createElement("td");
-  newCell.innerHTML = `<input type="text" name="event${row}${newFieldId}[]" />`;
+  let input = document.createElement("input");
+  input.type = "text";
+  input.name = `event${row}${newFieldId}[]`;
+  newCell.appendChild(input);
 
   eventRow.insertBefore(newCell, eventACell.nextElementSibling);
 }
 
-  function addRow() {
-    let table = document.getElementById("eventTable");
-    let row = document.createElement("tr");
-    row.id = `eventRow${rowCount}`;
+function addRow() {
+  let table = document.getElementById("eventTable");
+  let row = document.createElement("tr");
+  row.id = `eventRow${rowCount}`;
 
-    let startDateCell = document.createElement("td");
-    startDateCell.innerHTML = `<input type="date" name="eventstart${rowCount}[]" />`;
-    row.appendChild(startDateCell);
+  let startDateCell = document.createElement("td");
+  let startDateInput = document.createElement("input");
+  startDateInput.type = "date";
+  startDateInput.name = `eventstart${rowCount}[]`;
+  startDateCell.appendChild(startDateInput);
+  row.appendChild(startDateCell);
 
-    let eventCell = document.createElement("td");
-    eventCell.id = `event${rowCount}aCell`;
-    eventCell.innerHTML = `<input type="text" name="event${rowCount}a[]" list="evento" style="width: 500px;" />`;
-    row.appendChild(eventCell);
+  let eventCell = document.createElement("td");
+  eventCell.id = `event${rowCount}aCell`;
+  let eventInput = document.createElement("input");
+  eventInput.type = "text";
+  eventInput.name = `event${rowCount}a[]`;
+  eventInput.list = "evento";
+  eventInput.style.width = "500px";
+  eventCell.appendChild(eventInput);
+  row.appendChild(eventCell);
 
-    let eventDocCell = document.createElement("td");
-    eventDocCell.innerHTML = `<input type="text" name="eventdoc${rowCount}[]" />`;
-    row.appendChild(eventDocCell);
+  let eventDocCell = document.createElement("td");
+  let eventDocInput = document.createElement("input");
+  eventDocInput.type = "text";
+  eventDocInput.name = `eventdoc${rowCount}[]`;
+  eventDocCell.appendChild(eventDocInput);
+  row.appendChild(eventDocCell);
 
-    let buttonCell = document.createElement("td");
-    let addButton = document.createElement("button");
-    addButton.type = "button";
-    addButton.onclick = function() { addEvent(rowCount); };
-    addButton.innerText = "Добавить мероприятие";
-    buttonCell.appendChild(addButton);
-    row.appendChild(buttonCell);
+  let buttonCell = document.createElement("td");
+  let addButton = document.createElement("button");
+  addButton.type = "button";
+  addButton.addEventListener("click", function() {addEvent(rowCount);
+      });
+      addButton.innerText = "Добавить мероприятие";
+      buttonCell.appendChild(addButton);
+      row.appendChild(buttonCell);
 
-    table.appendChild(row);
+      table.appendChild(row);
 
-    rowCount++;
+      rowCount++;
   }
     </script>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -630,9 +644,9 @@
                 <th>Мероприятие</th>
                 <th>Доктор</th>
               </tr>
-              <tr id="eventRow">
+              <tr id="eventRow1">
                 <td><input type="date" name="eventstart1[]" /></td>
-                <td id="event1aCell"><input type="text" name="event1a[]" list="evento" style="width: 500px;" /></td>
+                <td id="event1aCell"><input type="text" name="event1a[]" list="evento" style="width: 500px;" />
                 <datalist id="evento">
                   <option>B01.065.007 Прием (осмотр, консультация) врача-стоматолога первичный</option>
                   <option>B01.065.008 Прием (осмотр, консультация) врача-стоматолога повторный</option>
@@ -664,7 +678,7 @@
                   <option>A25.07.003 Назначение лечебно-оздоровительного режима при заболеваниях полости рта и зубов</option>
                 </datalist></td>
                 <td><input type="text" name="eventdoc1[]" /></td>
-                <td><button type="button" onclick="addEvent(eventCount, 'event1a')">Добавить мероприятие</button></td>
+                <td><button type="button" onclick="addEvent(1)">Добавить мероприятие</button></td>
               </tr>
             </table>
             <button type="button" onclick="addRow()">Добавить дату</button>
