@@ -166,7 +166,7 @@
   <script>
      let rowCount = 2;
 
-function addEvent(row) {
+/* function addEvent(row) {
   let eventRow = document.getElementById(`eventRow${row}`);
   let eventACell = document.getElementById(`event${row}aCell`);
   let newFieldId = String.fromCharCode(eventACell.cellIndex + 98);
@@ -178,7 +178,9 @@ function addEvent(row) {
   newCell.appendChild(input);
 
   eventRow.insertBefore(newCell, eventACell.nextElementSibling);
-}
+} 
+Пока не работает.
+*/
 
 function addRow() {
   let table = document.getElementById("eventTable");
@@ -196,7 +198,7 @@ function addRow() {
   eventCell.id = `event${rowCount}aCell`;
   let eventInput = document.createElement("input");
   eventInput.type = "text";
-  eventInput.name = `event${rowCount}a[]`;
+  eventInput.name = `event${rowCount}`;
   eventInput.list = "evento";
   eventInput.style.width = "500px";
   eventCell.appendChild(eventInput);
@@ -205,11 +207,11 @@ function addRow() {
   let eventDocCell = document.createElement("td");
   let eventDocInput = document.createElement("input");
   eventDocInput.type = "text";
-  eventDocInput.name = `eventdoc${rowCount}[]`;
+  eventDocInput.name = `eventdoc${rowCount}`;
   eventDocCell.appendChild(eventDocInput);
   row.appendChild(eventDocCell);
 
-  let buttonCell = document.createElement("td");
+  /* let buttonCell = document.createElement("td");
   let addButton = document.createElement("button");
   addButton.type = "button";
   addButton.addEventListener("click", function() {addEvent(rowCount);
@@ -219,7 +221,8 @@ function addRow() {
       row.appendChild(buttonCell);
 
       table.appendChild(row);
-
+      Пока не работает.
+      */
       rowCount++;
   }
     </script>
@@ -645,8 +648,8 @@ function addRow() {
                 <th>Доктор</th>
               </tr>
               <tr id="eventRow1">
-                <td><input type="date" name="eventstart1[]" /></td>
-                <td id="event1aCell"><input type="text" name="event1a[]" list="evento" style="width: 500px;" />
+                <td><input type="date" name="eventstart1" /></td>
+                <td id="event1aCell"><input type="text" name="event1" list="evento" style="width: 500px;" />
                 <datalist id="evento">
                   <option>B01.065.007 Прием (осмотр, консультация) врача-стоматолога первичный</option>
                   <option>B01.065.008 Прием (осмотр, консультация) врача-стоматолога повторный</option>
@@ -677,7 +680,7 @@ function addRow() {
                   <option>A13.30.007 Обучение гигиене полости рта</option>
                   <option>A25.07.003 Назначение лечебно-оздоровительного режима при заболеваниях полости рта и зубов</option>
                 </datalist></td>
-                <td><input type="text" name="eventdoc1[]" /></td>
+                <td><input type="text" name="eventdoc1" /></td>
               <!-- <td><button type="button" onclick="addEvent(1)">Добавить мероприятие</button></td> пока не работает -->
               </tr>
             </table>
