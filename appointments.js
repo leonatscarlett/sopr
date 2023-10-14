@@ -5,49 +5,25 @@ $(function() {
       $.post('get_appointments.php', {snils: snils}, function(response) {
         var data = JSON.parse(response);
   
-        // Очистка таблицы перед заполнением новыми данными
+        // Очистка содержимого таблицы
         $('#eventTable').empty();
   
+        // Создание строки таблицы для каждого события
         for (var i = 1; i <= Object.keys(data).length; i++) {
           var eventstart = data['eventstart' + i];
           var event = data['event' + i];
           var eventdoc = data['eventdoc' + i];
   
           if (eventstart && event && eventdoc) {
-            var row = document.createElement("tr");
-            row.id = "eventRow" + i;
-  
-            var dateCell = document.createElement("td");
-            var dateInput = document.createElement("input");
-            dateInput.type = "date";
-            dateInput.name = "eventstart" + i;
-            dateCell.appendChild(dateInput);
-            row.appendChild(dateCell);
-  
-            var eventCell = document.createElement("td");
-            var eventInput = document.createElement("input");
-            eventInput.type = "text";
-            eventInput.name = "event" + i;
-            eventInput.list = "evento";
-            eventInput.style.width = "500px";
-            eventCell.appendChild(eventInput);
-            row.appendChild(eventCell);
-  
-            var docCell = document.createElement("td");
-            var docInput = document.createElement("input");
-            docInput.type = "text";
-            docInput.name = "eventdoc" + i;
-            docCell.appendChild(docInput);
-            row.appendChild(docCell);
+            var row = `<tr id="eventRow${i}">
+                          <td><input type="date" name="eventstart${i}" value="${eventstart}"></td>
+                          <td><input type="text" name="event${i}" list="evento" style="width: 500px;" value="${event}"></td>
+                          <td><input type="text" name="eventdoc${i}" value="${eventdoc}"></td>
+                      </tr>`;
   
             $('#eventTable').append(row);
-  
-             // Заполнение значениями из объекта data
-          $('#eventstart' + i).val(eventstart);
-          $('#event' + i).val(event);
-          $('#eventdoc' + i).val(eventdoc);
+          }
         }
-      }
           $('#clinicname').val(data.clinicname);
           $('#diagnosis').val(data.diagnosis);
           $('#icd10').val(data.icd10);
