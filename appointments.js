@@ -5,20 +5,31 @@ $(function() {
     $.post('get_appointments.php', {snils: snils}, function(response) {
       var data = JSON.parse(response);
 
+      // Хранение данных о последнем заполненном поле eventN
+      var lastEventN = null;
+
       // Проверяем наличие данных в полях от 1 до 99 и заполняем соответствующие поля на странице
       for (var i = 1; i <= 99; i++) {
         var eventN = 'event' + i;
         var eventdocN = 'eventdoc' + i;
         var eventstartN = 'eventstart' + i;
-        var fieldValue = data[eventN];
 
-        if (typeof fieldValue !== 'undefined' && fieldValue !== null) {
-          $('#' + eventN).val(fieldValue);
+        // Проверяем наличие данных в поле eventN
+        if (data[eventN] !== null) {
+          // Запоминаем последнее заполненное поле eventN
+          lastEventN = eventN;
+
+          // Заполняем соответствующие поля на странице
+          $('#' + eventN).val(data[eventN]);
           $('#' + eventdocN).val(data[eventdocN]);
           $('#' + eventstartN).val(data[eventstartN]);
         }
-      }
 
+        // Если последнее заполненное поле было найдено, прекращаем цикл
+        if (lastEventN !== null && eventN !== lastEventN) {
+          break;
+        }
+      }
       // Заполнение остальных полей формы значениями из объекта data
           $('#clinicname').val(data.clinicname);
           $('#diagnosis').val(data.diagnosis);
