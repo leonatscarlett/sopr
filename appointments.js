@@ -1,5 +1,5 @@
 $(function() {
-    var eventTable = $('#eventTable');
+    var eventTable = $('#eventTable').clone();
   
     $('#snils').on('input', function() {
       var snils = $(this).val();
@@ -8,53 +8,27 @@ $(function() {
         var data = JSON.parse(response);
   
         // Очистка содержимого таблицы
-        eventTable.empty();
+        $('#eventTable').empty();
   
-        // Создание строки таблицы для каждого события
+        // Создание и замена строк таблицы для каждого события
         for (var i = 1; i <= Object.keys(data).length; i++) {
           var eventstart = data['eventstart' + i];
           var event = data['event' + i];
           var eventdoc = data['eventdoc' + i];
   
           if (eventstart && event && eventdoc) {
-            var row = `<tr id="eventtRow${i}">
-            <td><input type="date" name="eventstart${i}" value="${eventstart}"></td>
-            <td><input type="text" name="event${i}" list="evento" style="width: 500px;" value="${event}"><datalist id="evento">
-            <option>B01.065.007 Прием (осмотр, консультация) врача-стоматолога первичный</option>
-            <option>B01.065.008 Прием (осмотр, консультация) врача-стоматолога повторный</option>
-            <option>B01.065.001 Прием (осмотр, консультация) врача-стоматолога-терапевта первичный</option>
-            <option>B01.065.002 Прием (осмотр, консультация) врача-стоматолога-терапевта повторный</option>
-            <option>B01.067.001 Прием (осмотр, консультация) врача-стоматолога-хирурга первичный</option>
-            <option>B01.067.002 Прием (осмотр, консультация) врача-стоматолога-хирурга повторный</option>
-            <option>B04.065.005 Диспансерный прием (осмотр, консультация) врача-стоматолога</option>
-            <option>B04.065.001 Диспансерный прием (осмотр, консультация) врача-стоматолога-терапевта</option>
-            <option>A12.07.003 Определение индексов гигиены полости рта</option>
-            <option>A03.07.001 Люминесцентная стоматоскопия</option>
-            <option>A06.07.003 Прицельная внутриротовая контактная рентгенография</option>
-            <option>A06.30.002 Описание и интерпретация рентгенографических изображений</option>
-            <option>A06.07.010 Радиовизиография челюстно-лицевой области</option>
-            <option>A11.07.001 Биопсия слизистой полости рта</option>
-            <option>A11.07.002 Биопсия языка</option>
-            <option>А11.07.005 Биопсия слизистой преддверия полости рта </option>
-            <option>A11.07.007 Биопсия тканей губы</option>
-            <option>A11.07.016 Биопсия слизистой ротоглотки </option>
-            <option>A11.07.020 Биопсия слюнной железы </option>
-            <option>A16.07.082 Сошлифовывание твердых тканей зуба</option>
-            <option>A16.07.025.001 Избирательное полирование зуба</option>
-            <option>A16.07.020.001 Удаление наддесневых и поддесневых зубных отложений в области зуба ручным методом</option>
-            <option>A22.07.002 Ультразвуковое удаление наддесневых и поддесневых зубных отложений</option>
-            <option>A11.07.022 Аппликация лекарственного препарата на слизистую оболочку полости рта</option>
-            <option>A15.07.003 Наложение лечебной повязки при заболеваниях слизистой оболочки полости рта и пародонта в области одной челюсти</option>
-            <option>A25.07.001 Назначение лекарственных препаратов при заболеваниях полости рта и зубов</option>
-            <option>A13.30.007 Обучение гигиене полости рта</option>
-            <option>A25.07.003 Назначение лечебно-оздоровительного режима при заболеваниях полости рта и зубов</option>
-          </datalist></td>
-            <td><input type="text" name="eventdoc${i}" value="${eventdoc}"></td>
-        </tr>`;
-
-            eventTable.append(row);
+            var newRow = eventTable.find('tr').clone();
+  
+            // Заполнение значениями из объекта data
+            newRow.find('input[name="eventstart' + i + '"]').val(eventstart);
+            newRow.find('input[name="event' + i +'"]').val(event);
+            newRow.find('input[name="eventdoc' + i + '"]').val(eventdoc);
+  
+            $('#eventTable').append(newRow);
           }
         }
+  
+        // Заполнение остальных полей формы значениями из объекта data
           $('#clinicname').val(data.clinicname);
           $('#diagnosis').val(data.diagnosis);
           $('#icd10').val(data.icd10);
