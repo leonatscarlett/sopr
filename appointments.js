@@ -14,21 +14,22 @@ $(function() {
         var event = data['event' + i];
         var eventdoc = data['eventdoc' + i];
 
-        if (eventstart !== undefined && event !== undefined && eventdoc !== undefined) {
-/*          var row = '<tr>' +
+      /*  if (eventstart !== undefined && event !== undefined && eventdoc !== undefined) {
+         var row = '<tr>' +
                         '<td class="eventstart">' + eventstart + '</td>' +
                         '<td class="event">' + event + '</td>' +
                         '<td class="eventdoc">' + eventdoc + '</td>' +
                     '</tr>';
 
-          $('#eventTable').append(row); */
-        $('#event' + i).val(data.event);
-        $('#eventstart' + i).val(data.eventstart);
-        $('#eventdoc' + i).val(data.eventdoc);
-        }
+          $('#eventTable').append(row);
+
+        } */
       }
 
       // Заполнение остальных полей формы значениями из объекта data
+      $('#event' + i).val(event);
+      $('#eventstart' + i).val(eventstart);
+      $('#eventdoc' + i).val(eventdoc);
           $('#clinicname').val(data.clinicname);
           $('#diagnosis').val(data.diagnosis);
           $('#icd10').val(data.icd10);
