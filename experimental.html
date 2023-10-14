@@ -14,11 +14,11 @@
 $(function() {
   $('#snils').on('input', function() {
     var snils = $(this).val();
-    $('#eventTable').empty();
 
     $.post('get_appointments.php', {snils: snils}, function(response) {
       var data = JSON.parse(response);
-
+     // Очистка таблицы перед заполнением новыми данными
+     $('#eventTable').empty();
       for (var i = 1; i <= Object.keys(data).length; i++) {
         var eventstart = data['eventstart' + i];
         var event = data['event' + i];
