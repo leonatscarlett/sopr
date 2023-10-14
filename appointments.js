@@ -5,31 +5,21 @@ $(function() {
     $.post('get_appointments.php', {snils: snils}, function(response) {
       var data = JSON.parse(response);
 
-      // Очистка содержимого таблицы
-      //$('#eventTable').empty();
-
-      // Создание строки таблицы для каждого события
+      // Проверяем наличие данных в полях от 1 до 99 и заполняем соответствующие поля на странице
       for (var i = 1; i <= 99; i++) {
-        var eventstart = data['eventstart' + i];
-        var event = data['event' + i];
-        var eventdoc = data['eventdoc' + i];
+        var eventN = 'event' + i;
+        var eventdocN = 'eventdoc' + i;
+        var eventstartN = 'eventstart' + i;
+        var fieldValue = data[eventN];
 
-      /*  if (eventstart !== undefined && event !== undefined && eventdoc !== undefined) {
-         var row = '<tr>' +
-                        '<td class="eventstart">' + eventstart + '</td>' +
-                        '<td class="event">' + event + '</td>' +
-                        '<td class="eventdoc">' + eventdoc + '</td>' +
-                    '</tr>';
-
-          $('#eventTable').append(row);
-
-        } */
+        if (typeof fieldValue !== 'undefined' && fieldValue !== null) {
+          $('#' + eventN).val(fieldValue);
+          $('#' + eventdocN).val(data[eventdocN]);
+          $('#' + eventstartN).val(data[eventstartN]);
+        }
       }
 
       // Заполнение остальных полей формы значениями из объекта data
-      $('#event' + i).val(event);
-      $('#eventstart' + i).val(eventstart);
-      $('#eventdoc' + i).val(eventdoc);
           $('#clinicname').val(data.clinicname);
           $('#diagnosis').val(data.diagnosis);
           $('#icd10').val(data.icd10);
