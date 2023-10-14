@@ -5,6 +5,9 @@ $(function() {
       $.post('get_appointments.php', {snils: snils}, function(response) {
         var data = JSON.parse(response);
   
+        // Очистка таблицы перед заполнением новыми данными
+        $('#eventTable').empty();
+  
         for (var i = 1; i <= Object.keys(data).length; i++) {
           var eventstart = data['eventstart' + i];
           var event = data['event' + i];
@@ -14,11 +17,37 @@ $(function() {
             var row = document.createElement("tr");
             row.id = "eventRow" + i;
   
-            // ... Создание полей для таблицы eventTable ...
+            var dateCell = document.createElement("td");
+            var dateInput = document.createElement("input");
+            dateInput.type = "date";
+            dateInput.name = "eventstart" + i;
+            dateCell.appendChild(dateInput);
+            row.appendChild(dateCell);
+  
+            var eventCell = document.createElement("td");
+            var eventInput = document.createElement("input");
+            eventInput.type = "text";
+            eventInput.name = "event" + i;
+            eventInput.list = "evento";
+            eventInput.style.width = "500px";
+            eventCell.appendChild(eventInput);
+            row.appendChild(eventCell);
+  
+            var docCell = document.createElement("td");
+            var docInput = document.createElement("input");
+            docInput.type = "text";
+            docInput.name = "eventdoc" + i;
+            docCell.appendChild(docInput);
+            row.appendChild(docCell);
   
             $('#eventTable').append(row);
   
-            // Заполнение значениями из объекта data
+             // Заполнение значениями из объекта data
+          $('#eventstart' + i).val(eventstart);
+          $('#event' + i).val(event);
+          $('#eventdoc' + i).val(eventdoc);
+        }
+      }
           $('#clinicname').val(data.clinicname);
           $('#diagnosis').val(data.diagnosis);
           $('#icd10').val(data.icd10);
@@ -83,11 +112,6 @@ $(function() {
           $('#diagchicd3').val(data.diagchicd3);
           $('#diagchdoctor3').val(data.diagchdoctor3);
           $('#complimentarydis').val(data.complimentarydis);
-          $('#eventstart' + i).val(eventstart);
-          $('#event' + i).val(event);
-          $('#eventdoc' + i).val(eventdoc);
-        }
-        }
-      });
+        });
     });
   });
