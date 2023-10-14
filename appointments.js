@@ -1,43 +1,23 @@
 $(function() {
   $('#snils').on('input', function() {
     var snils = $(this).val();
-    console.log("Received snils value: " + snils);
-    
-    // Make an AJAX request to get_appointments.php
+
     $.post('get_appointments.php', {snils: snils}, function(response) {
-      console.log("Response from get_appointments.php: " + response);
-      
-      // Parse the response as JSON
       var data = JSON.parse(response);
-      
-      // Hide all rows except for the first one
-      $('.event-row').hide();
-      $("#eventRow1").show();
-      
-      // Loop through each event and add a new row to the table
-      for (var i = 1; i <= 99; i++) {
-        var eventN = 'event' + i;
-        if (data[eventN] !== null) {
-          console.log("Found non-null data for field " + eventN);
-          
-          // Add a new row to the table
-          var newRow = '<tr id="eventRow' + i + '">';
-          newRow += '<td><input type="date" name="eventstart' + i + '" id="eventstart' + i + '"></td>';
-          newRow += '<td id="event' + i + 'aCell"><input type="text" name="event' + i + '" id="event' + i + '" list="evento' + i +'" style="width: 500px;">';
-          newRow += '<datalist id="evento">';
-          newRow += '</datalist></td>';
-          newRow += '<td><input type="text" name="eventdoc' + i + '" id="eventdoc' + i + '"></td>';
-          $('.event-table').append(newRow);
-          
-          // Populate the fields with the corresponding data from the response
-          $('#eventstart' + i).val(data[eventN].startDate);
-          $('#event' + i + 'aCell input').val(data[eventN].name);
-          $('#eventdoc' + i).val(data[eventN].document);
+
+      // Создание строки таблицы для каждого события
+      for (var i = 1; i <= Object.keys(data).length; i++) {
+        var eventstart = data['eventstart' + i];
+        var event = data['event' + i];
+        var eventdoc = data['eventdoc' + i];
+
+        if (eventstart && event && eventdoc) {
+          // Заполнение значениями из объекта data
+          $('#eventstart' + i).val(eventstart);
+          $('#event' + i).val(event);
+          $('#eventdoc' + i).val(eventdoc);
         }
       }
-      
-      // Show the last event row
-      $("#eventRow" + lastEventN).show();
  
       // Заполнение остальных полей формы значениями из объекта data
       $('#clinicname').val(data.clinicname);
