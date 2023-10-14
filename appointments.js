@@ -1,9 +1,14 @@
 $(function() {
+  var eventTable = $('#eventTable');
+
   $('#snils').on('input', function() {
     var snils = $(this).val();
 
     $.post('get_appointments.php', {snils: snils}, function(response) {
       var data = JSON.parse(response);
+
+      // Очистка содержимого таблицы
+      eventTable.empty();
 
       // Создание строки таблицы для каждого события
       for (var i = 1; i <= Object.keys(data).length; i++) {
@@ -12,13 +17,15 @@ $(function() {
         var eventdoc = data['eventdoc' + i];
 
         if (eventstart && event && eventdoc) {
-          // Заполнение значениями из объекта data
-          $('#eventstart' + i).val(eventstart);
-          $('#event' + i).val(event);
-          $('#eventdoc' + i).val(eventdoc);
-        }
-      }
- 
+          var row = `<tr id="eventRow${i}">
+          <td><input type="date" name='eventstart${i}' value="${eventstart}"></td>
+          <td><input type="text" name="event${i}" list="evento" style="width: 500px;" value="${event}"></td>
+          <td><input type="text" name="eventdoc${i}" value="${eventdoc}"></td>
+      </tr>`;
+
+eventTable.append(row);
+}
+}
       // Заполнение остальных полей формы значениями из объекта data
       $('#clinicname').val(data.clinicname);
       $('#diagnosis').val(data.diagnosis);
