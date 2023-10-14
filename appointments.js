@@ -19,8 +19,8 @@ $(function() {
         if (eventstart && event && eventdoc) {
           var row = `<tr id="eventRow${i}">
           <td><input type="date" name='eventstart${i}' id='eventstart${i}' value="${eventstart}"></td>
-          <td id="event${i}aCell"><input type="text" name="event${i}" id='event${i}' list="evento" style="width: 500px;" value="${event}"></td>
-          <td><input type="text" name="eventdoc${i}" id='eventdoc${i}' value="${eventdoc}"></td>
+          <td id="event${i}aCell"><input type="text" name='event${i}' id='event${i}' list="evento" style="width: 500px;" value="${event}"></td>
+          <td><input type="text" name='eventdoc${i}' id='eventdoc${i}' value="${eventdoc}"></td>
       </tr>`;
 
 eventTable.append(row);
