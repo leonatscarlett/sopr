@@ -22,9 +22,9 @@ $(function() {
                     '</tr>';
 
           $('#eventTable').append(row); */
-        $('event' + i).val(event);
-        $('eventstart' + i).val(eventstart);
-        $('eventdoc' + i).val(eventdoc);
+        $('event' + i).val(data.event);
+        $('eventstart' + i).val(data.eventstart);
+        $('eventdoc' + i).val(data.eventdoc);
         }
       }
 
