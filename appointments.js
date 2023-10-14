@@ -6,7 +6,7 @@ $(function() {
         var data = JSON.parse(response);
   
         // Очистка содержимого таблицы
-        $('#eventTable').empty();
+       // $('#eventTable').empty();
   
         // Создание строки таблицы для каждого события
         for (var i = 1; i <= Object.keys(data).length; i++) {
