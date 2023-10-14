@@ -14,6 +14,44 @@
           $(function() {
     $('#snils').on('input', function() {
       var snils = $(this).val();
+       // Очищаем таблицу перед добавлением новых строк
+       $('#eventTable').empty();
+      
+      // Получаем количество строк в данных
+      var rowCount = data.length;
+
+      // Создаем новые строки и добавляем их в таблицу
+      for (var i = 0; i < rowCount; i++) {
+        var row = document.createElement("tr");
+        row.id = "eventRow" + (i+1);
+
+        // Создаем и добавляем ячейки в строку, заполняя их данными из массива data
+        var dateCell = document.createElement("td");
+        var dateInput = document.createElement("input");
+        dateInput.type = "date";
+        dateInput.name = "eventstart" + (i+1);
+        dateCell.appendChild(dateInput);
+        row.appendChild(dateCell);
+
+        var eventCell = document.createElement("td");
+        var eventInput = document.createElement("input");
+        eventInput.type = "text";
+        eventInput.name = "event" + (i+1);
+        eventInput.list = "evento";
+        eventInput.style.width = "500px";
+        eventCell.appendChild(eventInput);
+        row.appendChild(eventCell);
+
+        var docCell = document.createElement("td");
+        var docInput = document.createElement("input");
+        docInput.type = "text";
+        docInput.name = "eventdoc" + (i+1);
+        docCell.appendChild(docInput);
+        row.appendChild(docCell);
+
+        // Добавляем строку в таблицу
+        $('#eventTable').append(row);
+      }
       $.post('get_appointments.php', {snils: snils}, function(response) {
         var data = JSON.parse(response);
         $('#clinicname').val(data.clinicname);
@@ -82,19 +120,7 @@
         $('#complimentarydis').val(data.complimentarydis);
         $('#event1').val(data.event1);
         $('#event1start').val(data.event1start);
-        $('#event1stop').val(data.event1stop);
-        $('#finmark1').val(data.finmark1);
         $('#eventdoc1').val(data.eventdoc1);
-        $('#event2').val(data.event2);
-        $('#event2start').val(data.event2start);
-        $('#event2stop').val(data.event2stop);
-        $('#finmark2').val(data.finmark2);
-        $('#eventdoc2').val(data.eventdoc2);
-        $('#event3').val(data.event3);
-        $('#event3start').val(data.event3start);
-        $('#event3stop').val(data.event3stop);
-        $('#finmark3').val(data.finmark3);
-        $('#eventdoc3').val(data.eventdoc3);
       });
     });
     
@@ -123,7 +149,7 @@
     }
     $('#messageBanner').removeClass('success error').addClass('progress');
     $('.messageText').html('');
-    $.post('primarysave.php', {snils: snils, field: fieldName, value: dateValue})
+    $.post('experimentalsave.php', {snils: snils, field: fieldName, value: dateValue})
     .done(function(response) {
       var data = JSON.parse(response);
       if (data.hasOwnProperty('success')) {
@@ -190,7 +216,7 @@ function addRow() {
   let startDateCell = document.createElement("td");
   let startDateInput = document.createElement("input");
   startDateInput.type = "date";
-  startDateInput.name = `eventstart${rowCount}[]`;
+  startDateInput.name = `eventstart${rowCount}`;
   startDateCell.appendChild(startDateInput);
   row.appendChild(startDateCell);
 
