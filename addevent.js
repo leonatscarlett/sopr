@@ -1,47 +1,58 @@
-let rowCount = document.getElementById("eventTable").rows.length;
-let existingRowCount = 1; // Начальное значение для существующих строк (не включая первую строку)
+let rowCount = 2;
 
-// Пройдемся по существующим строкам (не включая первую строку) и обновим значение existingRowCount
-for (let i = 1; i < rowCount; i++) {
-  let row = document.getElementById(`eventRow${i}`);
-  if (row) {
-    existingRowCount++;
+function getMaximumRowNumber() {
+  let maxRowNumber = 0;
+  let rows = document.getElementById("eventTable").rows;
+
+  for (let i = 1; i < rows.length; i++) {
+    let rowId = rows[i].id;
+    let rowNumber = parseInt(rowId.replace("eventRow", ""));
+
+    if (rowNumber > maxRowNumber) {
+      maxRowNumber = rowNumber;
+    }
   }
+
+  return maxRowNumber;
 }
 
-function addRow() {
-  let table = document.getElementById("eventTable");
-  let row = document.createElement("tr");
-  row.id = `eventRow${existingRowCount + rowCount}`;
+$(function() {
+  rowCount = getMaximumRowNumber() + 1;
 
-  let startDateCell = document.createElement("td");
-  let startDateInput = document.createElement("input");
-  startDateInput.type = "date";
-  startDateInput.name = `eventstart${existingRowCount + rowCount}`;
-  startDateCell.appendChild(startDateInput);
-  row.appendChild(startDateCell);
+  $('#addButton').click(function() {
+    let table = document.getElementById("eventTable");
+    let row = document.createElement("tr");
+    row.id = `eventRow${rowCount}`;
 
-  let eventCell = document.createElement("td");
-  eventCell.id = `event${existingRowCount + rowCount}aCell`;
-  let eventInput = document.createElement("input");
-  eventInput.type = "text";
-  eventInput.name = `event${existingRowCount + rowCount}`;
-  eventInput.list = "evento";
-  eventInput.style.width = "500px";
-  eventCell.appendChild(eventInput);
-  row.appendChild(eventCell);
+    let startDateCell = document.createElement("td");
+    let startDateInput = document.createElement("input");
+    startDateInput.type = "date";
+    startDateInput.name = `eventstart${rowCount}`;
+    startDateCell.appendChild(startDateInput);
+    row.appendChild(startDateCell);
 
-  let eventDocCell = document.createElement("td");
-  let eventDocInput = document.createElement("input");
-  eventDocInput.type = "text";
-  eventDocInput.name = `eventdoc${existingRowCount + rowCount}`;
-  eventDocCell.appendChild(eventDocInput);
-  row.appendChild(eventDocCell);
+    let eventCell = document.createElement("td");
+    eventCell.id = `event${rowCount}aCell`;
+    let eventInput = document.createElement("input");
+    eventInput.type = "text";
+    eventInput.name = `event${rowCount}`;
+    eventInput.list = "evento";
+    eventInput.style.width = "500px";
+    eventCell.appendChild(eventInput);
+    row.appendChild(eventCell);
 
-  let buttonCell = document.createElement("td");
-  row.appendChild(buttonCell);
+    let eventDocCell = document.createElement("td");
+    let eventDocInput = document.createElement("input");
+    eventDocInput.type = "text";
+    eventDocInput.name = `eventdoc${rowCount}`;
+    eventDocCell.appendChild(eventDocInput);
+    row.appendChild(eventDocCell);
 
-  table.appendChild(row);
+    let buttonCell = document.createElement("td");
+    row.appendChild(buttonCell);
 
-  rowCount++;
-}
+    table.appendChild(row);
+
+    rowCount++;
+  });
+});
