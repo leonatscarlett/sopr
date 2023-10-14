@@ -32,9 +32,6 @@ $(function() {
           $('#eventTable').append(row);
 
           // Заполнение значениями из объекта data
-          $('#eventstart' + i).val(eventstart);
-          $('#event' + i).val(event);
-          $('#eventdoc' + i).val(eventdoc);
         $('#clinicname').val(data.clinicname);
         $('#diagnosis').val(data.diagnosis);
         $('#icd10').val(data.icd10);
@@ -99,6 +96,9 @@ $(function() {
         $('#diagchicd3').val(data.diagchicd3);
         $('#diagchdoctor3').val(data.diagchdoctor3);
         $('#complimentarydis').val(data.complimentarydis);
+        $('#eventstart' + i).val(eventstart);
+        $('#event' + i).val(event);
+        $('#eventdoc' + i).val(eventdoc);
       }
       }
     });
