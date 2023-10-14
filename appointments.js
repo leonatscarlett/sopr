@@ -1,32 +1,31 @@
 $(function() {
   var eventTable = $('#eventTable');
-
+  
   $('#snils').on('input', function() {
     var snils = $(this).val();
-
-    $.post('get_appointments.php', {snils: snils}, function(response) {
+    
+    $.post('get_appointments.php', { snils: snils }, function(response) {
       var data = JSON.parse(response);
-
+      
       // Очистка содержимого таблицы
       eventTable.empty();
-
+      
       // Создание строки таблицы для каждого события
       for (var i = 1; i <= Object.keys(data).length; i++) {
         var eventstart = data['eventstart' + i];
         var event = data['event' + i];
         var eventdoc = data['eventdoc' + i];
-
+        
         if (eventstart && event && eventdoc) {
           var row = `<tr id="eventRow${i}">
-          <td><input type="date" name='eventstart${i}' id='eventstart${i}' value="${eventstart}"></td>
-          <td id="event${i}aCell"><input type="text" name='event${i}' id='event${i}' list="evento" style="width: 500px;" value="${event}"></td>
-          <td><input type="text" name='eventdoc${i}' id='eventdoc${i}' value="${eventdoc}"></td>
-      </tr>`;
-
-eventTable.append(row);
-}
-}
-      // Заполнение остальных полей формы значениями из объекта data
+            <td><input type="date" name='eventstart${i}' id='eventstart${i}' value="${eventstart}"></td>
+            <td id="event${i}aCell"><input type="text" name='event${i}' id='event${i}' list="evento" style="width: 500px;" value="${event}"></td>
+            <td><input type="text" name='eventdoc${i}' id='eventdoc${i}' value="${eventdoc}"></td>
+          </tr>`;
+          
+          eventTable.append(row);
+        }
+              // Заполнение остальных полей формы значениями из объекта data
       $('#clinicname').val(data.clinicname);
       $('#diagnosis').val(data.diagnosis);
       $('#icd10').val(data.icd10);
@@ -91,6 +90,7 @@ eventTable.append(row);
       $('#diagchicd3').val(data.diagchicd3);
       $('#diagchdoctor3').val(data.diagchdoctor3);
       console.log("Form data loaded");
+      }
     });
   });
- });
+});
