@@ -1,34 +1,31 @@
 $(function() {
-    $('#snils').on('input', function() {
-      var snils = $(this).val();
-  
-      $.post('get_appointments.php', {snils: snils}, function(response) {
-        var data = JSON.parse(response);
-  
-        // Очистка содержимого таблицы
-       // $('#eventTable').empty();
-  
-        // Создание строки таблицы для каждого события
-        for (var i = 1; i <= 99; i++) {
-          var eventstart = val(data.eventstart + i);
-          var event = val(data.event +1);
-          var eventdoc = val(data.eventdoc + i);
-  
-          if (eventstart && event && eventdoc) {
-            var row = `<tr>
-                          <td class="eventstart">${eventstart}</td>
-                          <td class="event">${event}</td>
-                          <td class="eventdoc">${eventdoc}</td>
-                          </tr>`;
-        
-                  $('#eventTable').append(row);
-                } else {
-                  // Если данные для определенного события отсутствуют, прерываем цикл
-                  break;
-                }
-              }
-              
-        // Заполнение остальных полей формы значениями из объекта data
+  $('#snils').on('input', function() {
+    var snils = $(this).val();
+
+    $.post('get_appointments.php', {snils: snils}, function(response) {
+      var data = JSON.parse(response);
+
+      // Очистка содержимого таблицы
+      $('#eventTable').empty();
+
+      // Создание строки таблицы для каждого события
+      for (var i = 1; i <= 99; i++) {
+        var eventstart = data['eventstart' + i];
+        var event = data['event' + i];
+        var eventdoc = data['eventdoc' + i];
+
+        if (eventstart !== undefined && event !== undefined && eventdoc !== undefined) {
+          var row = '<tr>' +
+                        '<td class="eventstart">' + eventstart + '</td>' +
+                        '<td class="event">' + event + '</td>' +
+                        '<td class="eventdoc">' + eventdoc + '</td>' +
+                    '</tr>';
+
+          $('#eventTable').append(row);
+        }
+      }
+
+      // Заполнение остальных полей формы значениями из объекта data
           $('#clinicname').val(data.clinicname);
           $('#diagnosis').val(data.diagnosis);
           $('#icd10').val(data.icd10);
