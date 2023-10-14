@@ -10,9 +10,9 @@ $(function() {
 
         // Создание строки таблицы для каждого события
         for (var i = 1; i <= Object.keys(data).length; i++) {
-          var eventstart = data['eventstart' + i];
-          var event = data['event' + i];
-          var eventdoc = data['eventdoc' + i];
+            var eventstart = data['eventstart'][i - 1];
+            var event = data['event'][i - 1];
+            var eventdoc = data['eventdoc'][i - 1];
   
           if (eventstart && event && eventdoc) {
             var row = `<tr>
