@@ -5,18 +5,18 @@ $(function() {
       $.post('get_appointments.php', {snils: snils}, function(response) {
         var data = JSON.parse(response);
   
-        for (var i = 1; i <= Object.keys(data).length; i++) {
-          var eventstart = data['eventstart' + i];
-          var event = data['event' + i];
-          var eventdoc = data['eventdoc' + i];
+  //      for (var i = 1; i <= Object.keys(data).length; i++) {
+  //        var eventstart = data['eventstart' + i];
+    //      var event = data['event' + i];
+      //    var eventdoc = data['eventdoc' + i];
   
-          if (eventstart && event && eventdoc) {
-            var row = document.createElement("tr");
-            row.id = "eventRow" + i;
+        //  if (eventstart && event && eventdoc) {
+            //var row = document.createElement("tr");
+          //  row.id = "eventRow" + i;
   
             // ... Создание полей для таблицы eventTable ...
   
-            $('#eventTable').append(row);
+           // $('#eventTable').append(row);
   
             // Заполнение значениями из объекта data
           $('#clinicname').val(data.clinicname);
