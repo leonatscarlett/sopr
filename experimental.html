@@ -12,31 +12,28 @@
       <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
         <script>
           $(function() {
-    $('#snils').on('input', function() {
-      var snils = $(this).val();
-       // Очищаем таблицу перед добавлением новых строк
-       $('#eventTable').empty();
-      
-      // Получаем количество строк в данных
-      var rowCount = data.length;
+  $('#snils').on('input', function() {
+    var snils = $(this).val();
+    $('#eventTable').empty();
 
-      // Создаем новые строки и добавляем их в таблицу
-      for (var i = 0; i < rowCount; i++) {
+    $.post('get_appointments.php', {snils: snils}, function(response) {
+      var data = JSON.parse(response);
+
+      for (var i = 1; i <= Object.keys(data).length; i++) {
         var row = document.createElement("tr");
-        row.id = "eventRow" + (i+1);
+        row.id = "eventRow" + i;
 
-        // Создаем и добавляем ячейки в строку, заполняя их данными из массива data
         var dateCell = document.createElement("td");
         var dateInput = document.createElement("input");
         dateInput.type = "date";
-        dateInput.name = "eventstart" + (i+1);
+        dateInput.name = "eventstart" + i;
         dateCell.appendChild(dateInput);
         row.appendChild(dateCell);
 
         var eventCell = document.createElement("td");
         var eventInput = document.createElement("input");
         eventInput.type = "text";
-        eventInput.name = "event" + (i+1);
+        eventInput.name = "event" + i;
         eventInput.list = "evento";
         eventInput.style.width = "500px";
         eventCell.appendChild(eventInput);
@@ -45,15 +42,16 @@
         var docCell = document.createElement("td");
         var docInput = document.createElement("input");
         docInput.type = "text";
-        docInput.name = "eventdoc" + (i+1);
+        docInput.name = "eventdoc" + i;
         docCell.appendChild(docInput);
         row.appendChild(docCell);
 
-        // Добавляем строку в таблицу
         $('#eventTable').append(row);
-      }
-      $.post('get_appointments.php', {snils: snils}, function(response) {
-        var data = JSON.parse(response);
+
+        // Заполнение значениями из объекта data
+        $('#eventstart' + i).val(data['eventstart' + i]);
+        $('#event' + i).val(data['event' + i]);
+        $('#eventdoc' + i).val(data['eventdoc' + i]);
         $('#clinicname').val(data.clinicname);
         $('#diagnosis').val(data.diagnosis);
         $('#icd10').val(data.icd10);
@@ -118,11 +116,10 @@
         $('#diagchicd3').val(data.diagchicd3);
         $('#diagchdoctor3').val(data.diagchdoctor3);
         $('#complimentarydis').val(data.complimentarydis);
-        $('#event1').val(data.event1);
-        $('#event1start').val(data.event1start);
-        $('#eventdoc1').val(data.eventdoc1);
-      });
+      }
     });
+  });
+});
     
     $('#appointments input, #appointments select').on('input', function() {
       var fieldName = $(this).attr('id');
