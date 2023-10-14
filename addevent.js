@@ -1,4 +1,4 @@
-let rowCount = 2;
+let rowCount = document.getElementById("eventTable").rows.length;
 
 function addRow() {
   let table = document.getElementById("eventTable");
