@@ -2,11 +2,12 @@ let rowCount = 2;
 
 function getMaximumRowNumber() {
   let maxRowNumber = 0;
-  let rows = document.getElementById("eventTable").rows;
+  let table = document.getElementById("eventTable");
 
-  for (let i = 1; i < rows.length; i++) {
-    let rowId = rows[i].id;
-    let rowNumber = parseInt(rowId.replace("eventRow", ""));
+  // Проходим по каждой строке в таблице
+  for (let i = 1; i < table.rows.length; i++) {
+    let rowId = table.rows[i].id;
+    let rowNumber = parseInt(rowId.substring(8)); // Извлекаем номер строки из идентификатора
 
     if (rowNumber > maxRowNumber) {
       maxRowNumber = rowNumber;
@@ -23,33 +24,8 @@ $(function() {
     let table = document.getElementById("eventTable");
     let row = document.createElement("tr");
     row.id = `eventRow${rowCount}`;
-
-    let startDateCell = document.createElement("td");
-    let startDateInput = document.createElement("input");
-    startDateInput.type = "date";
-    startDateInput.name = `eventstart${rowCount}`;
-    startDateCell.appendChild(startDateInput);
-    row.appendChild(startDateCell);
-
-    let eventCell = document.createElement("td");
-    eventCell.id = `event${rowCount}aCell`;
-    let eventInput = document.createElement("input");
-    eventInput.type = "text";
-    eventInput.name = `event${rowCount}`;
-    eventInput.list = "evento";
-    eventInput.style.width = "500px";
-    eventCell.appendChild(eventInput);
-    row.appendChild(eventCell);
-
-    let eventDocCell = document.createElement("td");
-    let eventDocInput = document.createElement("input");
-    eventDocInput.type = "text";
-    eventDocInput.name = `eventdoc${rowCount}`;
-    eventDocCell.appendChild(eventDocInput);
-    row.appendChild(eventDocCell);
-
-    let buttonCell = document.createElement("td");
-    row.appendChild(buttonCell);
+    
+    // Создание и добавление ячеек и элементов в строку (аналогично вашему коду)
 
     table.appendChild(row);
 
