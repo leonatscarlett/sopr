@@ -11,7 +11,7 @@
       <!-- Link to stylesheet for jQueryUI -->
       <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
         <script>
-          $(function() {
+$(function() {
   $('#snils').on('input', function() {
     var snils = $(this).val();
     $('#eventTable').empty();
@@ -20,38 +20,43 @@
       var data = JSON.parse(response);
 
       for (var i = 1; i <= Object.keys(data).length; i++) {
-        var row = document.createElement("tr");
-        row.id = "eventRow" + i;
+        var eventstart = data['eventstart' + i];
+        var event = data['event' + i];
+        var eventdoc = data['eventdoc' + i];
 
-        var dateCell = document.createElement("td");
-        var dateInput = document.createElement("input");
-        dateInput.type = "date";
-        dateInput.name = "eventstart" + i;
-        dateCell.appendChild(dateInput);
-        row.appendChild(dateCell);
+        if (eventstart && event && eventdoc) {
+          var row = document.createElement("tr");
+          row.id = "eventRow" + i;
 
-        var eventCell = document.createElement("td");
-        var eventInput = document.createElement("input");
-        eventInput.type = "text";
-        eventInput.name = "event" + i;
-        eventInput.list = "evento";
-        eventInput.style.width = "500px";
-        eventCell.appendChild(eventInput);
-        row.appendChild(eventCell);
+          var dateCell = document.createElement("td");
+          var dateInput = document.createElement("input");
+          dateInput.type = "date";
+          dateInput.name = "eventstart" + i;
+          dateCell.appendChild(dateInput);
+          row.appendChild(dateCell);
 
-        var docCell = document.createElement("td");
-        var docInput = document.createElement("input");
-        docInput.type = "text";
-        docInput.name = "eventdoc" + i;
-        docCell.appendChild(docInput);
-        row.appendChild(docCell);
+          var eventCell = document.createElement("td");
+          var eventInput = document.createElement("input");
+          eventInput.type = "text";
+          eventInput.name = "event" + i;
+          eventInput.list = "evento";
+          eventInput.style.width = "500px";
+          eventCell.appendChild(eventInput);
+          row.appendChild(eventCell);
+          
+          var docCell = document.createElement("td");
+          var docInput = document.createElement("input");
+          docInput.type = "text";
+          docInput.name = "eventdoc" + i;
+          docCell.appendChild(docInput);
+          row.appendChild(docCell);
 
-        $('#eventTable').append(row);
+          $('#eventTable').append(row);
 
-        // Заполнение значениями из объекта data
-        $('#eventstart' + i).val(data['eventstart' + i]);
-        $('#event' + i).val(data['event' + i]);
-        $('#eventdoc' + i).val(data['eventdoc' + i]);
+          // Заполнение значениями из объекта data
+          $('#eventstart' + i).val(eventstart);
+          $('#event' + i).val(event);
+          $('#eventdoc' + i).val(eventdoc);
         $('#clinicname').val(data.clinicname);
         $('#diagnosis').val(data.diagnosis);
         $('#icd10').val(data.icd10);
@@ -116,6 +121,7 @@
         $('#diagchicd3').val(data.diagchicd3);
         $('#diagchdoctor3').val(data.diagchdoctor3);
         $('#complimentarydis').val(data.complimentarydis);
+      }
       }
     });
   });
