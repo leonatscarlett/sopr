@@ -15,13 +15,16 @@ $(function() {
         var eventdoc = data['eventdoc' + i];
 
         if (eventstart !== undefined && event !== undefined && eventdoc !== undefined) {
-          var row = '<tr>' +
+/*          var row = '<tr>' +
                         '<td class="eventstart">' + eventstart + '</td>' +
                         '<td class="event">' + event + '</td>' +
                         '<td class="eventdoc">' + eventdoc + '</td>' +
                     '</tr>';
 
-          $('#eventTable').append(row);
+          $('#eventTable').append(row); */
+        $('event' + i).val(event);
+        $('eventstart' + i).val(eventstart);
+        $('eventdoc' + i).val(eventdoc);
         }
       }
 
