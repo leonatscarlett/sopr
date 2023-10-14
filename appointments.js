@@ -7,23 +7,27 @@ $(function() {
   
         // Очистка содержимого таблицы
         $('#eventTable').empty();
-
+  
         // Создание строки таблицы для каждого события
-        for (var i = 1; i <= Object.keys(data['eventstart']).length; i++) {
-            var eventstart = data['eventstart'][i - 1];
-            var event = data['event'][i - 1];
-            var eventdoc = data['eventdoc'][i - 1];
+        for (var i = 1; i <= 99; i++) {
+          var eventstart = data['eventstart' + i];
+          var event = data['event' + i];
+          var eventdoc = data['eventdoc' + i];
   
           if (eventstart && event && eventdoc) {
             var row = `<tr>
                           <td class="eventstart">${eventstart}</td>
                           <td class="event">${event}</td>
                           <td class="eventdoc">${eventdoc}</td>
-                      </tr>`;
-  
-            $('#eventTable').append(row);
-          }
-        }
+                          </tr>`;
+        
+                  $('#eventTable').append(row);
+                } else {
+                  // Если данные для определенного события отсутствуют, прерываем цикл
+                  break;
+                }
+              }
+              
         // Заполнение остальных полей формы значениями из объекта data
           $('#clinicname').val(data.clinicname);
           $('#diagnosis').val(data.diagnosis);
