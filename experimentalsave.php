@@ -13,7 +13,7 @@ if ($conn->connect_error) {
   
   // Проверяем, существует ли столбец в таблице
   $query = "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS 
-            WHERE TABLE_SCHEMA = '$soprdb' AND TABLE_NAME = 'patientdb' AND COLUMN_NAME = '$fieldName'";
+            WHERE TABLE_SCHEMA = 'soprdb' AND TABLE_NAME = 'patientdb' AND COLUMN_NAME = '$fieldName'";
   $result = $conn->query($query);
   $rowCount = $result->fetch_array()[0];
   
