@@ -5,17 +5,20 @@ ini_set('display_errors', 1);
 $con = mysqli_connect('localhost', 'collector', 'connector', 'soprdb');
 
 if ($con->connect_error) {
+    mysqli_set_charset($con, "utf8");
     die("Ошибка подключения к базе данных: " . $con->connect_error);
 }
 
 // Проверяем, не пустое ли значение snils
 $snils = isset($_POST['snils']) ? mysqli_real_escape_string($con, $_POST['snils']) : '';
 if (empty($snils)) {
+    mysqli_set_charset($con, "utf8");
     die(json_encode(array('error' => 'Пустое значение СНИЛС')));
 }
 
 // Проверяем, что переменная $snils содержит 11 символов
 if (strlen($snils) != 11) {
+    mysqli_set_charset($con, "utf8");
     die(json_encode(array('error' => 'Неверное количество символов в СНИЛС')));
 }
 
@@ -59,8 +62,10 @@ if (mysqli_num_rows($result) == 0) {
 }
 
 if ($result) {
+    mysqli_set_charset($con, "utf8");
     echo json_encode(array('success' => 'Данные сохранены'));
 } else {
+    mysqli_set_charset($con, "utf8");
     echo json_encode(array('error' => 'Ошибка сохранения данных: ' . mysqli_error($con)));
 }
 
