@@ -121,39 +121,46 @@ function addRow() {
   maxRowId++;
   console.log("addRow success");
 }
-$(document).ready(function() {
-  $('#snils').on('input', function() {
-    var snils = $(this).val();
-
-    if (snils.length === 11) {
-      $.post('experimentalsave.php', { snils: snils }, function(response) {
-        // Обработка ответа от сервера
-        console.log(response);
+  $(document).ready(function() {
+    $('#snils').on('input', function() {
+      var snils = $(this).val();
+  
+      if (snils.length === 11) {
+        $.ajax({
+          url: 'experimentalsave.php',
+          type: 'POST',
+          data: { snils: snils },
+          success: function(response) {
+            console.log(response); // Обработка ответа от сервера
+          },
+          error: function(xhr, status, error) {
+            console.error(error); // Вывод ошибки
+          }
+        });
+      }
+    });
+  
+    $(document).on('input', 'input', function() {
+      var fieldName = $(this).attr('name');
+      var fieldValue = $(this).val();
+  
+      if (fieldName !== '' && fieldValue !== '') {
+        $.ajax({
+          url: 'experimentalsave.php',
+          type: 'POST',
+          data: {
+             snils: $('#snils').val(),
+             fieldName: fieldName,
+             fieldValue: fieldValue
+          },
+          success: function(response) {
+             console.log(response); // Обработка ответа от сервера
+          },
+          error: function(xhr, status, error) {
+             console.error(error); // Вывод ошибки
+          }
+        });
+      }
+        });
       });
-    }
-  });
-
-  $(document).on('input', 'input', function() {
-    var fieldName = $(this).attr('id');
-    var fieldValue = $(this).val();
-
-    if (fieldValue.trim() !== '') {
-      $.ajax({
-        url: 'experimentalsave.php',
-        type: 'POST',
-        data: {
-          fieldName: fieldName,
-          fieldValue: fieldValue
-        },
-        success: function(response) {
-          console.log(response); // Ответ сервера
-        },
-        error: function(xhr, status, error) {
-          console.error(error); // Вывод ошибки
-        }
-      });
-    }
-  });
-});
-
 
