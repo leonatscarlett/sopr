@@ -1,4 +1,5 @@
 var maxRowId = 1; // Глобальная переменная для хранения максимального значения идентификатора строки
+
 $(document).ready(function() {
   $('#addButton').click(function() {
     addRow();
