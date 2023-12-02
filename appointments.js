@@ -1,3 +1,5 @@
+var maxRowId = 1; // Глобальная переменная для хранения максимального значения идентификатора строки
+
 $(function() {
   var eventTable = $('#eventTable');
   
@@ -6,11 +8,9 @@ $(function() {
     
     $.post('get_appointments.php', { snils: snils }, function(response) {
       var data = JSON.parse(response);
-      
-      // Очистка содержимого таблицы
+
       eventTable.empty();
       
-      // Создание строки таблицы для каждого события
       for (var i = 1; i <= Object.keys(data).length; i++) {
         var eventstart = data['eventstart' + i];
         var event = data['event' + i];
@@ -24,7 +24,56 @@ $(function() {
           </tr>`;
           
           eventTable.append(row);
+
+          // Обновление максимального значения идентификатора строки
+          if (i > maxRowId) {
+            maxRowId = i;
+          }
         }
+      }
+    });
+  });
+});
+
+function addRow() {
+  var table = document.getElementById("eventTable");
+  var newRowId = maxRowId + 1; // Идентификатор новой строки
+  
+  var newRow = document.createElement("tr");
+  newRow.id = "eventRow" + newRowId;
+
+  var startDateCell = document.createElement("td");
+  var startDateInput = document.createElement("input");
+  startDateInput.type = "date";
+  startDateInput.name = "eventstart" + newRowId;
+  startDateInput.id = "eventstart" + newRowId;
+  startDateCell.appendChild(startDateInput);
+  newRow.appendChild(startDateCell);
+
+  var eventCell = document.createElement("td");
+  eventCell.id = "event" + newRowId + "aCell";
+  var eventInput = document.createElement("input");
+  eventInput.type = "text";
+  eventInput.name = "event" + newRowId;
+  eventInput.id = "event" + newRowId;
+  eventInput.list = "evento";
+  eventInput.style.width = "500px";
+  eventCell.appendChild(eventInput);
+  newRow.appendChild(eventCell);
+
+  var eventDocCell = document.createElement("td");
+  var eventDocInput = document.createElement("input");
+  eventDocInput.type = "text";
+  eventDocInput.name = "eventdoc" + newRowId;
+  eventDocInput.id = "eventdoc" + newRowId;
+  eventDocCell.appendChild(eventDocInput);
+  newRow.appendChild(eventDocCell);
+
+  table.appendChild(newRow);
+
+  maxRowId++; // Увеличение максимального значения идентификатора строки
+}
+
               // Заполнение остальных полей формы значениями из объекта data
       $('#clinicname').val(data.clinicname);
       $('#diagnosis').val(data.diagnosis);
@@ -90,7 +139,3 @@ $(function() {
       $('#diagchicd3').val(data.diagchicd3);
       $('#diagchdoctor3').val(data.diagchdoctor3);
       console.log("Form data loaded");
-      }
-    });
-  });
-});
