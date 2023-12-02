@@ -34,7 +34,7 @@ if (in_array('snils', $columns)) {
 $conn->query($alterQuery);
 
 // Выполняем операцию обновления
-$updateQuery = "UPDATE eventTable SET $fieldName = '$fieldValue'";
+$updateQuery = "UPDATE patientdb SET $fieldName = '$fieldValue'";
 $updateResult = $conn->query($updateQuery);
 
 if ($updateResult === TRUE) {
