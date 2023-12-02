@@ -11,7 +11,7 @@ if ($conn->connect_error) {
   $fieldName = $_POST['fieldName'];
   $fieldValue = $_POST['fieldValue'];
   
-  $query = "UPDATE eventTable SET $fieldName = '$fieldValue'";
+  $query = "UPDATE patientdb SET $fieldName = '$fieldValue'";
   $result = $conn->query($query);
   
   if ($result === TRUE) {
