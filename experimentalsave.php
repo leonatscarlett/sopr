@@ -46,7 +46,7 @@ if (in_array('snils', $columns)) {
     $alterQuery = "ALTER TABLE patientdb ADD COLUMN `$fieldName` TEXT DEFAULT NULL";
 }
 
-$con->query($alterQuery);
+$con->query($alterQuery) === TRUE;
 
 // Проверяем, есть ли уже запись с таким СНИЛС
 $query = "SELECT * FROM patientdb WHERE snils = '$snils'";
