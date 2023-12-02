@@ -34,31 +34,8 @@ $(function() {
           // Обновление максимального значения идентификатора строки
           if (i > maxRowId) {
             maxRowId = i;
-          }
-        }
-      }
-    });
-  });
-});
 
-function addRow() {
-  console.log("addRow called");
-  var table = $('#eventTable');
-  var rowCount = maxRowId + 1;
-  var row = `<tr id="eventRow${rowCount}">
-    <td><input type="date" name='eventstart${rowCount}' id='eventstart${rowCount}'></td>
-    <td id='event${rowCount}aCell'><input type="text" name='event${rowCount}' id='event${rowCount}' list="evento" style="width: 500px;"></td>
-    <td><input type="text" name='eventdoc${rowCount}' id='eventdoc${rowCount}'></td>
-  </tr>`;
-  
-  table.append(row);
-  maxRowId++;
-  console.log("addRow success");
-}
-
-
-
-              // Заполнение остальных полей формы значениями из объекта data
+                        // Заполнение остальных полей формы значениями из объекта data
       $('#clinicname').val(data.clinicname);
       $('#diagnosis').val(data.diagnosis);
       $('#icd10').val(data.icd10);
@@ -123,3 +100,27 @@ function addRow() {
       $('#diagchicd3').val(data.diagchicd3);
       $('#diagchdoctor3').val(data.diagchdoctor3);
       console.log("Form data loaded");
+          }
+        }
+      }
+    });
+  });
+});
+
+function addRow() {
+  console.log("addRow called");
+  var table = $('#eventTable');
+  var rowCount = maxRowId + 1;
+  var row = `<tr id="eventRow${rowCount}">
+    <td><input type="date" name='eventstart${rowCount}' id='eventstart${rowCount}'></td>
+    <td id='event${rowCount}aCell'><input type="text" name='event${rowCount}' id='event${rowCount}' list="evento" style="width: 500px;"></td>
+    <td><input type="text" name='eventdoc${rowCount}' id='eventdoc${rowCount}'></td>
+  </tr>`;
+  
+  table.append(row);
+  maxRowId++;
+  console.log("addRow success");
+}
+
+
+
