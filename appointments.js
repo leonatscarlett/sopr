@@ -124,21 +124,19 @@ function addRow() {
 $(document).ready(function() {
   $('#snils').on('input', function() {
     var snils = $(this).val();
-  
-    // Проверяем, содержит ли поле ввода 11 символов
+
     if (snils.length === 11) {
-      // Отправляем запрос AJAX на experimentalsave.php, передавая значение snils
       $.post('experimentalsave.php', { snils: snils }, function(response) {
         // Обработка ответа от сервера
+        console.log(response);
       });
     }
   });
-  // Обрабатываем событие ввода во всех полях на странице
+
   $(document).on('input', 'input', function() {
     var fieldName = $(this).attr('id');
     var fieldValue = $(this).val();
 
-    // Отправляем данные на сервер, только если поле не пустое
     if (fieldValue.trim() !== '') {
       $.ajax({
         url: 'experimentalsave.php',
@@ -157,6 +155,5 @@ $(document).ready(function() {
     }
   });
 });
-
 
 
