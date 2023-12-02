@@ -42,6 +42,7 @@ $(function() {
 });
 
 function addRow() {
+  console.log("addRow called");
   var table = $('#eventTable');
   var rowCount = maxRowId + 1;
   var row = `<tr id="eventRow${rowCount}">
