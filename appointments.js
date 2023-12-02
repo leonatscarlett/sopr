@@ -34,6 +34,20 @@ $(function() {
           // Обновление максимального значения идентификатора строки
           if (i > maxRowId) {
             maxRowId = i;
+
+            function addRow() {
+              var table = $('#eventTable');
+              var rowCount = maxRowId + 1
+              var row = `<tr id="eventRow${rowCount}">
+                <td><input type="date" name='eventstart${rowCount}' id='eventstart${rowCount}'></td>
+                <td id='event${rowCount}aCell'><input type="text" name='event${rowCount}' id='event${rowCount}' list="evento" style="width: 500px;"></td>
+                <td><input type="text" name='eventdoc${rowCount}' id='eventdoc${rowCount}'></td>
+              </tr>`;
+              
+              table.append(row);
+              maxRowId++
+              console.log("addRow succeess");
+            }
           }
         }
       }
@@ -41,19 +55,7 @@ $(function() {
   });
 });
 
-function addRow() {
-  var table = $('#eventTable');
-  var rowCount = maxRowId + 1
-  var row = `<tr id="eventRow${rowCount}">
-    <td><input type="date" name='eventstart${rowCount}' id='eventstart${rowCount}'></td>
-    <td id='event${rowCount}aCell'><input type="text" name='event${rowCount}' id='event${rowCount}' list="evento" style="width: 500px;"></td>
-    <td><input type="text" name='eventdoc${rowCount}' id='eventdoc${rowCount}'></td>
-  </tr>`;
-  
-  table.append(row);
-  maxRowId++
-  console.log("addRow succeeded");
-}
+
 
 
               // Заполнение остальных полей формы значениями из объекта data
