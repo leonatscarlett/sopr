@@ -1,18 +1,26 @@
 <?php 
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
-$conn = mysqli_connect('localhost', 'collector', 'connector', 'soprdb');
+$con = mysqli_connect('localhost', 'collector', 'connector', 'soprdb');
 
-if ($conn->connect_error) {
+if ($con->connect_error) {
     die("Ошибка подключения к базе данных: " . $conn->connect_error);
 }
-
-$fieldName = $_POST['fieldName'];
-$fieldValue = $_POST['fieldValue'];
+// Проверяем, не пустое ли значение snils
+$snils = isset($_POST['snils']) ? mysqli_real_escape_string($con, $_POST['snils']) : '';
+if (empty($snils)) {
+    die(json_encode(array('error' => 'Пустое значение СНИЛС')));
+}
+// Проверяем, что переменная $snils содержит 11 символов
+if (strlen($snils) != 11) {
+    die(json_encode(array('error' => 'Неверное количество символов в СНИЛС')));
+}
+$fieldName = mysqli_real_escape_string($con, $_POST['fieldName']);
+$fieldValue = mysqli_real_escape_string($con, $_POST['fieldValue']);
 
 // Проверяем, существует ли столбец в таблице
 $query = "SHOW COLUMNS FROM patientdb";
-$result = $conn->query($query);
+$result = $con->query($query);
 $columns = array();
 
 if ($result->num_rows > 0) {
@@ -32,18 +40,27 @@ if (in_array('snils', $columns)) {
 }
 
 $conn->query($alterQuery);
-
-// Выполняем операцию обновления
-$updateQuery = "UPDATE patientdb SET $fieldName = '$fieldValue'";
-$updateResult = $conn->query($updateQuery);
-
-if ($updateResult === TRUE) {
-    echo "Данные успешно обновлены";
+// Проверяем, есть ли уже запись с таким СНИЛС
+$query = "SELECT * FROM patientdb WHERE snils = '{$snils}'";
+$result = mysqli_query($con, $sql);
+if (mysqli_num_rows($result) == 0) {
+    // Если записи нет, добавляем новую
+    $sql = "INSERT INTO patientdb SET snils = '{$snils}', {$fieldName} = '{$valueValue}'";
+    $result = mysqli_query($con, $sql);
 } else {
-    echo "Ошибка обновления данных: " . $conn->error;
-}
+    // Если запись уже есть, обновляем ее
+    $sql = "UPDATE patientdb SET $fieldName = '$valueName' WHERE snils = '{$snils}'";
+    $result = mysqli_query($con, $sql);
+    } 
+    
 
-// Закрываем соединение с базой данных
-$conn->close();
+if ($result) {
+    echo json_encode(array('success' => 'Данные сохранены'));
+} else {
+    echo json_encode(array('error' => 'Ошибка сохранения данных: ' . mysqli_error($con)));
+}
+    
+mysqli_close($con);
+?>
 
   
