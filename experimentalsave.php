@@ -19,12 +19,12 @@ if ($conn->connect_error) {
   
   if ($rowCount == 0) {
     // Если столбца нет, создаем его
-    $alterQuery = "ALTER TABLE eventTable ADD COLUMN $fieldName VARCHAR(255) DEFAULT NULL";
+    $alterQuery = "ALTER TABLE patientdb ADD COLUMN $fieldName VARCHAR(255) DEFAULT NULL";
     $conn->query($alterQuery);
   }
   
   // Выполняем операцию обновления
-  $updateQuery = "UPDATE eventTable SET $fieldName = '$fieldValue'";
+  $updateQuery = "UPDATE patientdb SET $fieldName = '$fieldValue'";
   $updateResult = $conn->query($updateQuery);
   
   if ($updateResult === TRUE) {
