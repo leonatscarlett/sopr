@@ -121,6 +121,8 @@ function addRow() {
   maxRowId++;
   console.log("addRow success");
 }
+$('#snils').on('input', function() {
+  var snils = $(this).val();
 $(document).ready(function() {
   // Обрабатываем событие ввода во всех полях на странице
   $(document).on('input', 'input', function() {
@@ -145,6 +147,7 @@ $(document).ready(function() {
       });
     }
   });
+});
 });
 
 
