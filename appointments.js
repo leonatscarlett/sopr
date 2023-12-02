@@ -42,8 +42,7 @@ $(function() {
 
 function addRow() {
   var table = $('#eventTable');
-  var rowCount = table.find('tr').length + 1;
-  
+  var rowCount = maxRowId
   var row = `<tr id="eventRow${rowCount}">
     <td><input type="date" name='eventstart${rowCount}' id='eventstart${rowCount}'></td>
     <td id='event${rowCount}aCell'><input type="text" name='event${rowCount}' id='event${rowCount}' list="evento" style="width: 500px;"></td>
@@ -51,6 +50,7 @@ function addRow() {
   </tr>`;
   
   table.append(row);
+  maxRowId++
 }
 
 
