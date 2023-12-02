@@ -121,9 +121,18 @@ function addRow() {
   maxRowId++;
   console.log("addRow success");
 }
-$('#snils').on('input', function() {
-  var snils = $(this).val();
 $(document).ready(function() {
+  $('#snils').on('input', function() {
+    var snils = $(this).val();
+  
+    // Проверяем, содержит ли поле ввода 11 символов
+    if (snils.length === 11) {
+      // Отправляем запрос AJAX на experimentalsave.php, передавая значение snils
+      $.post('experimentalsave.php', { snils: snils }, function(response) {
+        // Обработка ответа от сервера
+      });
+    }
+  });
   // Обрабатываем событие ввода во всех полях на странице
   $(document).on('input', 'input', function() {
     var fieldName = $(this).attr('id');
@@ -147,7 +156,6 @@ $(document).ready(function() {
       });
     }
   });
-});
 });
 
 
