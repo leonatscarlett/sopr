@@ -43,7 +43,7 @@ $(function() {
 
 function addRow() {
   var table = $('#eventTable');
-  var rowCount = maxRowId + 1
+  var rowCount = maxRowId + 1;
   var row = `<tr id="eventRow${rowCount}">
     <td><input type="date" name='eventstart${rowCount}' id='eventstart${rowCount}'></td>
     <td id='event${rowCount}aCell'><input type="text" name='event${rowCount}' id='event${rowCount}' list="evento" style="width: 500px;"></td>
@@ -51,9 +51,10 @@ function addRow() {
   </tr>`;
   
   table.append(row);
-  maxRowId++
-  console.log("addRow succeess");
+  maxRowId++;
+  console.log("addRow success");
 }
+
 
 
               // Заполнение остальных полей формы значениями из объекта data
