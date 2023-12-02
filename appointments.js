@@ -36,43 +36,18 @@ $(function() {
 });
 
 function addRow() {
-  var table = document.getElementById("eventTable");
-  var newRowId = maxRowId + 1; // Идентификатор новой строки
+  var table = $('#eventTable');
+  var rowCount = table.find('tr').length + 1;
   
-  var newRow = document.createElement("tr");
-  newRow.id = "eventRow" + newRowId;
-
-  var startDateCell = document.createElement("td");
-  var startDateInput = document.createElement("input");
-  startDateInput.type = "date";
-  startDateInput.name = "eventstart" + newRowId;
-  startDateInput.id = "eventstart" + newRowId;
-  startDateCell.appendChild(startDateInput);
-  newRow.appendChild(startDateCell);
-
-  var eventCell = document.createElement("td");
-  eventCell.id = "event" + newRowId + "aCell";
-  var eventInput = document.createElement("input");
-  eventInput.type = "text";
-  eventInput.name = "event" + newRowId;
-  eventInput.id = "event" + newRowId;
-  eventInput.list = "evento";
-  eventInput.style.width = "500px";
-  eventCell.appendChild(eventInput);
-  newRow.appendChild(eventCell);
-
-  var eventDocCell = document.createElement("td");
-  var eventDocInput = document.createElement("input");
-  eventDocInput.type = "text";
-  eventDocInput.name = "eventdoc" + newRowId;
-  eventDocInput.id = "eventdoc" + newRowId;
-  eventDocCell.appendChild(eventDocInput);
-  newRow.appendChild(eventDocCell);
-
-  table.appendChild(newRow);
-
-  maxRowId++; // Увеличение максимального значения идентификатора строки
+  var row = `<tr id="eventRow${rowCount}">
+    <td><input type="date" name='eventstart${rowCount}' id='eventstart${rowCount}'></td>
+    <td id='event${rowCount}aCell'><input type="text" name='event${rowCount}' id='event${rowCount}' list="evento" style="width: 500px;"></td>
+    <td><input type="text" name='eventdoc${rowCount}' id='eventdoc${rowCount}'></td>
+  </tr>`;
+  
+  table.append(row);
 }
+
 
               // Заполнение остальных полей формы значениями из объекта data
       $('#clinicname').val(data.clinicname);
