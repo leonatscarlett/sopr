@@ -52,6 +52,7 @@ function addRow() {
   
   table.append(row);
   maxRowId++
+  console.log("addRow succeeded");
 }
 
 
