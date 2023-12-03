@@ -22,28 +22,28 @@ if (strlen($snils) != 11) {
 $fieldName = mysqli_real_escape_string($con, $_POST['fieldName']);
 $fieldValue = mysqli_real_escape_string($con, $_POST['fieldValue']);
 
-// Проверяем, существует ли столбец в таблице
-$query = "SHOW COLUMNS FROM patientdb";
+// Проверяем, существует ли столбец с таким именем
+$query = "SELECT COUNT(*) AS columnCount FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'soprdb' AND TABLE_NAME = 'patientdb' AND COLUMN_NAME = '$fieldName'";
 $result = $con->query($query);
-$columns = array();
+$row = $result->fetch_assoc();
+$columnCount = $row['columnCount'];
 
-if ($result->num_rows > 0) {
-    while ($row = $result->fetch_assoc()) {
-        $columns[] = $row['Field'];
+if ($columnCount == 0) { // Если столбец не существует, добавляем его
+    // Вставляем новый столбец перед колонкой snils
+    $alterQuery = "ALTER TABLE patientdb ADD COLUMN $fieldName TEXT DEFAULT NULL";
+    $columnIndex = array_search('snils', $columns);
+
+    if ($columnIndex !== false) {
+        $alterQuery .= " AFTER `" . $columns[$columnIndex - 1] . "`";
     }
-}
 
-// Вставляем новый столбец перед колонкой snils
-$columnIndex = array_search('snils', $columns);
-$alterQuery = "ALTER TABLE patientdb ADD COLUMN $fieldName TEXT DEFAULT NULL";
-if ($columnIndex !== false) {
-    $alterQuery .= " AFTER `" . $columns[$columnIndex - 1] . "`"; 
-}
-
-if ($con->query($alterQuery) === TRUE) {
-    echo "Столбец успешно добавлен.";
+    if ($con->query($alterQuery) === TRUE) {
+        echo "Столбец успешно добавлен.";
+    } else {
+        echo "Ошибка при добавлении столбца: " . $con->error;
+    }
 } else {
-    echo "Ошибка при добавлении столбца: " . $con->error;
+    echo "Столбец с таким именем уже существует.";
 }
 
 // Проверяем, есть ли уже запись с таким СНИЛС
