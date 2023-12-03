@@ -144,17 +144,32 @@
         <th>Доктор</th>
       </tr>
     </thead>
-    <tbody>
-      {% for i in 1..numEvents %}
-      <tr> 
-          <td>{{ eventstart[i] }}</td>
-          <td>{{ event[i] }}</td>
-          <td>{{ eventdoc[i] }}</td> 
-      </tr> 
-  {% endfor %}
+    <tbody id="eventTableBody"></tbody>
     </tbody>
   </table>
+  <script>
+    var numEvents = <?php echo $numEvents; ?>; // Получение значения $numEvents из файла php
 
+    // Генерация строк таблицы на основе значения numEvents
+    var tableBody = document.getElementById("eventTableBody");
+    for (var i = 1; i <= numEvents; i++) {
+        var row = document.createElement("tr");
+
+        var eventstartCell = document.createElement("td");
+        eventstartCell.textContent = "{{ eventstart" + i + " }}"; // Замените на соответствующую переменную или значение
+        row.appendChild(eventstartCell);
+
+        var eventCell = document.createElement("td");
+        eventCell.textContent = "{{ event" + i + " }}"; // Замените на соответствующую переменную или значение
+        row.appendChild(eventCell);
+
+        var eventdocCell = document.createElement("td");
+        eventdocCell.textContent = "{{ eventdoc" + i + " }}"; // Замените на соответствующую переменную или значение
+        row.appendChild(eventdocCell);
+
+        tableBody.appendChild(row);
+    }
+</script>
  <p> </p>
   </div>
   </body>
