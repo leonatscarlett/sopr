@@ -29,15 +29,22 @@ $columns = array();
 
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
-        $columns[] = $row[$fieldName];
+        $columns[] = $row['Field'];
     }
 }
-    // Вставляем новый столбец перед колонкой snils
-    $columnIndex = array_search('snils', $columns);
-    $alterQuery = "ALTER TABLE patientdb ADD COLUMN `$fieldName` TEXT DEFAULT NULL AFTER `" . $columns[$columnIndex - 1] . "`";
 
+// Вставляем новый столбец перед колонкой snils
+$columnIndex = array_search('snils', $columns);
+$alterQuery = "ALTER TABLE patientdb ADD COLUMN $fieldName TEXT DEFAULT NULL";
+if ($columnIndex !== false) {
+    $alterQuery .= " AFTER `" . $columns[$columnIndex - 1] . "`"; 
+}
 
-$con->query($alterQuery) === TRUE;
+if ($con->query($alterQuery) === TRUE) {
+    echo "Столбец успешно добавлен.";
+} else {
+    echo "Ошибка при добавлении столбца: " . $con->error;
+}
 
 // Проверяем, есть ли уже запись с таким СНИЛС
 $query = "SELECT * FROM patientdb WHERE snils = '$snils'";
