@@ -14,7 +14,7 @@ $(function() {
     $.post('get_appointments.php', { snils: snils }, function(response) {
       var data = JSON.parse(response);
 
-      // eventTable.empty();
+      eventTable.empty();
       
       for (var i = 1; i <= Object.keys(data).length; i++) {
         var eventstart = data['eventstart' + i];
