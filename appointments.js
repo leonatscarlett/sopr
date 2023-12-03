@@ -20,11 +20,18 @@ $(document).ready(function() {
 });
 
 $(function() {
-  var eventTable = $('#eventTable');
-  
   $('#snils').on('input', function() {
     var snils = $(this).val();
-    
+    updateFormFields(snils);
+  });
+
+  $('#eventTable').on('input', 'input[id^="eventstart"], input[id^="event"], input[id^="eventdoc"]', function() {
+    var fieldName = $(this).attr('id');
+    var fieldValue = $(this).val();
+    saveData(fieldName, fieldValue);
+  });
+
+  function updateFormFields(snils) {
     $.post('get_appointments.php', { snils: snils }, function(response) {
       var data = JSON.parse(response);
       // Заполнение остальных полей формы значениями из объекта data
@@ -93,44 +100,37 @@ $(function() {
       $('#diagchdoctor3').val(data.diagchdoctor3);
       $('#complimentarydis').val(data.complimentarydis);
       console.log("Form data loaded");
+      var eventTable = $('#eventTable');
       eventTable.empty();
-      
+
       for (var i = 1; i <= Object.keys(data).length; i++) {
         var eventstart = data['eventstart' + i];
         var event = data['event' + i];
         var eventdoc = data['eventdoc' + i];
-        
+
         if (eventstart && event && eventdoc) {
           var row = `<tr id="eventRow${i}">
             <td><input type="date" name='eventstart${i}' id='eventstart${i}' value="${eventstart}"></td>
             <td id="event${i}aCell"><input type="text" name='event${i}' id='event${i}' list="evento" style="width: 500px;" value="${event}"></td>
             <td><input type="text" name='eventdoc${i}' id='eventdoc${i}' value="${eventdoc}"></td>
           </tr>`;
-          
           eventTable.append(row);
-
-          // Обновление максимального значения идентификатора строки
-          if (i > maxRowId) {
-            maxRowId = i;
-
-          
-          }
         }
       }
     });
-  });
+  }
   
-  $('#appointments input, #appointments select, #event1').on('input', function() {
-    var fieldName = $(this).attr('id');
-    var fieldValue = $(this).val();
-    saveData(fieldName, fieldValue);
-    });
-    function showBanner() {
-    $('#messageBanner').addClass('show');
-    setTimeout(function() { // ждем выполнения анимации
-    hideBanner();
-    }, 5000); // скрываем баннер после 5 секунд
-    }
+ // $('#appointments input, #appointments select, ').on('input', function() {
+   // var fieldName = $(this).attr('id');
+   // var fieldValue = $(this).val();
+   // saveData(fieldName, fieldValue);
+   // });
+   // function showBanner() {
+   // $('#messageBanner').addClass('show');
+   // setTimeout(function() { // ждем выполнения анимации
+   // hideBanner();
+   // }, 5000); // скрываем баннер после 5 секунд
+   // } 
     
     function saveData(fieldName, fieldValue) {
     var snils = $('#snils').val();
