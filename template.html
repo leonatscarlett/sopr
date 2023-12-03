@@ -145,13 +145,13 @@
       </tr>
     </thead>
     <tbody>
-      <?php for ($i = 1; $i <= $numEvents; $i++) { ?>
-        <tr>
-          <td>{{ eventstart<?php echo $i; ?> }}</td>
-          <td>{{ event<?php echo $i; ?> }}</td>
-          <td>{{ eventdoc<?php echo $i; ?> }}</td>
-        </tr>
-      <?php } ?>
+      {% for i in 1..numEvents %}
+      <tr> 
+          <td>{{ eventstart[i] }}</td>
+          <td>{{ event[i] }}</td>
+          <td>{{ eventdoc[i] }}</td> 
+      </tr> 
+  {% endfor %}
     </tbody>
   </table>
 
