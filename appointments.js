@@ -13,28 +13,7 @@ $(function() {
     
     $.post('get_appointments.php', { snils: snils }, function(response) {
       var data = JSON.parse(response);
-
-      eventTable.empty();
-      
-      for (var i = 1; i <= Object.keys(data).length; i++) {
-        var eventstart = data['eventstart' + i];
-        var event = data['event' + i];
-        var eventdoc = data['eventdoc' + i];
-        
-        if (eventstart && event && eventdoc) {
-          var row = `<tr id="eventRow${i}">
-            <td><input type="date" name='eventstart${i}' id='eventstart${i}' value="${eventstart}"></td>
-            <td id="event${i}aCell"><input type="text" name='event${i}' id='event${i}' list="evento" style="width: 500px;" value="${event}"></td>
-            <td><input type="text" name='eventdoc${i}' id='eventdoc${i}' value="${eventdoc}"></td>
-          </tr>`;
-          
-          eventTable.append(row);
-
-          // Обновление максимального значения идентификатора строки
-          if (i > maxRowId) {
-            maxRowId = i;
-
-                        // Заполнение остальных полей формы значениями из объекта data
+      // Заполнение остальных полей формы значениями из объекта data
       $('#clinicname').val(data.clinicname);
       $('#diagnosis').val(data.diagnosis);
       $('#icd10').val(data.icd10);
@@ -99,12 +78,96 @@ $(function() {
       $('#diagchicd3').val(data.diagchicd3);
       $('#diagchdoctor3').val(data.diagchdoctor3);
       console.log("Form data loaded");
+    });
+  });
+  $('#appointments input, #appointments select').on('input', function() {
+    var fieldName = $(this).attr('id');
+    var fieldValue = $(this).val();
+    saveData(fieldName, fieldValue);
+    });
+    function showBanner() {
+    $('#messageBanner').addClass('show');
+    setTimeout(function() { // ждем выполнения анимации
+    hideBanner();
+    }, 5000); // скрываем баннер после 5 секунд
+    }
+    
+    function saveData(fieldName, fieldValue) {
+    var snils = $('#snils').val();
+    if (!snils && fieldName !== 'snils') {
+    $('#messageBanner').removeClass('success error').addClass('error').fadeIn();
+    $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>Пустое значение СНИЛС.');
+    setTimeout(function() {
+      hideBanner();
+    }, 3000);
+    return;
+    }
+    $('#messageBanner').removeClass('success error').addClass('progress');
+    $('.messageText').html('');
+    $.post('experimentalsave.php', {snils: snils, fieldName: fieldName, fieldValue: fieldValue})
+    .done(function(response) {
+    var data = JSON.parse(response);
+    if (data.hasOwnProperty('success')) {
+      $('#messageBanner').removeClass('progress').addClass('success').css({'background-color': '#e3f5e3', 'opacity': 1}).fadeIn();
+      $('.messageText').addClass('success').html('<span class="messageIcon" style="background-image: url(/img/green-check.png)"></span>' + data['success']);
+    } else if (data.hasOwnProperty('error')) { // если есть поле "error" в объекте data, отображаем сообщение об ошибке в баннере
+      $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 1}).fadeIn();
+      $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>' + data['error']);
+    } else {
+      console.log('Unexpected response:', response);
+    }
+    setTimeout(function() {
+      hideBanner();
+    }, 5000); // задержка скрытия баннера после 5 секунд
+    })
+    .fail(function(jqXHR, textStatus, errorThrown) {
+    $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 1}).fadeIn();
+    $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>Ошибка сохранения. Извините за неудобства.');
+    setTimeout(function() {
+      hideBanner();
+    }, 5000);
+    console.log(textStatus + ': ' + errorThrown);
+    });
+    }
+    function hideBanner(delay = 0) {
+    setTimeout(function() {
+    $('#messageBanner').removeClass('show');
+    $('#messageBanner').addClass('hide');
+    
+    setTimeout(function() {
+      $('#messageBanner').removeClass('hide');
+      $('#messageBanner').fadeOut(1000, function() { // увеличиваем время для скрытия баннера до 1 секунды, чтобы увидеть его содержимое
+        $('.messageText').html(''); // Очищаем текст внутри баннера
+      });
+    }, 500);
+    }, delay);
+    }
+      eventTable.empty();
+      
+      for (var i = 1; i <= Object.keys(data).length; i++) {
+        var eventstart = data['eventstart' + i];
+        var event = data['event' + i];
+        var eventdoc = data['eventdoc' + i];
+        
+        if (eventstart && event && eventdoc) {
+          var row = `<tr id="eventRow${i}">
+            <td><input type="date" name='eventstart${i}' id='eventstart${i}' value="${eventstart}"></td>
+            <td id="event${i}aCell"><input type="text" name='event${i}' id='event${i}' list="evento" style="width: 500px;" value="${event}"></td>
+            <td><input type="text" name='eventdoc${i}' id='eventdoc${i}' value="${eventdoc}"></td>
+          </tr>`;
+          
+          eventTable.append(row);
+
+          // Обновление максимального значения идентификатора строки
+          if (i > maxRowId) {
+            maxRowId = i;
+
+          
           }
         }
       }
     });
-  });
-});
+
 
 function addRow() {
   console.log("addRow called");
@@ -119,67 +182,4 @@ function addRow() {
   table.append(row);
   maxRowId++;
   console.log("addRow success");
-}
-
-$('#appointments input, #appointments select').on('input', function() {
-var fieldName = $(this).attr('id');
-var fieldValue = $(this).val();
-saveData(fieldName, fieldValue);
-});
-function showBanner() {
-$('#messageBanner').addClass('show');
-setTimeout(function() { // ждем выполнения анимации
-hideBanner();
-}, 5000); // скрываем баннер после 5 секунд
-}
-
-function saveData(fieldName, fieldValue) {
-var snils = $('#snils').val();
-if (!snils && fieldName !== 'snils') {
-$('#messageBanner').removeClass('success error').addClass('error').fadeIn();
-$('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>Пустое значение СНИЛС.');
-setTimeout(function() {
-  hideBanner();
-}, 3000);
-return;
-}
-$('#messageBanner').removeClass('success error').addClass('progress');
-$('.messageText').html('');
-$.post('experimentalsave.php', {snils: snils, fieldName: fieldName, fieldValue: fieldValue})
-.done(function(response) {
-var data = JSON.parse(response);
-if (data.hasOwnProperty('success')) {
-  $('#messageBanner').removeClass('progress').addClass('success').css({'background-color': '#e3f5e3', 'opacity': 1}).fadeIn();
-  $('.messageText').addClass('success').html('<span class="messageIcon" style="background-image: url(/img/green-check.png)"></span>' + data['success']);
-} else if (data.hasOwnProperty('error')) { // если есть поле "error" в объекте data, отображаем сообщение об ошибке в баннере
-  $('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 1}).fadeIn();
-  $('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>' + data['error']);
-} else {
-  console.log('Unexpected response:', response);
-}
-setTimeout(function() {
-  hideBanner();
-}, 5000); // задержка скрытия баннера после 5 секунд
-})
-.fail(function(jqXHR, textStatus, errorThrown) {
-$('#messageBanner').removeClass('progress').addClass('error').css({'background-color': '#ffe4e4', 'opacity': 1}).fadeIn();
-$('.messageText').addClass('error').html('<span class="messageIcon" style="background-image: url(/img/red-cross.png)"></span>Ошибка сохранения. Извините за неудобства.');
-setTimeout(function() {
-  hideBanner();
-}, 5000);
-console.log(textStatus + ': ' + errorThrown);
-});
-}
-function hideBanner(delay = 0) {
-setTimeout(function() {
-$('#messageBanner').removeClass('show');
-$('#messageBanner').addClass('hide');
-
-setTimeout(function() {
-  $('#messageBanner').removeClass('hide');
-  $('#messageBanner').fadeOut(1000, function() { // увеличиваем время для скрытия баннера до 1 секунды, чтобы увидеть его содержимое
-    $('.messageText').html(''); // Очищаем текст внутри баннера
-  });
-}, 500);
-}, delay);
 }
