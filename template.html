@@ -15,6 +15,29 @@
  .s_3 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10pt; }
  .s_16 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10pt; }
 </style>
+<script>
+  var numEvents = <?php echo $numEventsJson; ?>; // Получение значения $numEvents из файла php
+
+  // Генерация строк таблицы на основе значения numEvents
+  var tableBody = document.getElementById("eventTableBody");
+  for (var i = 1; i <= numEvents; i++) {
+      var row = document.createElement("tr");
+
+      var eventstartCell = document.createElement("td");
+      eventstartCell.textContent = "{{ eventstart" + i + " }}"; // Замените на соответствующую переменную или значение
+      row.appendChild(eventstartCell);
+
+      var eventCell = document.createElement("td");
+      eventCell.textContent = "{{ event" + i + " }}"; // Замените на соответствующую переменную или значение
+      row.appendChild(eventCell);
+
+      var eventdocCell = document.createElement("td");
+      eventdocCell.textContent = "{{ eventdoc" + i + " }}"; // Замените на соответствующую переменную или значение
+      row.appendChild(eventdocCell);
+
+      tableBody.appendChild(row);
+  }
+</script>
 </head><body>
   <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
     <span style="float: left">Наименование медицинской организации</span>Код формы по ОКУД _______________</div>
@@ -147,29 +170,6 @@
     <tbody id="eventTableBody"></tbody>
     </tbody>
   </table>
-  <script>
-    var numEvents = <?php echo $numEventsJson; ?>; // Получение значения $numEvents из файла php
-
-    // Генерация строк таблицы на основе значения numEvents
-    var tableBody = document.getElementById("eventTableBody");
-    for (var i = 1; i <= numEvents; i++) {
-        var row = document.createElement("tr");
-
-        var eventstartCell = document.createElement("td");
-        eventstartCell.textContent = "{{ eventstart" + i + " }}"; // Замените на соответствующую переменную или значение
-        row.appendChild(eventstartCell);
-
-        var eventCell = document.createElement("td");
-        eventCell.textContent = "{{ event" + i + " }}"; // Замените на соответствующую переменную или значение
-        row.appendChild(eventCell);
-
-        var eventdocCell = document.createElement("td");
-        eventdocCell.textContent = "{{ eventdoc" + i + " }}"; // Замените на соответствующую переменную или значение
-        row.appendChild(eventdocCell);
-
-        tableBody.appendChild(row);
-    }
-</script>
  <p> </p>
   </div>
   </body>
