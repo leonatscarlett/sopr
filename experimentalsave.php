@@ -23,16 +23,17 @@ $fieldName = mysqli_real_escape_string($con, $_POST['fieldName']);
 $fieldValue = mysqli_real_escape_string($con, $_POST['fieldValue']);
 
 // Проверяем, существует ли столбец с таким именем
-$query = "SELECT COUNT(*) AS columnCount FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'soprdb' AND TABLE_NAME = 'patientdb' AND COLUMN_NAME = '$fieldName'";
+$query = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'soprdb' AND TABLE_NAME = 'patientdb'";
 $result = $con->query($query);
-$row = $result->fetch_assoc();
-$columnCount = $row['columnCount'];
+$columns = array();
+while ($row = $result->fetch_assoc()) {
+    $columns[] = $row['COLUMN_NAME'];
+}
 
-if ($columnCount == 0) { // Если столбец не существует, добавляем его
+if (!in_array($fieldName, $columns)) { // Если столбец не существует, добавляем его
     // Вставляем новый столбец перед колонкой snils
     $alterQuery = "ALTER TABLE patientdb ADD COLUMN $fieldName TEXT DEFAULT NULL";
     $columnIndex = array_search('snils', $columns);
-
     if ($columnIndex !== false) {
         $alterQuery .= " AFTER `" . $columns[$columnIndex - 1] . "`";
     }
@@ -55,7 +56,7 @@ if (mysqli_num_rows($result) == 0) {
     $result = mysqli_query($con, $sql);
 } else {
     // Если запись уже есть, обновляем ее
-    $sql = "UPDATE patientdb SET `$fieldName` = '$fieldValue' WHERE snils = '$snils'";
+    $sql = "UPDATE patientdb SET $fieldName = '$fieldValue' WHERE snils = '$snils'";
     $result = mysqli_query($con, $sql);
 }
 
@@ -65,5 +66,5 @@ if ($result) {
     echo json_encode(array('error' => 'Ошибка сохранения данных: ' . mysqli_error($con)));
 }
 
-mysqli_close($con);  
+mysqli_close($con);
 ?>
