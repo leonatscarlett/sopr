@@ -6,11 +6,8 @@ $(document).ready(function() {
 });
 
 $(function() {
-  var eventTable = $('#eventTable');
-  
-  $('#snils').on('input', function() {
+    $('#snils').on('input', function() {
     var snils = $(this).val();
-    
     $.post('get_appointments.php', { snils: snils }, function(response) {
       var data = JSON.parse(response);
       // Заполнение остальных полей формы значениями из объекта data
@@ -80,6 +77,7 @@ $(function() {
       console.log("Form data loaded");
     });
   });
+
   $('#appointments input, #appointments select').on('input', function() {
     var fieldName = $(this).attr('id');
     var fieldValue = $(this).val();
@@ -142,6 +140,7 @@ $(function() {
     }, 500);
     }, delay);
     }
+    var eventTable = $('#eventTable');
       eventTable.empty();
       
       for (var i = 1; i <= Object.keys(data).length; i++) {
