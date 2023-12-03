@@ -137,51 +137,23 @@
   <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >19. Лечебно-профилактические мероприятия</div>
   <p> </p>
   <table id="eventTable" style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
-    <tr>
-      <th>Дата</th>
-      <th>Мероприятие</th>
-      <th>Доктор</th>
-    </tr>
-    <tr id="eventRow1">
-      <td><input type="date" name='eventstart1' id='eventstart1'></td>
-      <td id="event1aCell"><input type="text" name='event1' id='event1' style="width: 500px;">
-      </td>
-      <td><input type="text" name='eventdoc1' id='eventdoc1'></td>
-    </tr>
+    <thead>
+      <tr>
+        <th>Дата</th>
+        <th>Событие</th>
+        <th>Доктор</th>
+      </tr>
+    </thead>
+    <tbody>
+      <?php for ($i = 1; $i <= $numEvents; $i++) { ?>
+        <tr>
+          <td>{{ eventstart<?php echo $i; ?> }}</td>
+          <td>{{ event<?php echo $i; ?> }}</td>
+          <td>{{ eventdoc<?php echo $i; ?> }}</td>
+        </tr>
+      <?php } ?>
+    </tbody>
   </table>
- <script>
-$(function() {
-  // Получаем значение snils из атрибута data-snils элемента #snils
-  var snils = $("#snils").attr("data-snils");
-  
-  $('#snils').on('input', function() {
-    updateFormFields(snils);
-  });
-
-  function updateFormFields(snils) {
-    $.post('get_appointments.php', { snils: snils }, function(response) {
-      var data = JSON.parse(response);
-      var eventTable = $('#eventTable');
-      eventTable.empty();
-
-      for (var i = 1; i <= Object.keys(data).length; i++) {
-        var eventstart = data['eventstart' + i];
-        var event = data['event' + i];
-        var eventdoc = data['eventdoc' + i];
-
-        if (eventstart && event && eventdoc) {
-          var row = `<tr id="eventRow${i}">
-            <td><input type="date" name='eventstart${i}' id='eventstart${i}' value="{{${'eventstart' + i}}}"></td>
-            <td id="event${i}aCell"><input type="text" name='event${i}' id='event${i}' list="evento" style="width: 500px;" value="{{${'event' + i}}}"></td>
-            <td><input type="text" name='eventdoc${i}' id='eventdoc${i}' value="{{${'eventdoc' + i}}}"></td>
-          </tr>`;
-          eventTable.append(row);
-        }
-      }
-    });
-  }
-})
-</script>
 
  <p> </p>
   </div>
