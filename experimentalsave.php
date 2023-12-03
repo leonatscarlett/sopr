@@ -32,19 +32,12 @@ $columns = array();
 
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
-        $columns[] = $row['Field'];
+        $columns[] = $row[$fieldName];
     }
 }
-
-if (in_array('snils', $columns)) {
-    $columnIndex = array_search('snils', $columns);
-    
     // Вставляем новый столбец перед колонкой snils
     $alterQuery = "ALTER TABLE patientdb ADD COLUMN `$fieldName` TEXT DEFAULT NULL AFTER `" . $columns[$columnIndex - 1] . "`";
-} else {
-    // Если колонки snils нет, просто добавляем новый столбец в конец
-    $alterQuery = "ALTER TABLE patientdb ADD COLUMN `$fieldName` TEXT DEFAULT NULL";
-}
+
 
 $con->query($alterQuery) === TRUE;
 
