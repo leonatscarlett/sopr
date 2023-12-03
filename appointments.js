@@ -119,7 +119,7 @@ $(function() {
     });
   });
   
-  $('#appointments input, #appointments select, #appointments #eventTable input').on('input', function() {
+  $('#appointments input, #appointments select, #appointments #eventTable #eventRow1 input').on('input', function() {
     var fieldName = $(this).attr('id');
     var fieldValue = $(this).val();
     saveData(fieldName, fieldValue);
