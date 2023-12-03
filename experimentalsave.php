@@ -23,21 +23,24 @@ $fieldName = mysqli_real_escape_string($con, $_POST['fieldName']);
 $fieldValue = mysqli_real_escape_string($con, $_POST['fieldValue']);
 
 // Проверяем, существует ли столбец с таким именем
-$query = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'soprdb' AND TABLE_NAME = 'patientdb'";
+$query = "SHOW COLUMNS FROM patientdb LIKE '$fieldName'";
 $result = $con->query($query);
-$columns = array();
-while ($row = $result->fetch_assoc()) {
-    $columns[] = $row['COLUMN_NAME'];
-}
+$columnExists = mysqli_num_rows($result) > 0;
 
-if (!in_array($fieldName, $columns)) { // Если столбец не существует, добавляем его
-    // Вставляем новый столбец перед колонкой snils
-    $alterQuery = "ALTER TABLE patientdb ADD COLUMN $fieldName TEXT DEFAULT NULL";
-    $columnIndex = array_search('snils', $columns);
-    if ($columnIndex !== false) {
-        $alterQuery .= " AFTER `" . $columns[$columnIndex - 1] . "`";
+if (!$columnExists) { // Если столбец не существует, добавляем его
+    // Получаем список столбцов таблицы patientdb
+    $query = "SHOW COLUMNS FROM patientdb";
+    $result = $con->query($query);
+    $columns = [];
+    while ($row = $result->fetch_assoc()) {
+        $columns[] = $row['Field'];
     }
-
+    // Находим индекс столбца snils
+    $snilsIndex = array_search('snils', $columns);
+    // Вставляем новый столбец перед столбцом snils
+    array_splice($columns, $snilsIndex, 0, $fieldName);
+    $alterQuery = "ALTER TABLE patientdb " . implode(', ADD COLUMN ', $columns) . " TEXT DEFAULT NULL";
+    
     if ($con->query($alterQuery) === TRUE) {
         echo "Столбец успешно добавлен.";
     } else {
