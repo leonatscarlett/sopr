@@ -115,6 +115,12 @@ $(function() {
             <td><input type="text" name='eventdoc${i}' id='eventdoc${i}' value="${eventdoc}"></td>
           </tr>`;
           eventTable.append(row);
+          // Обновление максимального значения идентификатора строки
+          if (i > maxRowId) {
+            maxRowId = i;
+
+          
+          }
         }
       }
     });
