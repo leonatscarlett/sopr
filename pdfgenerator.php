@@ -9,7 +9,7 @@ use Dompdf\Options;
 $options = new Options;
 $options->setChroot(__DIR__);
 $options->setIsRemoteEnabled(true);
-
+$options->set('isJavascriptEnabled', TRUE);
 $options = new Options();
 $dompdf = new Dompdf($options);
 
