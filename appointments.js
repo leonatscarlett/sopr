@@ -91,6 +91,7 @@ $(function() {
       $('#diagchform3').val(data.diagchform3);
       $('#diagchicd3').val(data.diagchicd3);
       $('#diagchdoctor3').val(data.diagchdoctor3);
+      $('complimentarydis').val(data.complimentarydis);
       console.log("Form data loaded");
       eventTable.empty();
       
@@ -119,7 +120,7 @@ $(function() {
     });
   });
   
-  $('#appointments input, #appointments select, #appointments #eventTable #eventRow1 input').on('input', function() {
+  $('#appointments input, #appointments select').on('input', function() {
     var fieldName = $(this).attr('id');
     var fieldValue = $(this).val();
     saveData(fieldName, fieldValue);
