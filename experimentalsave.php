@@ -33,6 +33,7 @@ if ($result->num_rows > 0) {
     }
 }
     // Вставляем новый столбец перед колонкой snils
+    $columnIndex = array_search('snils', $columns);
     $alterQuery = "ALTER TABLE patientdb ADD COLUMN `$fieldName` TEXT DEFAULT NULL AFTER `" . $columns[$columnIndex - 1] . "`";
 
 
