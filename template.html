@@ -136,58 +136,52 @@
   <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: {{ complimentarydis }}</div></br>
   <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >19. Лечебно-профилактические мероприятия</div>
   <p> </p>
- 
-<table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
-   <tr style="border:1px solid black;">
-      <td style="border-right:1px solid black;border-bottom:1px solid black;width:10%;">№ п/п</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;width:40%;">Мероприятия</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;width:10%;">Дата начала</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;width:10%;">Дата окончания</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;width:15%;">Отметка о выполнении</td>
-      <td style="border-bottom:1px solid black;width:15%;">ФИО врача</td>
-   </tr>
-   <tr style="border:1px solid black;">
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">1</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event1 }}</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event1start }}</td>
-<td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event1stop }}</td>
-<td style="border-right:1px solid black;border-bottom:1px solid black;">{{ finmark1 }}</td>
-      <td style="border-bottom:1px solid black;">{{ eventdoc1 }}</td>
-   </tr>
-   <tr style="border:1px solid black;">
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">2</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event2 }}</td>
-<td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event2start }}</td>
-<td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event2stop }}</td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ finmark2 }}</td>
-      <td style="border-bottom:1px solid black;">{{ eventdoc2 }}</td>
-   </tr>
-   <tr style="border:1px solid black;">
-      <td style="border-right:1px solid black;">3</td>
-      <td style="border-right:1px solid black;">{{ event3 }}</td>
-<td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event3start }}</td>
-<td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event3stop }}</td>
-      <td style="border-right:1px solid black;">{{ finmark3 }}</td>
-      <td>{{ eventdoc3 }}</td>
-   </tr>
-   <tr style="border:1px solid black;">
-        <td style="border-right:1px solid black;">4</td>
-        <td style="border-right:1px solid black;">{{ event4 }}</td>
-  <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event4start }}</td>
-  <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event4stop }}</td>
-        <td style="border-right:1px solid black;">{{ finmark4 }}</td>
-        <td>{{ eventdoc4 }}</td>
-     </tr>
-     <tr style="border:1px solid black;">
-          <td style="border-right:1px solid black;">5</td>
-          <td style="border-right:1px solid black;">{{ event5 }}</td>
-    <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event5start }}</td>
-    <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ event5stop }}</td>
-          <td style="border-right:1px solid black;">{{ finmark5 }}</td>
-          <td>{{ eventdoc5 }}</td>
-       </tr>
-</table>
+  <table id="eventTable">
+    <tr>
+      <th>Дата</th>
+      <th>Мероприятие</th>
+      <th>Доктор</th>
+    </tr>
+    <tr id="eventRow1">
+      <td><input type="date" name='eventstart1' id='eventstart1'></td>
+      <td id="event1aCell"><input type="text" name='event1' id='event1' style="width: 500px;">
+      </td>
+      <td><input type="text" name='eventdoc1' id='eventdoc1'></td>
+    </tr>
+  </table>
+ <script>
+$(function() {
+  // Получаем значение snils из атрибута data-snils элемента #snils
+  var snils = $("#snils").attr("data-snils");
+  
+  $('#snils').on('input', function() {
+    updateFormFields(snils);
+  });
 
+  function updateFormFields(snils) {
+    $.post('get_appointments.php', { snils: snils }, function(response) {
+      var data = JSON.parse(response);
+      var eventTable = $('#eventTable');
+      eventTable.empty();
+
+      for (var i = 1; i <= Object.keys(data).length; i++) {
+        var eventstart = data['eventstart' + i];
+        var event = data['event' + i];
+        var eventdoc = data['eventdoc' + i];
+
+        if (eventstart && event && eventdoc) {
+          var row = `<tr id="eventRow${i}">
+            <td><input type="date" name='eventstart${i}' id='eventstart${i}' value="{{${'eventstart' + i}}}"></td>
+            <td id="event${i}aCell"><input type="text" name='event${i}' id='event${i}' list="evento" style="width: 500px;" value="{{${'event' + i}}}"></td>
+            <td><input type="text" name='eventdoc${i}' id='eventdoc${i}' value="{{${'eventdoc' + i}}}"></td>
+          </tr>`;
+          eventTable.append(row);
+        }
+      }
+    });
+  }
+})
+</script>
 
  <p> </p>
   </div>

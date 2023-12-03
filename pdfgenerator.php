@@ -34,6 +34,7 @@ $snils = mysqli_real_escape_string($con_str, $_REQUEST['snils']);
 $result=mysqli_query($con_str, "SELECT *  FROM `soprdb`.`patientdb` WHERE snils= '$snils'");
 /* Передаем данные из БД. Присваиваем им переменные. */  
 $row = mysqli_fetch_array($result);
+$id = $row['id'];
 $clinicname = $row['clinicname'];
 $diagnosis = $row['diagnosis'];
 $icd10 = $row['icd10'];
@@ -100,34 +101,26 @@ $diagchicd3 = $row['diagchicd3'];
 $diagchdoctor3 = $row['diagchdoctor3'];
 $complimentarydis = $row['complimentarydis'];
 $event1 = $row['event1'];
-$event1start = $row['event1start'];
-$event1stop = $row['event1stop'];
-$finmark1 = $row['finmark1'];
+$eventstart1 = $row['eventstart1'];
 $eventdoc1 = $row['eventdoc1'];
 $event2 = $row['event2'];
-$event2start = $row['event2start'];
-$event2stop = $row['event2stop'];
-$finmark2 = $row['finmark2'];
+$eventstart2 = $row['eventstart2'];
 $eventdoc2 = $row['eventdoc2'];
 $event3 = $row['event3'];
-$event3start = $row['event3start'];
-$event3stop = $row['event3stop'];
-$finmark3 = $row['finmark3'];
+$eventstart3 = $row['eventstart3'];
 $eventdoc3 = $row['eventdoc3'];
 $event4 = $row['event4'];
-$event4start = $row['event4start'];
-$event4stop = $row['event4stop'];
-$finmark4 = $row['finmark4'];
+$eventstart4 = $row['eventstart4'];
 $eventdoc4 = $row['eventdoc4'];
 $event5 = $row['event5'];
-$event5start = $row['event5start'];
-$event5stop = $row['event5stop'];
-$finmark5 = $row['finmark5'];
+$eventstart5 = $row['eventstart5'];
 $eventdoc5 = $row['eventdoc5'];
 $snils = $row['snils'];
+// Выводим значение snils в качестве атрибута data-snils элемента #snils
+echo '<script>$("#snils").attr("data-snils", "'. $snils .'");</script>';
 /**Подставляем нужные данные в template.html */
 $html = file_get_contents("template.html");
-$html = str_replace(["{{ clinicname }}", "{{ diagnosis }}", "{{ icd10 }}", "{{ dateoffilling }}", "{{ specialtyofdoctor }}", "{{ doctorname }}", "{{ dateofdiagnosis }}", "{{ primarydiagnosis }}", "{{ typeoffinding }}", "{{ startdispanser }}", "{{ stopdispanser }}", "{{ stopreason }}", "{{ patientname }}", "{{ sex }}", "{{ dob }}", "{{ regsubj }}", "{{ regstate }}", "{{ city }}", "{{ county }}", "{{ street }}", "{{ house }}", "{{ flat }}", "{{ phone }}", "{{ lgota }}", "{{ appoint1 }}", "{{ came1 }}", "{{ appoint2 }}", "{{ came2 }}", "{{ appoint3 }}", "{{ came3 }}", "{{ appoint4 }}", "{{ came4 }}", "{{ appoint5 }}", "{{ came5 }}", "{{ appoint6 }}", "{{ came6 }}", "{{ appoint7 }}", "{{ came7 }}", "{{ appoint8 }}", "{{ came8 }}", "{{ appoint9 }}", "{{ came9 }}", "{{ appoint10 }}", "{{ came10 }}", "{{ appoint11 }}", "{{ came11 }}", "{{ appoint12 }}", "{{ came12 }}", "{{ appoint13 }}", "{{ came13 }}", "{{ appoint14 }}", "{{ came14 }}", "{{ diagchdate1 }}", "{{ diagchform1 }}", "{{ diagchicd1 }}", "{{ diagchdoctor1 }}", "{{ diagchdate2 }}", "{{ diagchform2 }}", "{{ diagchicd2 }}", "{{ diagchdoctor2 }}", "{{ diagchdate3 }}", "{{ diagchform3 }}", "{{ diagchicd3 }}", "{{ diagchdoctor3 }}", "{{ complimentarydis }}", "{{ event1 }}", "{{ event1start }}", "{{ event1stop }}", "{{ finmark1 }}", "{{ eventdoc1 }}", "{{ event2 }}", "{{ event2start }}", "{{ event2stop }}", "{{ finmark2 }}", "{{ eventdoc2 }}", "{{ event3 }}", "{{ event3start }}", "{{ event3stop }}", "{{ finmark3 }}", "{{ eventdoc3 }}", "{{ event4 }}", "{{ event4start }}", "{{ event4stop }}", "{{ finmark4 }}", "{{ eventdoc4 }}", "{{ event5 }}", "{{ event5start }}", "{{ event5stop }}", "{{ finmark5 }}", "{{ eventdoc5 }}"], [$clinicname, $diagnosis, $icd10, $dateoffilling, $specialtyofdoctor, $doctorname, $dateofdiagnosis, $primarydiagnosis, $typeoffinding, $startdispanser, $stopdispanser, $stopreason, $patientname, $sex, $dob, $regsubj, $regstate, $city, $county, $street, $house, $flat, $phone, $lgota, $appoint1, $came1, $appoint2, $came2, $appoint3, $came3, $appoint4, $came4, $appoint5, $came5, $appoint6, $came6, $appoint7, $came7, $appoint8, $came8, $appoint9, $came9, $appoint10, $came10, $appoint11, $came11, $appoint12, $came12, $appoint13, $came13, $appoint14, $came14, $diagchdate1, $diagchform1, $diagchicd1, $diagchdoctor1, $diagchdate2, $diagchform2, $diagchicd2, $diagchdoctor2, $diagchdate3, $diagchform3, $diagchicd3, $diagchdoctor3, $complimentarydis, $event1, $event1start, $event1stop, $finmark1, $eventdoc1, $event2, $event2start, $event2stop, $finmark2, $eventdoc2, $event3, $event3start, $event3stop, $finmark3, $eventdoc3, $event4, $event4start, $event4stop, $finmark4, $eventdoc4, $event5, $event5start, $event5stop, $finmark5, $eventdoc5], $html);
+$html = str_replace(["{{ clinicname }}", "{{ diagnosis }}", "{{ icd10 }}", "{{ dateoffilling }}", "{{ specialtyofdoctor }}", "{{ doctorname }}", "{{ dateofdiagnosis }}", "{{ primarydiagnosis }}", "{{ typeoffinding }}", "{{ startdispanser }}", "{{ stopdispanser }}", "{{ stopreason }}", "{{ patientname }}", "{{ sex }}", "{{ dob }}", "{{ regsubj }}", "{{ regstate }}", "{{ city }}", "{{ county }}", "{{ street }}", "{{ house }}", "{{ flat }}", "{{ phone }}", "{{ lgota }}", "{{ appoint1 }}", "{{ came1 }}", "{{ appoint2 }}", "{{ came2 }}", "{{ appoint3 }}", "{{ came3 }}", "{{ appoint4 }}", "{{ came4 }}", "{{ appoint5 }}", "{{ came5 }}", "{{ appoint6 }}", "{{ came6 }}", "{{ appoint7 }}", "{{ came7 }}", "{{ appoint8 }}", "{{ came8 }}", "{{ appoint9 }}", "{{ came9 }}", "{{ appoint10 }}", "{{ came10 }}", "{{ appoint11 }}", "{{ came11 }}", "{{ appoint12 }}", "{{ came12 }}", "{{ appoint13 }}", "{{ came13 }}", "{{ appoint14 }}", "{{ came14 }}", "{{ diagchdate1 }}", "{{ diagchform1 }}", "{{ diagchicd1 }}", "{{ diagchdoctor1 }}", "{{ diagchdate2 }}", "{{ diagchform2 }}", "{{ diagchicd2 }}", "{{ diagchdoctor2 }}", "{{ diagchdate3 }}", "{{ diagchform3 }}", "{{ diagchicd3 }}", "{{ diagchdoctor3 }}", "{{ complimentarydis }}", "{{ event1 }}", "{{ eventstart1 }}", "{{ eventdoc1 }}", "{{ event2 }}", "{{ eventstart2 }}", "{{ eventdoc2 }}", "{{ event3 }}", "{{ eventstart3 }}", "{{ eventdoc3 }}", "{{ event4 }}", "{{ eventstart4 }}", "{{ eventdoc4 }}", "{{ event5 }}", "{{ eventstart5 }}", "{{ eventdoc5 }}"], [$clinicname, $diagnosis, $icd10, $dateoffilling, $specialtyofdoctor, $doctorname, $dateofdiagnosis, $primarydiagnosis, $typeoffinding, $startdispanser, $stopdispanser, $stopreason, $patientname, $sex, $dob, $regsubj, $regstate, $city, $county, $street, $house, $flat, $phone, $lgota, $appoint1, $came1, $appoint2, $came2, $appoint3, $came3, $appoint4, $came4, $appoint5, $came5, $appoint6, $came6, $appoint7, $came7, $appoint8, $came8, $appoint9, $came9, $appoint10, $came10, $appoint11, $came11, $appoint12, $came12, $appoint13, $came13, $appoint14, $came14, $diagchdate1, $diagchform1, $diagchicd1, $diagchdoctor1, $diagchdate2, $diagchform2, $diagchicd2, $diagchdoctor2, $diagchdate3, $diagchform3, $diagchicd3, $diagchdoctor3, $complimentarydis, $event1, $eventstart1, $eventdoc1, $event2, $eventstart2, $eventdoc2, $event3, $eventstart3, $eventdoc3, $event4, $eventstart4, $eventdoc4, $event5, $eventstart5, $eventdoc5], $html);
 $dompdf->loadHtml($html);
 
 
