@@ -21,6 +21,8 @@ $dompdf->setPaper("A4", "portrait");
 
 
 $templateFile = 'templated.html';
+$template = $_POST['template'];
+echo $template;
 file_put_contents($templateFile, $_POST['template']);
 /*Открываем подключение к SQL. Подключаемся по адресу localhost с именем пользователя и паролем в заданную БД*/
 $con_str=mysqli_connect('localhost', 'collector', 'connector', 'soprdb');
