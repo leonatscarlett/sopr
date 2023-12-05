@@ -151,7 +151,7 @@
     });
 
         // Замена полей input в eventtable
-        var inputevent = document.querySelectorAll('#eventTable input');
+        var inputsevent = document.querySelectorAll('#eventTable input');
     inputsevent.forEach(function(inputevent) {
       var inputeventId = inputevent.getAttribute('id');
       template = template.replace(new RegExp('<input[^>]*type="date"[^>]*id="' + inputeventId + '"[^>]*>'), '{{ ' + inputeventId + ' }}');
