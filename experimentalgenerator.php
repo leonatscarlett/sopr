@@ -123,22 +123,8 @@ $snils = $row['snils'];
 $stmt = "SHOW COLUMNS FROM your_table_name LIKE 'event%'";
 $result = $con_str->query($stmt);
 
-$maxEventNumber = 0; // Переменная для хранения максимального числа из названия столбца
-
-if ($result->num_rows > 0) {
-    while ($row = $result->fetch_assoc()) {
-        preg_match('/\d+/', $row["Field"], $matches);
-        $eventNumber = (int) $matches[0];
-        if ($eventNumber > $maxEventNumber) {
-            $maxEventNumber = $eventNumber;
-        }
-    }
-}
-
-$numEvents = $maxEventNumber;
-$numEventsJson = json_encode($numEvents);
 /**Подставляем нужные данные в template.html */
-$html = file_get_contents($templateFile);
+$html = file_get_contents('templated.html');
 $html = str_replace(["{{ clinicname }}", "{{ diagnosis }}", "{{ icd10 }}", "{{ dateoffilling }}", "{{ specialtyofdoctor }}", "{{ doctorname }}", "{{ dateofdiagnosis }}", "{{ primarydiagnosis }}", "{{ typeoffinding }}", "{{ startdispanser }}", "{{ stopdispanser }}", "{{ stopreason }}", "{{ patientname }}", "{{ sex }}", "{{ dob }}", "{{ regsubj }}", "{{ regstate }}", "{{ city }}", "{{ county }}", "{{ street }}", "{{ house }}", "{{ flat }}", "{{ phone }}", "{{ lgota }}", "{{ appoint1 }}", "{{ came1 }}", "{{ appoint2 }}", "{{ came2 }}", "{{ appoint3 }}", "{{ came3 }}", "{{ appoint4 }}", "{{ came4 }}", "{{ appoint5 }}", "{{ came5 }}", "{{ appoint6 }}", "{{ came6 }}", "{{ appoint7 }}", "{{ came7 }}", "{{ appoint8 }}", "{{ came8 }}", "{{ appoint9 }}", "{{ came9 }}", "{{ appoint10 }}", "{{ came10 }}", "{{ appoint11 }}", "{{ came11 }}", "{{ appoint12 }}", "{{ came12 }}", "{{ appoint13 }}", "{{ came13 }}", "{{ appoint14 }}", "{{ came14 }}", "{{ diagchdate1 }}", "{{ diagchform1 }}", "{{ diagchicd1 }}", "{{ diagchdoctor1 }}", "{{ diagchdate2 }}", "{{ diagchform2 }}", "{{ diagchicd2 }}", "{{ diagchdoctor2 }}", "{{ diagchdate3 }}", "{{ diagchform3 }}", "{{ diagchicd3 }}", "{{ diagchdoctor3 }}", "{{ complimentarydis }}", "{{ event1 }}", "{{ eventstart1 }}", "{{ eventdoc1 }}", "{{ event2 }}", "{{ eventstart2 }}", "{{ eventdoc2 }}", "{{ event3 }}", "{{ eventstart3 }}", "{{ eventdoc3 }}", "{{ event4 }}", "{{ eventstart4 }}", "{{ eventdoc4 }}", "{{ event5 }}", "{{ eventstart5 }}", "{{ eventdoc5 }}"], [$clinicname, $diagnosis, $icd10, $dateoffilling, $specialtyofdoctor, $doctorname, $dateofdiagnosis, $primarydiagnosis, $typeoffinding, $startdispanser, $stopdispanser, $stopreason, $patientname, $sex, $dob, $regsubj, $regstate, $city, $county, $street, $house, $flat, $phone, $lgota, $appoint1, $came1, $appoint2, $came2, $appoint3, $came3, $appoint4, $came4, $appoint5, $came5, $appoint6, $came6, $appoint7, $came7, $appoint8, $came8, $appoint9, $came9, $appoint10, $came10, $appoint11, $came11, $appoint12, $came12, $appoint13, $came13, $appoint14, $came14, $diagchdate1, $diagchform1, $diagchicd1, $diagchdoctor1, $diagchdate2, $diagchform2, $diagchicd2, $diagchdoctor2, $diagchdate3, $diagchform3, $diagchicd3, $diagchdoctor3, $complimentarydis, $event1, $eventstart1, $eventdoc1, $event2, $eventstart2, $eventdoc2, $event3, $eventstart3, $eventdoc3, $event4, $eventstart4, $eventdoc4, $event5, $eventstart5, $eventdoc5], $html);
 $dompdf->loadHtml($html);
 
