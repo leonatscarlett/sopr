@@ -143,6 +143,20 @@
       template = template.replace(new RegExp('<input[^>]*type="date"[^>]*id="' + dateId + '"[^>]*>'), '{{ ' + dateId + ' }}');
     });
   
+        // Замена полей date в eventTable
+        var datesevent = document.querySelectorAll('#eventTable input[type="date"]');
+    datesevent.forEach(function(dateevent) {
+      var dateeventId = dateevent.getAttribute('id');
+      template = template.replace(new RegExp('<input[^>]*type="date"[^>]*id="' + dateeventId + '"[^>]*>'), '{{ ' + dateeventId + ' }}');
+    });
+
+        // Замена полей input в eventtable
+        var inputevent = document.querySelectorAll('#eventTable input');
+    inputsevent.forEach(function(inputevent) {
+      var inputeventId = inputevent.getAttribute('id');
+      template = template.replace(new RegExp('<input[^>]*type="date"[^>]*id="' + inputeventId + '"[^>]*>'), '{{ ' + inputeventId + ' }}');
+    });
+
     // Отправка шаблона на сервер и вызов pdfgenerator.php
     var formInput = document.getElementById("snils").value; // Получение значения поля snils из формы
     var xhr = new XMLHttpRequest();
