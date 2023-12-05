@@ -1,5 +1,5 @@
 <?php
-$templateFile = '/var/www/sopr/templating.html';
+$templateFile = 'templating.html';
 $template = $_POST['template'];
 $snils = $_POST['snils'];
 echo $template;

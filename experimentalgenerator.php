@@ -112,9 +112,6 @@ $event5 = $row['event5'];
 $eventstart5 = $row['eventstart5'];
 $eventdoc5 = $row['eventdoc5'];
 $snils = $row['snils'];
-// Считаем столбцы
-$stmt = "SHOW COLUMNS FROM your_table_name LIKE 'event%'";
-$result = $con_str->query($stmt);
 
 /**Подставляем нужные данные в template.html */
 $html = file_get_contents('templating.html');
