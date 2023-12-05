@@ -1,12 +1,5 @@
 <?php
-require __DIR__ . "/vendor/autoload.php";
-
-$templateFile = '/var/www/sopr/templating.html';
-$template = $_POST['template'];
-echo $template;
-file_put_contents($templateFile, $_POST['template'], LOCK_EX);
-
-use Dompdf\Dompdf;
+require __DIR__ . "/vendor/autoload.php";use Dompdf\Dompdf;
 use Dompdf\Options;
 /**
  * Настройка модуля DomPDF. Настройка корневой папки.
@@ -31,7 +24,7 @@ if (!$con_str) {
     die('Internal server error');
 }  
 /* Берем со страницы формы запроса переменные по запросу. Придаем им нужное название для дальнейшего использования. */
-$snils = mysqli_real_escape_string($con_str, $_POST['snils']); 
+$snils = $argv[1]
 /* Выбираем из БД данные, соответствующие по заданному параметру переменным, введенным ранее.
 Названия переменных могут быть произвольными.  */
 $result=mysqli_query($con_str, "SELECT *  FROM `soprdb`.`patientdb` WHERE snils= '$snils'");
@@ -135,5 +128,4 @@ $dompdf->addInfo("Title", "$patientname");
 
 /**Отправка PDF в браузер для сохранения или печати. Имя соответствует ФИО пациента. */
 $dompdf->stream("$patientname.pdf", ["Attachment" => 0]);
-
 ?>

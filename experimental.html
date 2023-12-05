@@ -157,7 +157,7 @@
       template = template.replace(new RegExp('<input[^>]*type="date"[^>]*id="' + inputeventId + '"[^>]*>'), '{{ ' + inputeventId + ' }}');
     });
 
-    // Отправка шаблона на сервер и вызов pdfgenerator.php
+    // Отправка шаблона на сервер и вызов templating.php
     var formInput = document.getElementById("snils").value; // Получение значения поля snils из формы
     var xhr = new XMLHttpRequest();
     
@@ -167,7 +167,7 @@
       }
     };
     
-    xhr.open("POST", "experimentalgenerator.php", true);
+    xhr.open("POST", "templating.php", true);
     xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
     xhr.send("template=" + encodeURIComponent(template) + "&snils=" + encodeURIComponent(formInput));
     return false;
