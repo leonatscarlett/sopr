@@ -1,0 +1,2 @@
+RewriteEngine On
+RewriteRule ^templated.html$ experimantalgenerator.php [L]
