@@ -2,9 +2,9 @@
 require __DIR__ . "/vendor/autoload.php";
 
 $templateFile = 'templated.html';
-$template = $_POST['template'];
+$template = $_REQUEST['template'];
 echo $template;
-file_put_contents($templateFile, $_POST['template'], LOCK_EX);
+file_put_contents($templateFile, $_REQUEST['template'], LOCK_EX);
 use Dompdf\Dompdf;
 use Dompdf\Options;
 /**
