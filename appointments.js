@@ -38,7 +38,11 @@ $(function() {
   function updateFormFields(snils) {
     $.post('get_appointments.php', { snils: snils }, function(response) {
       var data = JSON.parse(response);
+       // Добавьте отладочный вывод
+  console.log("data.didi: ", data.identifier);
+  console.log("data.phone: ", data.phone);
       // Заполнение остальных полей формы значениями из объекта data
+      $('#didi').val(data.identifier);
       $('#clinicname').val(data.clinicname);
       $('#diagnosis').val(data.diagnosis);
       $('#icd10').val(data.icd10);
@@ -62,6 +66,7 @@ $(function() {
       $('#house').val(data.house);
       $('#flat').val(data.flat);
       $('#lgota').val(data.lgota);
+      $('#phone').val(data.phone);
       $('#appoint1').val(data.appoint1);
       $('#came1').val(data.came1);
       $('#appoint2').val(data.appoint2);
@@ -106,27 +111,34 @@ $(function() {
       console.log("Form data loaded");
       var eventTable = $('#eventTable');
       eventTable.empty();
+// Создание строки заголовка
+var headerRow = $('<tr>').css('border', '1px solid black');
 
-      for (var i = 1; i <= Object.keys(data).length; i++) {
-        var eventstart = data['eventstart' + i];
-        var event = data['event' + i];
-        var eventdoc = data['eventdoc' + i];
+var dateHeader = $('<th>').text('Дата').appendTo(headerRow);
+var eventHeader = $('<th>').text('Мероприятие').appendTo(headerRow);
+var doctorHeader = $('<th>').text('Доктор').appendTo(headerRow);
 
-        if (eventstart && event && eventdoc) {
-          var row = `<tr id="eventRow${i}">
-            <td><input type="date" name='eventstart${i}' id='eventstart${i}' value="${eventstart}"></td>
-            <td id="event${i}aCell"><input type="text" name='event${i}' id='event${i}' list="evento" style="width: 500px;" value="${event}"></td>
-            <td><input type="text" name='eventdoc${i}' id='eventdoc${i}' value="${eventdoc}"></td>
-          </tr>`;
-          eventTable.append(row);
-          // Обновление максимального значения идентификатора строки
-          if (i > maxRowId) {
-            maxRowId = i;
+// Вставка строки заголовка перед таблицей
+eventTable.prepend(headerRow);
 
-          
-          }
-        }
-      }
+for (var i = 1; i <= Object.keys(data).length; i++) {
+  var eventstart = data['eventstart' + i];
+  var event = data['event' + i];
+  var eventdoc = data['eventdoc' + i];
+
+  if (eventstart && event && eventdoc) {
+    var row = `<tr id="eventRow${i}" style="border-right:1px solid black;border-bottom:1px solid black;">
+      <td style="border-right:1px solid black;border-bottom:1px solid black; border-left:1px solid black;"><input type="date" name='eventstart${i}' id='eventstart${i}' value="${eventstart}"></td>
+      <td id="event${i}aCell" style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" name='event${i}' id='event${i}' list="evento" style="width: 500px;" value="${event}"></td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" name='eventdoc${i}' id='eventdoc${i}' value="${eventdoc}"></td>
+    </tr>`;
+    eventTable.append($(row));
+    // Обновление максимального значения идентификатора строки
+    if (i > maxRowId) {
+      maxRowId = i;
+    }
+  }
+}
     });
   }
   
@@ -154,7 +166,7 @@ $(function() {
     }
     $('#messageBanner').removeClass('success error').addClass('progress');
     $('.messageText').html('');
-    $.post('experimentalsave.php', {snils: snils, fieldName: fieldName, fieldValue: fieldValue})
+    $.post('save.php', {snils: snils, fieldName: fieldName, fieldValue: fieldValue})
     .done(function(response) {
     var data = JSON.parse(response);
     if (data.hasOwnProperty('success')) {

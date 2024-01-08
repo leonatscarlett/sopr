@@ -1,0 +1,449 @@
+<html><head>
+        <meta charset="UTF-8">
+        <title>Форма заполнения дат визитов</title>
+          <!-- Link to jQuery library -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+    <!-- Link to jQueryUI library -->
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+      <!-- Link to stylesheet for jQueryUI -->
+      <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
+        <script src="appointments.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="snilscheck.js"></script>
+        <style type="text/css">
+          .s_1 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 8pt; }
+          .s_2 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 10pt; }
+          .s_3 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10pt; }
+          .s_16 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10pt; }
+          .messageIcon {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+    background-color: #ccc;
+  }
+  #messageBanner {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #messageBanner .messageIcon {
+    width: 20px;
+    height: 20px;
+    margin-right: 16px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+    background-color: #ccc;
+  }
+
+  #messageBanner .messageText {
+    font-size: 16px;
+    font-weight: 500;
+    flex-grow: 1;
+    text-align: right;
+  }
+
+  #messageBanner.success {
+    background-color: #e3f5e3;
+  }
+
+  #messageBanner.success .messageIcon {
+    background-image: url('img/green-check.png');
+    background-color: #8bc34a;
+  }
+
+  #messageBanner.success .messageText {
+    color: #000000;
+  }
+
+  #messageBanner.error {
+    background-color: #ffe4e4;
+  }
+
+  #messageBanner.error .messageIcon {
+    background-image: url('img/red-cross.png');
+    background-color: #ff5252;
+  }
+
+  #messageBanner.error .messageText {
+    color: #000000;
+  }
+
+  #messageBanner.show {
+    animation: slide-down 0.5s ease forwards;
+  }
+
+  #messageBanner.hide {
+    animation: slide-up 0.5s ease forwards;
+  }
+
+  @keyframes slide-down {
+    0% {
+      bottom: -50px;
+      opacity: 0;
+    }
+    100% {
+      bottom: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    0% {
+      bottom: 0;
+      opacity: 1;
+    }
+    100% {
+      bottom: -50px;
+      opacity: 0;
+    }
+  }
+          </style>
+    </head>
+    <body>
+
+
+
+
+
+
+        <form id="appointments" name="appointments" method="POST">
+          <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman">  
+              <span style="float: left">Наименование медицинской организации</span></div>
+            <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman">  
+              <span style="float: left">{{ clinicname }}</span></div>
+            <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman">  
+              <span style="float: left">____________________________________</span>Медицинская документация</div>
+            <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman">  
+              <span style="float: left">                                                                                 </span></div>
+            <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman">  
+              <span style="float: left">Адрес</span></div>
+            <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman">  
+              <span style="float: left">____________________________________</span></div>
+            <p> </p>
+            <div style="width: 100%; height: 30px; text-align: center; font-family: Times New Roman">КОНТРОЛЬНАЯ КАРТА</div>
+            <div style="width: 100%; height: 30px; text-align: center; font-family: Times New Roman">ДИСПАНСЕРНОГО НАБЛЮДЕНИЯ N {{ didi }}</div>
+            <p> </p>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">1. Диагноз заболевания, по поводу которого пациент подлежит диспансерному наблюдению: {{ diagnosis }} </div><br>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">Код по МКБ-10: {{ icd10 }}</div>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">2. Дата заполнения карты: {{ dateoffilling }}</div>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">3. Специальность врача: {{ specialtyofdoctor }}
+              <datalist id="specialtyofdocto">
+                                                                    </datalist></div> 
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">4. ФИО врача: {{ doctorname }}</div>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">5. Дата установления диагноза: {{ dateofdiagnosis }} 6. Диагноз установлен: {{ primarydiagnosis }}</div>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">7. Заболевание выявлено при: {{ typeoffinding }}</div>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">8. Дата начала диспансерного наблюдения: {{ startdispanser }} 9. Дата прекращения диспансерного наблюдения: {{ stopdispanser }}</div><br>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">10. Причины прекращения диспансерного наблюдения: {{ stopreason }}</div><br>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">11. Фамилия, имя, отчество пациента: {{ patientname }}</div>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">12. Пол: {{ sex }} 13. Дата рождения: {{ dob }}</div>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">14. Место регистрации: субъект Российской Федерации: {{ regsubj }}
+              <datalist id="regsub">
+                                                                                                                                                                                      </datalist></div>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">район: {{ regstate }}
+              <datalist id="regstat">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </datalist> город: {{ city }} населенный пункт: {{ county }} </div>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">улица: {{ street }} дом: {{ house }} квартира: {{ flat }} тел. {{ phone }}</div>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">15. Код категории льготы: {{ lgota }}
+          </div>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">16. Контроль посещений:</div>
+            <p> </p>
+            <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
+              <tbody><tr style="border:1px solid black;">
+                <td colspan="8" style="text-align:center;">Даты посещений</td>
+              </tr>
+              <tr style="border:1px solid black;">
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Назначено явиться</td>
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint1 }}</td>
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint2 }}</td>
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint3 }}</td>
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint4 }}</td>
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint5 }}</td>
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint6 }}</td>
+                <td style="border-bottom:1px solid black;width:12.5%;">{{ appoint7 }}</td>
+              </tr>
+              <tr style="border:1px solid black;">
+                <td style="border-right:1px solid black;width:25%;">Явился(лась)</td>
+                <td style="border-right:1px solid black;width:12.5%;">{{ came1 }}</td>
+                <td style="border-right:1px solid black;width:12.5%;">{{ came2 }}</td>
+                <td style="border-right:1px solid black;width:12.5%;">{{ came3 }}</td>
+                <td style="border-right:1px solid black;width:12.5%;">{{ came4 }}</td>
+                <td style="border-right:1px solid black;width:12.5%;">{{ came5 }}</td>
+                <td style="border-right:1px solid black;width:12.5%;">{{ came6 }}</td>
+                <td style="width:12.5%;">{{ came7 }}</td>
+              </tr>
+          </tbody></table><br>
+          <p> </p>
+            <div style="width: 100%; height: 60px; text-align: left; font-family: Times New Roman">                                                                                 оборотная сторона ф. N 030/у</div>
+            <p> </p>
+            <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;">
+              <tbody><tr style="border:1px solid black;">
+                <td colspan="8" style="text-align:center;">Даты посещений</td>
+              </tr>
+              <tr style="border:1px solid black;">
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Назначено явиться</td>
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint8 }}</td>
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint9 }}</td>
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint10 }}</td>
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint11 }}</td>
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint12 }}</td>
+                <td style="border-right:1px solid black;border-bottom:1px solid black;width:12.5%;">{{ appoint13 }}</td>
+                <td style="border-bottom:1px solid black;width:12.5%;">{{ appoint14 }}</td>
+              </tr>
+              <tr style="border:1px solid black;">
+                <td style="border-right:1px solid black;width:25%;">Явился(лась)</td>
+                <td style="border-right:1px solid black;width:12.5%;">{{ came8 }}</td>
+                <td style="border-right:1px solid black;width:12.5%;">{{ came9 }}</td>
+                <td style="border-right:1px solid black;width:12.5%;">{{ came10 }}</td>
+                <td style="border-right:1px solid black;width:12.5%;">&nbsp;{{ came11 }}</td>
+                <td style="border-right:1px solid black;width:12.5%;">&nbsp;{{ came12 }}</td>
+                <td style="border-right:1px solid black;width:12.5%;">{{ came13 }}</td>
+                <td style="width:12.5%;">{{ came14 }}</td>
+              </tr>
+          </tbody></table>
+          <p> </p>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">17. Сведения об изменении диагноза</div>
+            <p> </p>
+          
+          &nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp;<table style="width:100%;border-collapse:collapse;font-family:Times New Roman;"><tbody><tr style="border:1px solid black;"><td style="border-right:1px solid black;border-bottom:1px solid black;width:25%;">Дата</td><td style="border-right:1px solid black;border-bottom:1px solid black;width:40%;">Формулировка диагноза</td><td style="border-right:1px solid black;border-bottom:1px solid black;width:15%;">Код по МКБ-10</td><td style="border-bottom:1px solid black;width:20%;">ФИО врача</td></tr><tr style="border:1px solid black;"><td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;{{ diagchdate1 }}</td><td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;{{ diagchform1 }}</td><td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;{{ diagchicd1 }}</td><td style="border-bottom:1px solid black;">&nbsp;{{ diagchdoctor1 }}</td></tr><tr style="border:1px solid black;"><td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;{{ diagchdate2 }}</td><td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;{{ diagchform2 }}</td><td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;{{ diagchicd2 }}</td><td style="border-bottom:1px solid black;">&nbsp;{{ diagchdoctor2 }}</td></tr><tr style="border:1px solid black;"><td style="border-right:1px solid black;">&nbsp;{{ diagchdate3 }}</td><td style="border-right:1px solid black;">&nbsp;{{ diagchform3 }}</td><td style="border-right:1px solid black;">&nbsp;{{ diagchicd3 }}</td><td>&nbsp;{{ diagchdoctor3 }}</td></tr>
+          </tbody></table>
+          
+          
+          <p> </p>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">18. Сопутствующие заболевания: {{ complimentarydis }}</div><br>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman">19. Лечебно-профилактические мероприятия</div>
+            <p> </p>
+          
+            <table style="width:100%;border-collapse:collapse;font-family:Times New Roman;" id="eventTable"><tr style="border: 1px solid black;"><th>Дата</th><th>Мероприятие</th><th>Доктор</th></tr><tr id="eventRow1" style="border-right:1px solid black;border-bottom:1px solid black;">
+      <td style="border-right:1px solid black;border-bottom:1px solid black; border-left:1px solid black;">{{ eventstart1 }}</td>
+      <td id="event1aCell" style="border-right:1px solid black;border-bottom:1px solid black;">{{ event1 }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ eventdoc1 }}</td>
+    </tr><tr id="eventRow2" style="border-right:1px solid black;border-bottom:1px solid black;">
+      <td style="border-right:1px solid black;border-bottom:1px solid black; border-left:1px solid black;">{{ eventstart2 }}</td>
+      <td id="event2aCell" style="border-right:1px solid black;border-bottom:1px solid black;">{{ event2 }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ eventdoc2 }}</td>
+    </tr><tr id="eventRow3" style="border-right:1px solid black;border-bottom:1px solid black;">
+      <td style="border-right:1px solid black;border-bottom:1px solid black; border-left:1px solid black;">{{ eventstart3 }}</td>
+      <td id="event3aCell" style="border-right:1px solid black;border-bottom:1px solid black;">{{ event3 }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ eventdoc3 }}</td>
+    </tr><tr id="eventRow4" style="border-right:1px solid black;border-bottom:1px solid black;">
+      <td style="border-right:1px solid black;border-bottom:1px solid black; border-left:1px solid black;">{{ eventstart4 }}</td>
+      <td id="event4aCell" style="border-right:1px solid black;border-bottom:1px solid black;">{{ event4 }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ eventdoc4 }}</td>
+    </tr><tr id="eventRow5" style="border-right:1px solid black;border-bottom:1px solid black;">
+      <td style="border-right:1px solid black;border-bottom:1px solid black; border-left:1px solid black;">{{ eventstart5 }}</td>
+      <td id="event5aCell" style="border-right:1px solid black;border-bottom:1px solid black;">{{ event5 }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ eventdoc5 }}</td>
+    </tr><tr id="eventRow6" style="border-right:1px solid black;border-bottom:1px solid black;">
+      <td style="border-right:1px solid black;border-bottom:1px solid black; border-left:1px solid black;">{{ eventstart6 }}</td>
+      <td id="event6aCell" style="border-right:1px solid black;border-bottom:1px solid black;">{{ event6 }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ eventdoc6 }}</td>
+    </tr><tr id="eventRow7" style="border-right:1px solid black;border-bottom:1px solid black;">
+      <td style="border-right:1px solid black;border-bottom:1px solid black; border-left:1px solid black;">{{ eventstart7 }}</td>
+      <td id="event7aCell" style="border-right:1px solid black;border-bottom:1px solid black;">{{ event7 }}</td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;">{{ eventdoc7 }}</td>
+    </tr></table>
+            
+            
+            
+          </form>
+          <div id="messageBanner">
+            <div class="messageIcon"></div>
+            <div class="messageText"></div>
+          </div>
+          <p> </p>
+            </div></form>
+            <script type="text/javascript">
+              var diagnosisSelector = document.getElementsByName("diagnosis")[0];
+              var icd10Selector = document.getElementsByName("icd10")[0];
+              diagnosisSelector.addEventListener("change", function() {
+                  switch(diagnosisSelector.value) {
+                      case "Лейкоплакия и другие изменения эпителия полости рта,включая язык":
+                          icd10Selector.value = "K13.2";
+                          break;
+                      case "Абразивный хейлит Манганотти":
+                          icd10Selector.value = "K13.0";
+                          break;
+                      case "Ограниченный гиперкератоз":
+                          icd10Selector.value = "K13.0";
+                          break;
+                      case "Бородавчатый предрак":
+                          icd10Selector.value = "K13.0";
+                          break;
+                      case "Доброкачественное новообразование губы":
+                          icd10Selector.value = "D10.0";
+                          break;
+                      case "Доброкачественное новообразование языка":
+                          icd10Selector.value = "D10.1";
+                          break;
+                      case "Доброкачественное новообразование дна полости рта":
+                          icd10Selector.value = "D10.2";
+                          break;
+                      case "Доброкачественное новообразование других неуточненных частей рта":
+                          icd10Selector.value = "D10.3";
+                          break;
+                      case "Меланоз полости рта":
+                          icd10Selector.value = "K13.7";
+                          break;
+                      case "Полиостозная фиброзная дисплазия":
+                          icd10Selector.value = "Q78.1";
+                          break;
+                      case "Лишай красный плоский (слизистой оболочки рта)":
+                          icd10Selector.value = "L43";
+                          break;
+                      default:
+                          icd10Selector.value = "";
+                          break;
+                  }
+              });
+          </script>
+          <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+          <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+          <script>
+       document.addEventListener("DOMContentLoaded", function () {
+        console.log("DOM content loaded");
+
+        var generateButton = document.getElementById("generatePdfButton");
+
+        generateButton.addEventListener("click", function () {
+            console.log("Generate PDF button clicked");
+            createTemplate();
+        });
+
+        function createTemplate() {
+            console.log("createTemplate function called");
+
+  var template = document.documentElement.outerHTML;
+    var targetCode2 = `<button id="addButton" name="addButton" type="button">Добавить мероприятие</button>`;
+    template = template.replace(targetCode2, '');
+    var targetCode3 = '<form id="pdfgen" method="post">';
+var targetCode4 = '<div class="container">';
+var targetCode5 = '<h2>Обновить запись по СНИЛС:</h2>';
+var targetCode6 = '<div class="form-group">';
+var targetCode7 = '<label for="snils">СНИЛС пациента</label>';
+var targetCode8 = '<input type="text" class="form-control" id="snils" name="snils"><\/div>';
+var targetCode9 = '<button class="btn btn-primary" id="generatePdfButton">Распечатать форму<\/button>';
+var regex = new RegExp(targetCode8 + '(?:.|\\n|\\r)*?' + targetCode9, 'g');
+template = template.replace(regex, '');
+
+template = template.replace(targetCode3, '');
+template = template.replace(targetCode4, '');
+template = template.replace(targetCode5, '');
+template = template.replace(targetCode6, '');
+template = template.replace(targetCode7, '');
+template = template.replace(targetCode8, '');
+  console.log("Template retrieved");
+
+  var form = document.getElementById('appointments');
+var inputs = form.querySelectorAll('input[type="text"], input[type="date"]');
+inputs.forEach(function(input) {
+  var inputId = input.getAttribute('id');
+  var textReplacement = '{{ ' + inputId + ' }}';
+  template = template.replace(new RegExp('<input[^>]*id="' + inputId + '"[^>]*>'), textReplacement);    
+});
+  console.log("Input replacements complete");
+
+  var dates = form.querySelectorAll('input[type="date"]');
+dates.forEach(function(date) {
+  var dateId = date.getAttribute('id');
+  var dateReplacement = '{{ ' + dateId + ' }}';
+  template = template.replace(new RegExp('<input[^>]*type="date"[^>]*id="' + dateId + '"[^>]*>'), dateReplacement);
+});
+  console.log("Date replacements complete");
+  var selects = form.querySelectorAll('select');
+selects.forEach(function(select) {
+  var selectId = select.getAttribute('id');
+  var selectReplacement = '{{ ' + selectId + ' }}';
+  template = template.replace(new RegExp('<select[^>]*id="' + selectId + '"[^>]*>.*?<\/select>', 'gs'), selectReplacement);
+});
+
+var datalists = form.querySelectorAll('datalist');
+datalists.forEach(function(datalist) {
+  datalist.remove();
+});
+var scripts = document.querySelectorAll('script');
+scripts.forEach(function(script) {
+  script.remove();
+});
+
+template = template.replace(/<option[^>]*>.*?<\/option>\n?/gs, '');
+
+document.getElementById("pdfgen").addEventListener("submit", function(event) {
+      event.preventDefault(); // Предотвращаем стандартное поведение формы
+
+      var formInput = document.getElementById("snils").value;
+
+      var xhr = new XMLHttpRequest();
+
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            // Create a Blob from the response
+            var blob = new Blob([xhr.response], { type: 'application/pdf' });
+
+            // Create a URL for the Blob
+            var blobUrl = URL.createObjectURL(blob);
+
+            // Open the PDF in a new tab
+            var newWindow = window.open(blobUrl, "_blank");
+            if (!newWindow) {
+              alert("Please allow pop-ups to open the PDF!");
+            }
+          } else {
+            console.error("Error: PDF generation failed with status " + xhr.status);
+          }
+        }
+      };
+
+      xhr.open("POST", "templating.php", true);
+      xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+      xhr.responseType = 'blob';  // Set the response type to blob
+
+      var requestData = "template=" + encodeURIComponent(template) + "&snils=" + encodeURIComponent(formInput);
+
+      xhr.send(requestData);
+    });
+  }
+});
+          </script>
+            
+  </body></html>

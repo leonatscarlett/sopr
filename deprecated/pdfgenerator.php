@@ -1,5 +1,7 @@
 <?php
-require __DIR__ . "/vendor/autoload.php";use Dompdf\Dompdf;
+require __DIR__ . "/vendor/autoload.php";
+
+use Dompdf\Dompdf;
 use Dompdf\Options;
 /**
  * Настройка модуля DomPDF. Настройка корневой папки.
@@ -7,6 +9,8 @@ use Dompdf\Options;
 $options = new Options;
 $options->setChroot(__DIR__);
 $options->setIsRemoteEnabled(true);
+$options->set('isJavascriptEnabled', TRUE);
+$options = new Options();
 $dompdf = new Dompdf($options);
 
 /**
@@ -24,13 +28,12 @@ if (!$con_str) {
     die('Internal server error');
 }  
 /* Берем со страницы формы запроса переменные по запросу. Придаем им нужное название для дальнейшего использования. */
-$snils = $argv[1];
+$snils = mysqli_real_escape_string($con_str, $_REQUEST['snils']); 
 /* Выбираем из БД данные, соответствующие по заданному параметру переменным, введенным ранее.
 Названия переменных могут быть произвольными.  */
 $result=mysqli_query($con_str, "SELECT *  FROM `soprdb`.`patientdb` WHERE snils= '$snils'");
 /* Передаем данные из БД. Присваиваем им переменные. */  
 $row = mysqli_fetch_array($result);
-$id = $row['id'];
 $clinicname = $row['clinicname'];
 $diagnosis = $row['diagnosis'];
 $icd10 = $row['icd10'];
@@ -112,9 +115,26 @@ $event5 = $row['event5'];
 $eventstart5 = $row['eventstart5'];
 $eventdoc5 = $row['eventdoc5'];
 $snils = $row['snils'];
+// Считаем столбцы
+$stmt = "SHOW COLUMNS FROM patientdb LIKE 'event%'";
+$result = $con_str->query($stmt);
 
+$maxEventNumber = 0; // Переменная для хранения максимального числа из названия столбца
+
+if ($result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        preg_match('/\d+/', $row["Field"], $matches);
+        $eventNumber = (int) $matches[0];
+        if ($eventNumber > $maxEventNumber) {
+            $maxEventNumber = $eventNumber;
+        }
+    }
+}
+
+$numEvents = $maxEventNumber;
+$numEventsJson = json_encode($numEvents);
 /**Подставляем нужные данные в template.html */
-$html = file_get_contents('templating.html');
+$html = file_get_contents("template.html");
 $html = str_replace(["{{ clinicname }}", "{{ diagnosis }}", "{{ icd10 }}", "{{ dateoffilling }}", "{{ specialtyofdoctor }}", "{{ doctorname }}", "{{ dateofdiagnosis }}", "{{ primarydiagnosis }}", "{{ typeoffinding }}", "{{ startdispanser }}", "{{ stopdispanser }}", "{{ stopreason }}", "{{ patientname }}", "{{ sex }}", "{{ dob }}", "{{ regsubj }}", "{{ regstate }}", "{{ city }}", "{{ county }}", "{{ street }}", "{{ house }}", "{{ flat }}", "{{ phone }}", "{{ lgota }}", "{{ appoint1 }}", "{{ came1 }}", "{{ appoint2 }}", "{{ came2 }}", "{{ appoint3 }}", "{{ came3 }}", "{{ appoint4 }}", "{{ came4 }}", "{{ appoint5 }}", "{{ came5 }}", "{{ appoint6 }}", "{{ came6 }}", "{{ appoint7 }}", "{{ came7 }}", "{{ appoint8 }}", "{{ came8 }}", "{{ appoint9 }}", "{{ came9 }}", "{{ appoint10 }}", "{{ came10 }}", "{{ appoint11 }}", "{{ came11 }}", "{{ appoint12 }}", "{{ came12 }}", "{{ appoint13 }}", "{{ came13 }}", "{{ appoint14 }}", "{{ came14 }}", "{{ diagchdate1 }}", "{{ diagchform1 }}", "{{ diagchicd1 }}", "{{ diagchdoctor1 }}", "{{ diagchdate2 }}", "{{ diagchform2 }}", "{{ diagchicd2 }}", "{{ diagchdoctor2 }}", "{{ diagchdate3 }}", "{{ diagchform3 }}", "{{ diagchicd3 }}", "{{ diagchdoctor3 }}", "{{ complimentarydis }}", "{{ event1 }}", "{{ eventstart1 }}", "{{ eventdoc1 }}", "{{ event2 }}", "{{ eventstart2 }}", "{{ eventdoc2 }}", "{{ event3 }}", "{{ eventstart3 }}", "{{ eventdoc3 }}", "{{ event4 }}", "{{ eventstart4 }}", "{{ eventdoc4 }}", "{{ event5 }}", "{{ eventstart5 }}", "{{ eventdoc5 }}"], [$clinicname, $diagnosis, $icd10, $dateoffilling, $specialtyofdoctor, $doctorname, $dateofdiagnosis, $primarydiagnosis, $typeoffinding, $startdispanser, $stopdispanser, $stopreason, $patientname, $sex, $dob, $regsubj, $regstate, $city, $county, $street, $house, $flat, $phone, $lgota, $appoint1, $came1, $appoint2, $came2, $appoint3, $came3, $appoint4, $came4, $appoint5, $came5, $appoint6, $came6, $appoint7, $came7, $appoint8, $came8, $appoint9, $came9, $appoint10, $came10, $appoint11, $came11, $appoint12, $came12, $appoint13, $came13, $appoint14, $came14, $diagchdate1, $diagchform1, $diagchicd1, $diagchdoctor1, $diagchdate2, $diagchform2, $diagchicd2, $diagchdoctor2, $diagchdate3, $diagchform3, $diagchicd3, $diagchdoctor3, $complimentarydis, $event1, $eventstart1, $eventdoc1, $event2, $eventstart2, $eventdoc2, $event3, $eventstart3, $eventdoc3, $event4, $eventstart4, $eventdoc4, $event5, $eventstart5, $eventdoc5], $html);
 $dompdf->loadHtml($html);
 
@@ -125,4 +145,5 @@ $dompdf->addInfo("Title", "$patientname");
 
 /**Отправка PDF в браузер для сохранения или печати. Имя соответствует ФИО пациента. */
 $dompdf->stream("$patientname.pdf", ["Attachment" => 0]);
+
 ?>
