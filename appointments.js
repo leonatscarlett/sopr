@@ -60,6 +60,11 @@ $(function() {
     var fieldValue = $(this).val();
     saveData(fieldName, fieldValue);
   });
+  $('#appointments input, #appointments select').on('switch', function() {
+    var fieldName = $(this).attr('id');
+    var fieldValue = $(this).val();
+    saveData(fieldName, fieldValue);
+  });
   $('#eventTable').on('input', 'input[id^="eventstart"], input[id^="event"], input[id^="eventdoc"]', function() {
     var fieldName = $(this).attr('id');
     var fieldValue = $(this).val();
