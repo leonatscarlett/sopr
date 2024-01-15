@@ -82,22 +82,39 @@ if (!empty($appoints)) {
     
     // выводим строку таблицы для каждого значения в $appoints
     foreach ($appoints as $appoint) {
-        $result = $conn->query("SELECT * FROM patientdb WHERE appoint1='$appoint' OR appoint2='$appoint' OR appoint3='$appoint' OR appoint4='$appoint' OR appoint5='$appoint' OR appoint6='$appoint' OR appoint7='$appoint' OR appoint8='$appoint' OR appoint9='$appoint' OR appoint10='$appoint' OR appoint11='$appoint' OR appoint12='$appoint' OR appoint13='$appoint' OR appoint14='$appoint'");
-        $row = $result->fetch_assoc();
-        $patientname=$row['patientname'];
-        $dob=$row['dob'];
-        $startdispanser=$row['startdispanser'];
-        $diagnosis=$row['diagnosis'];
-        // выводим строку таблицы
-        echo "<tr>
-                <td>$patientname</td>
-                <td>$dob</td>
-                <td>$startdispanser</td>
-                <td>$diagnosis</td>
-                <td>$appoint</td>
-             </tr>";
+        // объявляем подготовленный запрос
+        $stmt = $conn->prepare("SELECT * FROM patientdb WHERE appoint1=? OR appoint2=? OR appoint3=? OR appoint4=? OR appoint5=? OR appoint6=? OR appoint7=? OR appoint8=? OR appoint9=? OR appoint10=? OR appoint11=? OR appoint12=? OR appoint13=? OR appoint14=?");
+    
+        // связываем значения параметров запроса с помощью bind_param
+        $stmt->bind_param("ssssssssssssss", $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint);
+    
+        // выполняем запрос
+        $stmt->execute();
+    
+        // получаем результат запроса
+        $result = $stmt->get_result();
+    
+        // проверяем наличие строк и выводим их
+        if ($result->num_rows > 0) {
+            while ($row = $result->fetch_assoc()) {
+                $patientname = $row['patientname'];
+                $dob = $row['dob'];
+                $startdispanser = $row['startdispanser'];
+                $diagnosis = $row['diagnosis'];
+                echo "<tr>
+                        <td>$patientname</td>
+                        <td>$dob</td>
+                        <td>$startdispanser</td>
+                        <td>$diagnosis</td>
+                        <td>$appoint</td>
+                     </tr>";
+            }
+        }
+        $result->free_result(); // освобождаем результат запроса
+    
+        $stmt->close(); // закрываем подготовленный запрос
     }
-    echo "</tbody></table>";
+    
 } else {
     // выводим сообщение, если $appoints пустой
     echo "Не найдено записей для выбранного месяца и года.";
