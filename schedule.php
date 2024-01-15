@@ -46,7 +46,7 @@ $sql .= implode(" OR ", $conditions);
 $stmt = $conn->prepare($sql);
 // получаем значение месяца из формы
 $month = $_POST['month'];
-$year = $_POST['month'];
+$year = $_POST['year'];
 // приводим значение к формату год-месяц-день и затем к формату год-месяц
 $month_month = date("m", strtotime(date("Y-m-d", strtotime($month))));
 $year_year = date("Y", strtotime($year));
