@@ -77,23 +77,37 @@ while ($row = $result->fetch_assoc()) {
 }
 // начинаем буфер вывода
 ob_start();
+
 // отображаем таблицу, если $appoints не пустой
 if (!empty($appoints)) {
-    
-    // выводим строку таблицы для каждого значения в $appoints
+    echo "<table>
+            <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Дата рождения</th>
+                    <th>Начало диспансерного наблюдения</th>
+                    <th>Диагноз</th>
+                    <th>Дата</th>
+                </tr>
+            </thead>
+            <tbody>";
+
     foreach ($appoints as $appoint) {
         // объявляем подготовленный запрос
         $stmt = $conn->prepare("SELECT * FROM patientdb WHERE appoint1=? OR appoint2=? OR appoint3=? OR appoint4=? OR appoint5=? OR appoint6=? OR appoint7=? OR appoint8=? OR appoint9=? OR appoint10=? OR appoint11=? OR appoint12=? OR appoint13=? OR appoint14=?");
-    
+
         // связываем значения параметров запроса с помощью bind_param
-        $stmt->bind_param("ssssssssssssss", $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint);
-    
+        $stmt->bind_param(
+            "ssssssssssssss",
+            $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint, $appoint
+        );
+
         // выполняем запрос
         $stmt->execute();
-    
+
         // получаем результат запроса
         $result = $stmt->get_result();
-    
+
         // проверяем наличие строк и выводим их
         if ($result->num_rows > 0) {
             while ($row = $result->fetch_assoc()) {
@@ -107,19 +121,21 @@ if (!empty($appoints)) {
                         <td>$startdispanser</td>
                         <td>$diagnosis</td>
                         <td>$appoint</td>
-                     </tr>";
+                    </tr>";
             }
         }
         $result->free_result(); // освобождаем результат запроса
-    
+
         $stmt->close(); // закрываем подготовленный запрос
     }
-    
+
+    echo "</tbody></table>";
 } else {
     // выводим сообщение, если $appoints пустой
     echo "Не найдено записей для выбранного месяца и года.";
 }
-// закрываем подключение к базе данных
-$stmt->close();
-$conn->close();
+
+// очищаем буфер вывода и выводим содержимое на экран
+ob_end_flush();
+
 ?>
