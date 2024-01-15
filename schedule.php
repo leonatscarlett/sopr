@@ -125,7 +125,7 @@ if (!empty($appoints)) {
             }
         }
         $result->free_result(); // освобождаем результат запроса
-
+        unset($appoints); // очищаем массив $appoints
         $stmt->close(); // закрываем подготовленный запрос
     }
 
