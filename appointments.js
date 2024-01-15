@@ -94,7 +94,7 @@ $(function() {
       $('#patientname').val(data.patientname);
       $('#sex').val(data.sex);
       $('#dob').val(data.dob);
-      $('#regstate').val(data.regsubj);
+      $('#regsubj').val(data.regsubj);
       $('#regstate').val(data.regstate);
       $('#city').val(data.city);
       $('#county').val(data.county);
