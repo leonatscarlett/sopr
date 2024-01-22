@@ -55,7 +55,7 @@ $(function() {
     var snils = $(this).val();
     updateFormFields(snils);
   });
-  $('#appointments input, #appointments select').on('input', function() {
+  $('#appointments input, #appointments select, #complimentarydis').on('input', function() {
     var fieldName = $(this).attr('id');
     var fieldValue = $(this).val();
     saveData(fieldName, fieldValue);
