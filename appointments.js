@@ -40,7 +40,7 @@ $(document).ready(function() {
                   <option>A25.07.003 Назначение лечебно-оздоровительного режима при заболеваниях полости рта и зубов</option>
                 </datalist>
                 </td>
-        <td><input type="text" name='eventdoc${rowCount}' id='eventdoc${rowCount}'></td>
+        <td><input type="text" name='eventdoc${rowCount}' id='eventdoc${rowCount}' list='eventdocs'></td>
       </tr>`;
       
       table.append(row);
@@ -166,7 +166,7 @@ for (var i = 1; i <= Object.keys(data).length; i++) {
     var row = `<tr id="eventRow${i}" style="border-right:1px solid black;border-bottom:1px solid black;">
       <td style="border-right:1px solid black;border-bottom:1px solid black; border-left:1px solid black;"><input type="date" name='eventstart${i}' id='eventstart${i}' value="${eventstart}"></td>
       <td id="event${i}aCell" style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" name='event${i}' id='event${i}' list="evento" style="width: 500px;" value="${event}"></td>
-      <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" name='eventdoc${i}' id='eventdoc${i}' value="${eventdoc}"></td>
+      <td style="border-right:1px solid black;border-bottom:1px solid black;"><input type="text" name='eventdoc${i}' id='eventdoc${i}' list='eventdocs' value="${eventdoc}"></td>
     </tr>`;
     eventTable.append($(row));
     // Обновление максимального значения идентификатора строки

@@ -130,7 +130,10 @@
           <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
               <span style="float: left">Наименование медицинской организации</div>
             <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
-              <span style="float: left"><input type='text' id='clinicname' style="width: 500px;"></div>
+              <span style="float: left"><input type='text' id='clinicname' list='clinicnames' style="width: 500px;">
+              <datalist id='clinicnames'>
+                <option>Стоматологическая поликлиника ФГБОУ ВО РязГМУ Минздрава России</option>
+              </datalist></div>
             <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
               <span style="float: left">____________________________________</span>Медицинская документация</div>
             <div style="width: 100%; height: 30px; text-align: right; font-family: Times New Roman" >  
@@ -410,7 +413,7 @@
           
           
           <p> </p>
-            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: <input type='text' id='complimentarydis' name='complimentarydis' style="width: 500px;"></div></br>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: <input type='text' id='complimentarydis' name='complimentarydis' style="width: 500px;height: 200px;"></div></br>
             <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >19. Лечебно-профилактические мероприятия</div>
             <p> </p>
           
@@ -454,7 +457,7 @@
                   <option>A25.07.003 Назначение лечебно-оздоровительного режима при заболеваниях полости рта и зубов</option>
                 </datalist>
                 </td>
-                <td><input type="text" name='eventdoc1' id='eventdoc1' style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
+                <td><input type="text" name='eventdoc1' id='eventdoc1' list='eventdocs' style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;</td>
               </tr>
             </table>
             
@@ -466,6 +469,9 @@
             <div class="messageText"></div>
           </div>
           <p> </p>
+          <datalist id="eventdocs">
+            <option>Межекивина Г.С.</option>
+          </datalist>
             </div>
             <script type="text/javascript">
              var diagnosisSelector = document.getElementsByName("diagnosis")[0];
