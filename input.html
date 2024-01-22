@@ -640,5 +640,15 @@ document.getElementById("pdfgen").addEventListener("submit", function(event) {
   }
 });
           </script>
+          <script>var inputs = document.querySelectorAll("input[list]");
+            var datalists = document.getElementsByTagName("datalist");
+            
+            for (var i = 0; i < inputs.length; i++) {
+              var inputField = inputs[i];
+              var dataList = inputField.list;
+            
+              dataList.style.width = inputField.offsetWidth + "px";
+            }
+            </script>
             </body>
   </html>
