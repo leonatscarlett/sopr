@@ -178,7 +178,7 @@
                   <option>стоматология хирургическая</option>
                   <option>стоматология ортопедическая</option>
               </datalist></div> 
-            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >4. ФИО врача: <input type='text' id='doctorname' name='doctorname' style="width: 500px;"></div>
+            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >4. ФИО врача: <input type='text' id='doctorname' name='doctorname' list="eventdocs" style="width: 500px;"></div>
             <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >5. Дата установления диагноза: <input type='date' id='dateofdiagnosis' name='dateofdiagnosis'> 6. Диагноз установлен: <select id='primarydiagnosis' name='primarydiagnosis'><option>Впервые - 1</option>
               <option>Повторно - 2</option>
           </select></div>
@@ -395,25 +395,25 @@
                 <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type='date' id='diagchdate1' name='diagchdate1'></td>
                 <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchform1' name='diagchform1' style="width: 400px;"></td>
                 <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchicd1' name='diagchicd1'></td>
-                <td style="border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchdoctor1' name='diagchdoctor1'></td>
+                <td style="border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchdoctor1' list="eventdocs" name='diagchdoctor1'></td>
              </tr>
              <tr style="border:1px solid black;">
                 <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type='date' id='diagchdate2' name='diagchdate2'></td>
                 <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchform2' name='diagchform2' style="width: 400px;"></td>
                 <td style="border-right:1px solid black;border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchicd2' name='diagchicd2'></td>
-                <td style="border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchdoctor2' name='diagchdoctor2'></td>
+                <td style="border-bottom:1px solid black;">&nbsp;<input type='text' id='diagchdoctor2' name='diagchdoctor2' list='eventdocs'></td>
              </tr>
              <tr style="border:1px solid black;">
                 <td style="border-right:1px solid black;">&nbsp;<input type='date' id='diagchdate3' name='diagchdate3'></td>
                 <td style="border-right:1px solid black;">&nbsp;<input type='text' id='diagchform3' name='diagchform3' style="width: 400px;"></td>
                 <td style="border-right:1px solid black;">&nbsp;<input type='text' id='diagchicd3' name='diagchicd3'></td>
-                <td>&nbsp;<input type='text' id='diagchdoctor3' name='diagchdoctor3'></td>
+                <td>&nbsp;<input type='text' id='diagchdoctor3' name='diagchdoctor3' list="eventdocs"></td>
              </tr>
           </table>
           
           
           <p> </p>
-            <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: <input type='text' id='complimentarydis' name='complimentarydis' style="width: 500px;height: 200px;"></div></br>
+            <div style="width: 100%; height: 200px; text-align: left; font-family: Times New Roman" >18. Сопутствующие заболевания: <input type='text' id='complimentarydis' name='complimentarydis' style="width: 500px;height: 200px;"></div></br>
             <div style="width: 100%; height: 30px; text-align: left; font-family: Times New Roman" >19. Лечебно-профилактические мероприятия</div>
             <p> </p>
           
